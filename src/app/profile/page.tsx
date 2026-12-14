@@ -1,0 +1,207 @@
+"use client";
+import { useState } from "react";
+import Link from "next/link";
+import { User, BookOpen, Heart, Bell, Settings, Moon, Sun, Globe, Trash2 } from "lucide-react";
+import { useStore } from "@/store/useStore";
+import { LANGUAGE_OPTIONS } from "@/lib/languages";
+import { useT } from "@/lib/translations";
+import { LOCATIONS } from "@/lib/panchangam";
+
+export default function ProfilePage() {
+  const {
+    language, setLanguage,
+    darkMode, toggleDarkMode,
+    selectedLocation, setLocation,
+    bookmarks, removeBookmark,
+    recentlyViewed,
+  } = useStore();
+  const tr = useT(language);
+  const [activeTab, setActiveTab] = useState<"settings" | "bookmarks" | "recent">("settings");
+
+  return (
+    <div className="min-h-screen bg-amber-50">
+      {/* Header */}
+      <div className="bg-gradient-to-br from-orange-900 to-amber-800 py-14 px-4">
+        <div className="max-w-2xl mx-auto text-center">
+          <div className="w-20 h-20 rounded-full bg-white bg-opacity-20 flex items-center justify-center mx-auto mb-4 border-2 border-amber-400 border-opacity-50">
+            <User className="w-10 h-10 text-white" />
+          </div>
+          <h1 className="text-2xl font-bold text-white mb-1">My Sanatana Profile</h1>
+          <p className="text-amber-200 text-sm">📍 {selectedLocation.name} · 🌐 {LANGUAGE_OPTIONS.find(l => l.code === language)?.nativeName}</p>
+        </div>
+      </div>
+
+      <div className="max-w-2xl mx-auto px-4 py-8">
+        {/* Stats */}
+        <div className="grid grid-cols-3 gap-4 mb-8">
+          <StatCard icon={<Heart className="w-5 h-5 text-red-500" />} label="Bookmarks" count={bookmarks.length} onClick={() => setActiveTab("bookmarks")} />
+          <StatCard icon={<BookOpen className="w-5 h-5 text-blue-500" />} label="Recently Viewed" count={recentlyViewed.length} onClick={() => setActiveTab("recent")} />
+          <StatCard icon={<Bell className="w-5 h-5 text-amber-500" />} label="Reminders" count={0} onClick={() => {}} />
+        </div>
+
+        {/* Tabs */}
+        <div className="flex gap-1 bg-white border border-amber-100 rounded-2xl p-1 mb-6">
+          {(["settings","bookmarks","recent"] as const).map((tab) => (
+            <button key={tab} onClick={() => setActiveTab(tab)}
+              className={`flex-1 py-2.5 text-sm font-medium rounded-xl transition-all capitalize ${
+                activeTab === tab ? "bg-orange-600 text-white shadow" : "text-gray-600 hover:text-orange-600"
+              }`}
+            >
+              {tab === "settings" ? "⚙️ Settings" : tab === "bookmarks" ? "🔖 Bookmarks" : "🕐 Recent"}
+            </button>
+          ))}
+        </div>
+
+        {/* Settings Tab */}
+        {activeTab === "settings" && (
+          <div className="space-y-5">
+            {/* Language */}
+            <div className="bg-white border border-amber-100 rounded-2xl p-6">
+              <div className="flex items-center gap-2 mb-4">
+                <Globe className="w-5 h-5 text-orange-500" />
+                <h3 className="font-bold text-gray-900">Language / भाषा / భాష</h3>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                {LANGUAGE_OPTIONS.map((opt) => (
+                  <button key={opt.code} onClick={() => setLanguage(opt.code)}
+                    className={`flex flex-col items-center py-3 px-2 rounded-xl border-2 transition-all text-sm ${
+                      language === opt.code
+                        ? "border-orange-500 bg-orange-50 text-orange-700 font-semibold"
+                        : "border-gray-100 bg-gray-50 text-gray-700 hover:border-orange-200 hover:bg-orange-50"
+                    }`}
+                  >
+                    <span className="font-bold text-base mb-0.5">{opt.nativeName}</span>
+                    <span className="text-xs opacity-70">{opt.name}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Dark mode */}
+            <div className="bg-white border border-amber-100 rounded-2xl p-6">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  {darkMode ? <Moon className="w-5 h-5 text-indigo-500" /> : <Sun className="w-5 h-5 text-amber-500" />}
+                  <div>
+                    <div className="font-semibold text-gray-900 text-sm">{darkMode ? "Dark Mode" : "Light Mode"}</div>
+                    <div className="text-xs text-gray-500">Change website appearance</div>
+                  </div>
+                </div>
+                <button onClick={toggleDarkMode}
+                  className={`relative w-12 h-6 rounded-full transition-colors ${darkMode ? "bg-orange-600" : "bg-gray-200"}`}
+                >
+                  <div className={`absolute top-1 w-4 h-4 rounded-full bg-white shadow transition-transform ${darkMode ? "translate-x-7" : "translate-x-1"}`} />
+                </button>
+              </div>
+            </div>
+
+            {/* Location */}
+            <div className="bg-white border border-amber-100 rounded-2xl p-6">
+              <div className="flex items-center gap-2 mb-4">
+                <span>📍</span>
+                <h3 className="font-bold text-gray-900">Panchangam Location</h3>
+              </div>
+              <select
+                value={selectedLocation.name}
+                onChange={(e) => {
+                  const loc = LOCATIONS.find(l => l.name === e.target.value);
+                  if (loc) setLocation(loc);
+                }}
+                className="w-full px-4 py-3 rounded-xl border border-amber-200 bg-amber-50 text-gray-700 focus:outline-none focus:ring-2 focus:ring-orange-400 text-sm"
+              >
+                {LOCATIONS.map((loc) => (
+                  <option key={loc.name} value={loc.name}>📍 {loc.name}</option>
+                ))}
+              </select>
+              <p className="text-xs text-gray-500 mt-2">Used for sunrise/sunset and Rahu Kalam calculations in the Panchangam.</p>
+            </div>
+          </div>
+        )}
+
+        {/* Bookmarks Tab */}
+        {activeTab === "bookmarks" && (
+          <div>
+            {bookmarks.length === 0 ? (
+              <div className="text-center py-16 bg-white rounded-2xl border border-amber-100">
+                <div className="text-5xl mb-4">🔖</div>
+                <p className="text-gray-500 mb-4">No bookmarks yet</p>
+                <p className="text-sm text-gray-400">Click the bookmark icon on any deity, festival, or story to save it here.</p>
+                <Link href="/gods" className="mt-4 inline-flex items-center gap-2 bg-orange-600 text-white px-5 py-2.5 rounded-xl text-sm font-medium hover:bg-orange-700 transition-colors">
+                  Browse Deities
+                </Link>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {bookmarks.map((bk) => {
+                  const [type, id] = bk.split("-").slice(0, 2);
+                  const href = type === "deity" ? `/gods/${id}` : type === "festival" ? `/festivals/${id}` : `/stories/${id}`;
+                  return (
+                    <div key={bk} className="bg-white border border-amber-100 rounded-xl p-4 flex items-center justify-between gap-3">
+                      <Link href={href} className="flex items-center gap-3 flex-1 hover:text-orange-600 transition-colors">
+                        <span className="text-2xl">{type === "deity" ? "🙏" : type === "festival" ? "🪔" : "📖"}</span>
+                        <div>
+                          <div className="font-medium text-gray-800 capitalize">{id.replace(/-/g, " ")}</div>
+                          <div className="text-xs text-gray-500 capitalize">{type}</div>
+                        </div>
+                      </Link>
+                      <button onClick={() => removeBookmark(bk)}
+                        className="p-1.5 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors"
+                        title="Remove"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Recently Viewed Tab */}
+        {activeTab === "recent" && (
+          <div>
+            {recentlyViewed.length === 0 ? (
+              <div className="text-center py-16 bg-white rounded-2xl border border-amber-100">
+                <div className="text-5xl mb-4">🕐</div>
+                <p className="text-gray-500">No recently viewed items</p>
+                <p className="text-sm text-gray-400 mt-2">Pages you visit will appear here.</p>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {recentlyViewed.map((item) => {
+                  const [type, ...rest] = item.split("-");
+                  const id = rest.join("-");
+                  const href = type === "deity" ? `/gods/${id}` : type === "festival" ? `/festivals/${id}` : `/stories/${id}`;
+                  return (
+                    <Link key={item} href={href}
+                      className="flex items-center gap-3 bg-white border border-amber-100 rounded-xl p-4 hover:border-orange-200 hover:shadow-sm transition-all"
+                    >
+                      <span className="text-2xl">{type === "deity" ? "🙏" : type === "festival" ? "🪔" : "📖"}</span>
+                      <div>
+                        <div className="font-medium text-gray-800 capitalize">{id.replace(/-/g, " ")}</div>
+                        <div className="text-xs text-gray-500 capitalize">{type}</div>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function StatCard({ icon, label, count, onClick }: {
+  icon: React.ReactNode; label: string; count: number; onClick: () => void;
+}) {
+  return (
+    <button onClick={onClick} className="bg-white border border-amber-100 rounded-2xl p-4 text-center hover:shadow-md hover:border-orange-200 transition-all w-full">
+      <div className="flex justify-center mb-2">{icon}</div>
+      <div className="text-xl font-bold text-gray-900">{count}</div>
+      <div className="text-xs text-gray-500">{label}</div>
+    </button>
+  );
+}
