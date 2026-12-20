@@ -1,6 +1,11 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
+import DivyaDesamsExplorer from "@/components/culture/DivyaDesamsExplorer";
+import SacredShrinesGallery from "@/components/culture/SacredShrinesGallery";
+import ShaktiPeethasExplorer from "@/components/culture/ShaktiPeethasExplorer";
+import SacredRiversExplorer from "@/components/culture/SacredRiversExplorer";
+import { JYOTIRLINGAS_DATA, CHAR_DHAM_DATA } from "@/lib/sacred-circuits-data";
 
 const CULTURE_PAGES: Record<string, {
   title: string; description: string; content: { heading: string; body: string }[]; emoji: string;
@@ -145,7 +150,12 @@ const CULTURE_PAGES: Record<string, {
   },
 };
 
-const PAGE_IDS = Object.keys(CULTURE_PAGES);
+const PAGE_IDS = [
+  ...Object.keys(CULTURE_PAGES),
+  "divya-desams",
+  "shakti-peethas",
+  "sacred-rivers",
+];
 
 export async function generateStaticParams() {
   return PAGE_IDS.map((id) => ({ id }));
@@ -153,6 +163,27 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
+  if (id === "divya-desams") {
+    return {
+      title: "108 Divya Desams (Divya Deshalu) | SANATANA",
+      description:
+        "Complete directory of all 108 sacred Divya Desam Vishnu temples glorified by the 12 Alvar saints in the Nalayira Divya Prabandham.",
+    };
+  }
+  if (id === "shakti-peethas") {
+    return {
+      title: "51 Shakti Peethas | SANATANA",
+      description:
+        "Complete guide to the 51 sacred Shakti Peethas with photos, locations, relics fallen, architecture, builders, and historical eras.",
+    };
+  }
+  if (id === "sacred-rivers") {
+    return {
+      title: "Sacred Rivers of India | SANATANA",
+      description:
+        "Explore Ganga, Yamuna, Godavari, Saraswati, Narmada, Sindhu, Kaveri, Krishna, Brahmaputra, and Tungabhadra — their origins, routes, and sacred ghats.",
+    };
+  }
   const page = CULTURE_PAGES[id];
   if (!page) return {};
   return { title: `${page.title} | SANATANA`, description: page.description };
@@ -160,11 +191,187 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 export default async function CultureSubPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+
+  if (id === "jyotirlingas") {
+    return (
+      <div className="min-h-screen bg-theme-bg text-theme-text transition-colors duration-300">
+        <div className="bg-gradient-to-br from-stone-900 via-amber-950 to-orange-950 py-20 px-4 relative overflow-hidden">
+          <div
+            className="absolute inset-0 opacity-15"
+            style={{ backgroundImage: "radial-gradient(ellipse at 50% 50%, rgba(255,200,50,0.45) 0%, transparent 60%)" }}
+          />
+          <div className="max-w-4xl mx-auto text-center relative">
+            <div className="text-7xl mb-5">🕉️</div>
+            <h1 className="text-3xl md:text-5xl font-bold text-white mb-3">
+              12 Jyotirlingas
+            </h1>
+            <p className="text-amber-200 max-w-2xl mx-auto text-base md:text-lg">
+              The twelve supreme manifestations of Lord Shiva as infinite pillars of cosmic light — with photographs, architecture, builders, eras, and sacred legends.
+            </p>
+          </div>
+        </div>
+        <div className="max-w-6xl mx-auto px-4 py-12">
+          <SacredShrinesGallery
+            shrines={JYOTIRLINGAS_DATA}
+            introTitle="What is a Jyotirlinga?"
+            introText="A Jyotirlinga ('pillar of radiant light') marks a sacred site where Lord Shiva appeared as an endless flame between Lord Brahma and Lord Vishnu. Traditional pilgrimage to all 12 Jyotirlingas across India is revered as deeply purifying and liberating."
+          />
+          <div className="mt-10 pt-8 border-t border-theme-border flex flex-wrap justify-between gap-4">
+            <Link href="/temples" className="text-theme-accent hover:opacity-80 font-medium">
+              ← Temples &amp; Pilgrimage
+            </Link>
+            <Link href="/culture/char-dham" className="text-theme-accent-secondary hover:opacity-80 font-medium text-sm">
+              Explore Char Dham →
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (id === "char-dham") {
+    return (
+      <div className="min-h-screen bg-theme-bg text-theme-text transition-colors duration-300">
+        <div className="bg-gradient-to-br from-blue-950 via-indigo-900 to-amber-900 py-20 px-4 relative overflow-hidden">
+          <div
+            className="absolute inset-0 opacity-15"
+            style={{ backgroundImage: "radial-gradient(ellipse at 50% 50%, rgba(255,200,50,0.45) 0%, transparent 60%)" }}
+          />
+          <div className="max-w-4xl mx-auto text-center relative">
+            <div className="text-7xl mb-5">🏔️</div>
+            <h1 className="text-3xl md:text-5xl font-bold text-white mb-3">
+              Char Dham — The Four Sacred Abodes
+            </h1>
+            <p className="text-amber-200 max-w-2xl mx-auto text-base md:text-lg">
+              Badrinath (North), Dwarka (West), Puri (East), and Rameswaram (South) — established by Adi Shankaracharya across the four corners of India.
+            </p>
+          </div>
+        </div>
+        <div className="max-w-6xl mx-auto px-4 py-12">
+          <SacredShrinesGallery
+            shrines={CHAR_DHAM_DATA}
+            introTitle="The Four Corners of Sacred Bharat"
+            introText="Instituted by Adi Shankaracharya in the 8th century CE, the Char Dham pilgrimage traces a sacred spiritual compass across India: Badrinath in the Himalayas, Dwarka on the Arabian Sea, Puri on the Bay of Bengal, and Rameswaram in the far south."
+          />
+          <div className="mt-10 pt-8 border-t border-theme-border flex flex-wrap justify-between gap-4">
+            <Link href="/temples" className="text-theme-accent hover:opacity-80 font-medium">
+              ← Temples &amp; Pilgrimage
+            </Link>
+            <Link href="/culture/jyotirlingas" className="text-theme-accent-secondary hover:opacity-80 font-medium text-sm">
+              Explore 12 Jyotirlingas →
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (id === "shakti-peethas") {
+    return (
+      <div className="min-h-screen bg-theme-bg text-theme-text transition-colors duration-300">
+        <div className="bg-gradient-to-br from-rose-950 via-red-900 to-amber-900 py-20 px-4 relative overflow-hidden">
+          <div
+            className="absolute inset-0 opacity-15"
+            style={{ backgroundImage: "radial-gradient(ellipse at 50% 50%, rgba(255,200,50,0.45) 0%, transparent 60%)" }}
+          />
+          <div className="max-w-4xl mx-auto text-center relative">
+            <div className="text-7xl mb-5">⚔️</div>
+            <h1 className="text-3xl md:text-5xl font-bold text-white mb-3">
+              51 Shakti Peethas
+            </h1>
+            <p className="text-amber-200 max-w-2xl mx-auto text-base md:text-lg">
+              The 51 sacred seats of the Divine Mother (Shakti) across the Indian subcontinent — with photos, relics fallen, locations, builders, eras, and architecture.
+            </p>
+          </div>
+        </div>
+        <div className="max-w-6xl mx-auto px-4 py-12">
+          <ShaktiPeethasExplorer />
+          <div className="mt-10 pt-8 border-t border-theme-border flex flex-wrap justify-between gap-4">
+            <Link href="/temples" className="text-theme-accent hover:opacity-80 font-medium">
+              ← Temples &amp; Pilgrimage
+            </Link>
+            <Link href="/culture/divya-desams" className="text-theme-accent-secondary hover:opacity-80 font-medium text-sm">
+              Explore 108 Divya Desams →
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (id === "sacred-rivers") {
+    return (
+      <div className="min-h-screen bg-theme-bg text-theme-text transition-colors duration-300">
+        <div className="bg-gradient-to-br from-cyan-950 via-blue-900 to-teal-900 py-20 px-4 relative overflow-hidden">
+          <div
+            className="absolute inset-0 opacity-15"
+            style={{ backgroundImage: "radial-gradient(ellipse at 50% 50%, rgba(255,220,120,0.4) 0%, transparent 60%)" }}
+          />
+          <div className="max-w-4xl mx-auto text-center relative">
+            <div className="text-7xl mb-5">🌊</div>
+            <h1 className="text-3xl md:text-5xl font-bold text-white mb-3">
+              Sacred Rivers of India
+            </h1>
+            <p className="text-cyan-100 max-w-2xl mx-auto text-base md:text-lg">
+              Discover the Sapta Nadi and revered rivers of Bharat — photographs, exact origin springs &amp; glaciers, pilgrimage towns, and spiritual significance.
+            </p>
+          </div>
+        </div>
+        <div className="max-w-6xl mx-auto px-4 py-12">
+          <SacredRiversExplorer />
+          <div className="mt-10 pt-8 border-t border-theme-border flex flex-wrap justify-between gap-4">
+            <Link href="/culture" className="text-theme-accent hover:opacity-80 font-medium">
+              ← Culture &amp; Traditions
+            </Link>
+            <Link href="/temples" className="text-theme-accent-secondary hover:opacity-80 font-medium text-sm">
+              Temples &amp; Pilgrimage →
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (id === "divya-desams") {
+    return (
+      <div className="min-h-screen bg-theme-bg text-theme-text transition-colors duration-300">
+        <div className="bg-gradient-to-br from-blue-900 via-indigo-900 to-amber-900 py-20 px-4 relative overflow-hidden">
+          <div
+            className="absolute inset-0 opacity-15"
+            style={{ backgroundImage: "radial-gradient(ellipse at 50% 50%, rgba(255,200,50,0.45) 0%, transparent 60%)" }}
+          />
+          <div className="max-w-4xl mx-auto text-center relative">
+            <div className="text-7xl mb-5">🌸</div>
+            <h1 className="text-3xl md:text-5xl font-bold text-white mb-3">
+              108 Divya Desams
+            </h1>
+            <p className="text-amber-200 max-w-2xl mx-auto text-base md:text-lg">
+              The 108 sacred abodes of Lord Vishnu (Divya Deshalu) celebrated by the 12 Alvar saints across Chola Nadu, Thondai Nadu, Pandya Nadu, Malai Nadu, Nadu Nadu, North India, and the celestial realm.
+            </p>
+          </div>
+        </div>
+
+        <div className="max-w-6xl mx-auto px-4 py-12">
+          <DivyaDesamsExplorer />
+
+          <div className="mt-10 pt-8 border-t border-theme-border flex flex-wrap justify-between gap-4">
+            <Link href="/temples" className="text-theme-accent hover:opacity-80 font-medium">
+              ← Temples &amp; Pilgrimage
+            </Link>
+            <Link href="/culture" className="text-theme-accent-secondary hover:opacity-80 font-medium text-sm">
+              Culture &amp; Traditions →
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   const page = CULTURE_PAGES[id];
   if (!page) notFound();
 
   return (
-    <div className="min-h-screen bg-[#FFF8E7]">
+    <div className="min-h-screen bg-theme-bg text-theme-text transition-colors duration-300">
       <div className="bg-gradient-to-br from-amber-800 via-orange-900 to-red-900 py-20 px-4 relative overflow-hidden">
         <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(ellipse at 50% 50%, rgba(255,200,50,0.4) 0%, transparent 60%)" }} />
         <div className="max-w-4xl mx-auto text-center relative">
@@ -177,18 +384,18 @@ export default async function CultureSubPage({ params }: { params: Promise<{ id:
       <div className="max-w-4xl mx-auto px-4 py-12">
         <div className="space-y-8">
           {page.content.map((section, i) => (
-            <div key={i} className="bg-white border border-amber-100 rounded-2xl p-6 hover:shadow-md transition-shadow">
-              <h2 className="text-xl font-bold text-gray-900 mb-4">{section.heading}</h2>
-              <div className="text-gray-700 leading-relaxed whitespace-pre-line">{section.body}</div>
+            <div key={i} className="bg-theme-surface border border-theme-border rounded-2xl p-6 hover:shadow-md transition-shadow">
+              <h2 className="text-xl font-bold text-theme-text mb-4">{section.heading}</h2>
+              <div className="text-theme-muted leading-relaxed whitespace-pre-line">{section.body}</div>
             </div>
           ))}
         </div>
 
-        <div className="mt-10 pt-8 border-t border-amber-100 flex justify-between">
-          <Link href="/culture" className="text-orange-600 hover:text-orange-800 font-medium">
+        <div className="mt-10 pt-8 border-t border-theme-border flex justify-between">
+          <Link href="/culture" className="text-theme-accent hover:opacity-80 font-medium">
             ← Culture & Traditions
           </Link>
-          <Link href="/scriptures" className="text-orange-600 hover:text-orange-800 font-medium text-sm">
+          <Link href="/scriptures" className="text-theme-accent-secondary hover:opacity-80 font-medium text-sm">
             Sacred Scriptures →
           </Link>
         </div>

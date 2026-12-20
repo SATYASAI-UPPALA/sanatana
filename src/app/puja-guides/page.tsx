@@ -1,4 +1,7 @@
+"use client";
 import Link from "next/link";
+import { useStore } from "@/store/useStore";
+import { useT } from "@/lib/translations";
 
 const PUJA_GUIDES = [
   {
@@ -85,6 +88,9 @@ const LIFECYCLE_RITUALS = [
 ];
 
 export default function PujaGuidesPage() {
+  const { language } = useStore();
+  const tr = useT(language);
+
   return (
     <div className="min-h-screen bg-cream">
       {/* Hero */}
@@ -93,10 +99,10 @@ export default function PujaGuidesPage() {
         <div className="max-w-screen-xl mx-auto text-center relative">
           <div className="text-6xl mb-4">🔱</div>
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Hindu Puja Guides
+            {tr("puja.title")}
           </h1>
           <p className="text-amber-200 text-lg max-w-2xl mx-auto">
-            Step-by-step puja procedures, required materials, mantras, and practical guidance for Hindu rituals.
+            {tr("puja.subtitle")}
           </p>
         </div>
       </div>

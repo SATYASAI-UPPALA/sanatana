@@ -68,12 +68,15 @@ export interface PanchangamDay {
   samvatsara: string;
   sunrise: string;
   sunset: string;
+  dayLength?: string;
+  timezone?: string;
   moonrise: string;
   moonset: string;
   rahuKalam: string;
   yamagandam: string;
   gulikaKalam: string;
   abhijitMuhurtham: string;
+  brahmaMuhurtham?: string;
   festivals: string[];
   isEkadashi: boolean;
   isPurnima: boolean;

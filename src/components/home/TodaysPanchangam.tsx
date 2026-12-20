@@ -1,73 +1,100 @@
 "use client";
-import { useMemo } from "react";
+import { useMemo, useState, useEffect } from "react";
 import Link from "next/link";
 import { getPanchangam } from "@/lib/panchangam";
 import { useStore } from "@/store/useStore";
 import { useT } from "@/lib/translations";
-import { Sun, Moon, Clock, AlertCircle } from "lucide-react";
+import { translateTerm, translateTithi, translateMasa, translateYoga } from "@/lib/panchangam-translations";
+import { Sun, Moon, Clock, AlertCircle, MapPin } from "lucide-react";
 
 export default function TodaysPanchangam() {
-  const { selectedLocation, language } = useStore();
+  const { selectedLocation, language, setLocationPromptOpen } = useStore();
   const tr = useT(language);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const panchangam = useMemo(
-    () => getPanchangam(new Date(), selectedLocation.lat, selectedLocation.lng),
+    () =>
+      getPanchangam(
+        new Date(),
+        selectedLocation.lat,
+        selectedLocation.lng,
+        selectedLocation.timezone
+      ),
     [selectedLocation]
   );
 
   const cards = [
-    { label: tr("panchangam.tithi"), value: panchangam.tithi, icon: "🌙", color: "from-blue-50 to-indigo-50 border-blue-200" },
-    { label: tr("panchangam.nakshatra"), value: panchangam.nakshatra, icon: "⭐", color: "from-yellow-50 to-amber-50 border-yellow-200" },
-    { label: tr("panchangam.yoga"), value: panchangam.yoga, icon: "🔱", color: "from-purple-50 to-violet-50 border-purple-200" },
-    { label: tr("panchangam.karana"), value: panchangam.karana, icon: "🌀", color: "from-green-50 to-emerald-50 border-green-200" },
-    { label: tr("panchangam.vara"), value: panchangam.vara, icon: "📅", color: "from-orange-50 to-amber-50 border-orange-200" },
-    { label: tr("panchangam.masa"), value: panchangam.masa, icon: "📆", color: "from-rose-50 to-pink-50 border-rose-200" },
+    { label: tr("panchangam.tithi"), value: translateTithi(panchangam.tithi, language), icon: "🌙" },
+    { label: tr("panchangam.nakshatra"), value: translateTerm(panchangam.nakshatra, language), icon: "⭐" },
+    { label: tr("panchangam.yoga"), value: translateYoga(panchangam.yoga, language), icon: "🔱" },
+    { label: tr("panchangam.karana"), value: translateTerm(panchangam.karana, language), icon: "🌀" },
+    { label: tr("panchangam.vara"), value: translateTerm(panchangam.vara, language), icon: "📅" },
+    { label: tr("panchangam.masa"), value: translateMasa(panchangam.masa, language), icon: "📆" },
   ];
 
   const timeCards = [
-    { label: tr("panchangam.sunrise"), value: panchangam.sunrise, icon: <Sun className="w-4 h-4 text-orange-500" /> },
-    { label: tr("panchangam.sunset"), value: panchangam.sunset, icon: <Moon className="w-4 h-4 text-indigo-500" /> },
-    { label: tr("panchangam.rahu"), value: panchangam.rahuKalam, icon: <AlertCircle className="w-4 h-4 text-red-500" /> },
-    { label: tr("panchangam.abhijit"), value: panchangam.abhijitMuhurtham, icon: <Clock className="w-4 h-4 text-green-500" /> },
+    { label: tr("panchangam.sunrise"), value: panchangam.sunrise, sub: `${tr("panchangam.day_length")}: ${panchangam.dayLength}`, icon: <Sun className="w-4 h-4 text-theme-accent" /> },
+    { label: tr("panchangam.sunset"), value: panchangam.sunset, sub: panchangam.timezone, icon: <Moon className="w-4 h-4 text-theme-accent-secondary" /> },
+    { label: tr("panchangam.rahu"), value: panchangam.rahuKalam, sub: tr("panchangam.inauspicious"), icon: <AlertCircle className="w-4 h-4 text-theme-accent" /> },
+    { label: tr("panchangam.abhijit"), value: panchangam.abhijitMuhurtham, sub: tr("panchangam.most_auspicious"), icon: <Clock className="w-4 h-4 text-theme-accent-secondary" /> },
   ];
 
   const today = new Date();
-  const dateStr = today.toLocaleDateString("en-IN", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+  const dateStr = mounted
+    ? today.toLocaleDateString(language === "en" ? "en-IN" : `${language}-IN`, { weekday: "long", year: "numeric", month: "long", day: "numeric" })
+    : "";
 
   return (
-    <section className="py-16 bg-gradient-to-b from-amber-50 to-orange-50">
+    <section className="py-16 bg-theme-bg transition-colors duration-300 notranslate" translate="no">
       <div className="max-w-screen-xl mx-auto px-4">
         <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 bg-amber-100 text-amber-800 px-4 py-1.5 rounded-full text-sm font-medium mb-4">
-            <span>🌅</span> Today&apos;s Spiritual Highlights
+          <div className="inline-flex items-center gap-2 bg-theme-surface border border-theme-border text-theme-accent px-4 py-1.5 rounded-full text-sm font-medium mb-4">
+            <span>🌅</span> {tr("home.panchangam.highlights")}
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">{tr("home.panchangam.title")}</h2>
-          <p className="text-gray-500 text-sm">{dateStr}</p>
-          <p className="text-amber-700 text-sm font-medium mt-1">
-            📍 {selectedLocation.name} · {tr("panchangam.samvatsara")}: {panchangam.samvatsara}
-          </p>
+          <h2 className="text-3xl md:text-4xl font-bold text-theme-text mb-2">{tr("home.panchangam.title")}</h2>
+          <p className="text-theme-muted text-sm min-h-[20px]">{dateStr}</p>
+          <div className="flex flex-wrap items-center justify-center gap-2 mt-2">
+            <button
+              onClick={() => setLocationPromptOpen(true)}
+              className="inline-flex items-center gap-1.5 bg-theme-surface hover:border-theme-accent border border-theme-border text-theme-text px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors shadow-sm"
+              title="Change location for Panchangam, sunrise & sunset"
+            >
+              <MapPin className="w-3.5 h-3.5 text-theme-accent" />
+              <span>{mounted ? selectedLocation.name : tr("common.loading")}</span>
+              <span className="text-xs text-theme-accent underline underline-offset-2 ml-1">{tr("location.change")}</span>
+            </button>
+            <span className="text-theme-accent-secondary text-sm font-medium">
+              · {tr("panchangam.samvatsara")}: {mounted ? panchangam.samvatsara : "—"}
+            </span>
+          </div>
         </div>
 
         {/* Special day badges */}
-        <div className="flex flex-wrap justify-center gap-3 mb-8">
-          {panchangam.isEkadashi && (
-            <span className="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold">🔵 Ekadashi Today</span>
-          )}
-          {panchangam.isPurnima && (
-            <span className="bg-yellow-100 text-yellow-800 px-4 py-2 rounded-full text-sm font-semibold">🌕 Purnima Today</span>
-          )}
-          {panchangam.isAmavasya && (
-            <span className="bg-gray-100 text-gray-700 px-4 py-2 rounded-full text-sm font-semibold">🌑 Amavasya Today</span>
-          )}
-        </div>
+        {mounted && (panchangam.isEkadashi || panchangam.isPurnima || panchangam.isAmavasya) && (
+          <div className="flex flex-wrap justify-center gap-3 mb-8">
+            {panchangam.isEkadashi && (
+              <span className="bg-theme-surface border border-theme-accent-secondary text-theme-accent-secondary px-4 py-2 rounded-full text-sm font-semibold">🔵 Ekadashi Today</span>
+            )}
+            {panchangam.isPurnima && (
+              <span className="bg-theme-surface border border-theme-accent-secondary text-theme-accent-secondary px-4 py-2 rounded-full text-sm font-semibold">🌕 Purnima Today</span>
+            )}
+            {panchangam.isAmavasya && (
+              <span className="bg-theme-surface border border-theme-border text-theme-text px-4 py-2 rounded-full text-sm font-semibold">🌑 Amavasya Today</span>
+            )}
+          </div>
+        )}
 
         {/* Panchangam cards */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-6">
           {cards.map((c) => (
-            <div key={c.label} className={`bg-gradient-to-br ${c.color} border rounded-2xl p-4 text-center hover:shadow-md transition-shadow`}>
+            <div key={c.label} className="bg-theme-surface border border-theme-border rounded-2xl p-4 text-center hover:shadow-md hover:border-theme-accent transition-all">
               <div className="text-2xl mb-2">{c.icon}</div>
-              <div className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">{c.label}</div>
-              <div className="text-sm font-bold text-gray-800 leading-tight">{c.value}</div>
+              <div className="text-xs font-medium text-theme-muted uppercase tracking-wide mb-1">{c.label}</div>
+              <div className="text-sm font-bold text-theme-text leading-tight">{mounted ? c.value : "—"}</div>
             </div>
           ))}
         </div>
@@ -75,41 +102,43 @@ export default function TodaysPanchangam() {
         {/* Time cards */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
           {timeCards.map((c) => (
-            <div key={c.label} className="bg-white border border-amber-100 rounded-2xl p-4 text-center hover:shadow-md transition-shadow">
+            <div key={c.label} className="bg-theme-surface border border-theme-border rounded-2xl p-4 text-center hover:shadow-md hover:border-theme-accent-secondary transition-all">
               <div className="flex justify-center mb-2">{c.icon}</div>
-              <div className="text-xs font-medium text-gray-500 mb-1">{c.label}</div>
-              <div className="text-sm font-bold text-gray-800">{c.value}</div>
+              <div className="text-xs font-medium text-theme-muted mb-1">{c.label}</div>
+              <div className="text-sm font-bold text-theme-text">{mounted ? c.value : "—"}</div>
+              {mounted && c.sub && <div className="text-[11px] text-theme-muted mt-0.5 truncate">{c.sub}</div>}
             </div>
           ))}
         </div>
 
         {/* Meta row */}
-        <div className="bg-white border border-amber-100 rounded-2xl p-6 max-w-2xl mx-auto">
+        <div className="bg-theme-surface border border-theme-border rounded-2xl p-6 max-w-2xl mx-auto">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-center">
             <div>
-              <div className="text-gray-500 text-xs mb-1">{tr("panchangam.paksha")}</div>
-              <div className="font-semibold text-gray-800">{panchangam.paksha}</div>
+              <div className="text-theme-muted text-xs mb-1">{tr("panchangam.paksha")}</div>
+              <div className="font-semibold text-theme-text">{mounted ? translateTerm(panchangam.paksha, language) : "—"}</div>
             </div>
             <div>
-              <div className="text-gray-500 text-xs mb-1">{tr("panchangam.ritu")}</div>
-              <div className="font-semibold text-gray-800">{panchangam.ritu.split("(")[0].trim()}</div>
+              <div className="text-theme-muted text-xs mb-1">{tr("panchangam.ritu")}</div>
+              <div className="font-semibold text-theme-text">{mounted ? translateTerm(panchangam.ritu, language).split("(")[0].trim() : "—"}</div>
             </div>
             <div>
-              <div className="text-gray-500 text-xs mb-1">{tr("panchangam.ayana")}</div>
-              <div className="font-semibold text-gray-800">{panchangam.ayana.split("(")[0].trim()}</div>
+              <div className="text-theme-muted text-xs mb-1">{tr("panchangam.ayana")}</div>
+              <div className="font-semibold text-theme-text">{mounted ? translateTerm(panchangam.ayana, language).split("(")[0].trim() : "—"}</div>
             </div>
             <div>
-              <div className="text-gray-500 text-xs mb-1">{tr("panchangam.samvatsara")}</div>
-              <div className="font-semibold text-gray-800">{panchangam.samvatsara}</div>
+              <div className="text-theme-muted text-xs mb-1">{tr("panchangam.samvatsara")}</div>
+              <div className="font-semibold text-theme-text">{mounted ? panchangam.samvatsara : "—"}</div>
             </div>
           </div>
         </div>
 
         <div className="text-center mt-6">
-          <Link href="/panchangam"
-            className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-600 to-amber-600 text-white font-semibold px-6 py-3 rounded-xl hover:from-orange-700 hover:to-amber-700 transition-all shadow-md"
+          <Link
+            href="/panchangam"
+            className="inline-flex items-center gap-2 bg-theme-accent text-theme-accent-text font-semibold px-6 py-3 rounded-xl hover:opacity-90 transition-opacity shadow-md"
           >
-            📅 View Full Panchangam
+            📅 {tr("home.panchangam.view_full")}
           </Link>
         </div>
       </div>

@@ -4,6 +4,8 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import StoreBootstrap from "@/components/layout/StoreBootstrap";
 import LanguageBanner from "@/components/layout/LanguageBanner";
+import LocationPrompt from "@/components/layout/LocationPrompt";
+import AutoTranslator from "@/components/layout/AutoTranslator";
 
 export const metadata: Metadata = {
   title: {
@@ -27,19 +29,26 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme="tala-patra" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var r=localStorage.getItem("sanatana-store");if(r){var s=JSON.parse(r);var t=s&&s.state&&s.state.theme;var ok=["tala-patra","chola-bronze","kailasa-vibhuti","kashi-sandstone"];if(ok.indexOf(t)!==-1){document.documentElement.setAttribute("data-theme",t);if(t==="chola-bronze"||t==="kailasa-vibhuti")document.documentElement.classList.add("dark");}}}catch(e){}})();`,
+          }}
+        />
         <link
           href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif+Telugu:wght@400;600;700&family=Noto+Serif+Tamil:wght@400;600;700&family=Noto+Serif+Kannada:wght@400;600;700&family=Noto+Serif+Malayalam:wght@400;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="antialiased bg-amber-50 transition-colors duration-200" suppressHydrationWarning>
+      <body className="antialiased bg-theme-bg text-theme-text transition-colors duration-300" suppressHydrationWarning>
         <StoreBootstrap />
         <Navbar />
         <main className="pt-[88px]">{children}</main>
         <Footer />
         <LanguageBanner />
+        <LocationPrompt />
+        <AutoTranslator />
       </body>
     </html>
   );

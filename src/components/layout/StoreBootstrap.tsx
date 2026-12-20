@@ -1,18 +1,18 @@
 "use client";
 import { useEffect } from "react";
-import { useStore, initDarkMode } from "@/store/useStore";
+import { useStore, applyTheme } from "@/store/useStore";
 
 /**
  * Runs once on client mount to sync persisted store values to the DOM.
- * Place inside layout BEFORE Navbar so dark mode / fonts apply immediately.
+ * Place inside layout BEFORE Navbar so theme / fonts apply immediately.
  */
 export default function StoreBootstrap() {
-  const { darkMode, language } = useStore();
+  const { theme, language } = useStore();
 
-  // Sync dark mode on first render
+  // Sync theme attribute on mount and whenever theme changes
   useEffect(() => {
-    initDarkMode(darkMode);
-  }, [darkMode]);
+    applyTheme(theme);
+  }, [theme]);
 
   // Apply font class based on language script
   useEffect(() => {

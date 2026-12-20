@@ -1,4 +1,7 @@
+"use client";
 import Link from "next/link";
+import { useStore } from "@/store/useStore";
+import { useT } from "@/lib/translations";
 
 const CULTURE_TOPICS = [
   {
@@ -95,6 +98,9 @@ const WISDOM_QUOTES = [
 ];
 
 export default function CulturePage() {
+  const { language } = useStore();
+  const tr = useT(language);
+
   return (
     <div className="min-h-screen bg-cream">
       {/* Hero */}
@@ -103,10 +109,10 @@ export default function CulturePage() {
         <div className="max-w-screen-xl mx-auto text-center relative">
           <div className="text-6xl mb-4">🏺</div>
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Hindu Traditions & Culture
+            {tr("culture.title")}
           </h1>
           <p className="text-amber-200 text-lg max-w-2xl mx-auto">
-            Explore the philosophy, symbols, sacred sites, classical arts, and timeless wisdom of Hindu civilization.
+            {tr("culture.subtitle")}
           </p>
         </div>
       </div>

@@ -11,7 +11,7 @@ export default function ProfilePage() {
   const {
     language, setLanguage,
     darkMode, toggleDarkMode,
-    selectedLocation, setLocation,
+    selectedLocation, setLocation, setLocationPromptOpen,
     bookmarks, removeBookmark,
     recentlyViewed,
   } = useStore();
@@ -26,7 +26,7 @@ export default function ProfilePage() {
           <div className="w-20 h-20 rounded-full bg-white bg-opacity-20 flex items-center justify-center mx-auto mb-4 border-2 border-amber-400 border-opacity-50">
             <User className="w-10 h-10 text-white" />
           </div>
-          <h1 className="text-2xl font-bold text-white mb-1">My Sanatana Profile</h1>
+          <h1 className="text-2xl font-bold text-white mb-1">{tr("profile.title")}</h1>
           <p className="text-amber-200 text-sm">📍 {selectedLocation.name} · 🌐 {LANGUAGE_OPTIONS.find(l => l.code === language)?.nativeName}</p>
         </div>
       </div>
@@ -47,7 +47,7 @@ export default function ProfilePage() {
                 activeTab === tab ? "bg-orange-600 text-white shadow" : "text-gray-600 hover:text-orange-600"
               }`}
             >
-              {tab === "settings" ? "⚙️ Settings" : tab === "bookmarks" ? "🔖 Bookmarks" : "🕐 Recent"}
+              {tab === "settings" ? `⚙️ ${tr("profile.settings")}` : tab === "bookmarks" ? `🔖 ${tr("profile.bookmarks")}` : `🕐 ${tr("profile.recent")}`}
             </button>
           ))}
         </div>
@@ -59,7 +59,7 @@ export default function ProfilePage() {
             <div className="bg-white border border-amber-100 rounded-2xl p-6">
               <div className="flex items-center gap-2 mb-4">
                 <Globe className="w-5 h-5 text-orange-500" />
-                <h3 className="font-bold text-gray-900">Language / भाषा / భాష</h3>
+                <h3 className="font-bold text-gray-900">{tr("profile.language")} / भाषा / భాష</h3>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                 {LANGUAGE_OPTIONS.map((opt) => (
@@ -83,7 +83,7 @@ export default function ProfilePage() {
                 <div className="flex items-center gap-3">
                   {darkMode ? <Moon className="w-5 h-5 text-indigo-500" /> : <Sun className="w-5 h-5 text-amber-500" />}
                   <div>
-                    <div className="font-semibold text-gray-900 text-sm">{darkMode ? "Dark Mode" : "Light Mode"}</div>
+                    <div className="font-semibold text-gray-900 text-sm">{darkMode ? tr("profile.dark_mode") : tr("profile.light_mode")}</div>
                     <div className="text-xs text-gray-500">Change website appearance</div>
                   </div>
                 </div>
@@ -97,23 +97,38 @@ export default function ProfilePage() {
 
             {/* Location */}
             <div className="bg-white border border-amber-100 rounded-2xl p-6">
-              <div className="flex items-center gap-2 mb-4">
-                <span>📍</span>
-                <h3 className="font-bold text-gray-900">Panchangam Location</h3>
+              <div className="flex items-center justify-between gap-2 mb-4">
+                <div className="flex items-center gap-2">
+                  <span>📍</span>
+                  <h3 className="font-bold text-gray-900">{tr("profile.location")}</h3>
+                </div>
+                <button
+                  onClick={() => setLocationPromptOpen(true)}
+                  className="text-xs font-semibold text-orange-600 hover:text-orange-700 bg-orange-50 hover:bg-orange-100 px-3 py-1.5 rounded-full transition-colors"
+                >
+                  Auto-detect / Search
+                </button>
               </div>
               <select
                 value={selectedLocation.name}
                 onChange={(e) => {
                   const loc = LOCATIONS.find(l => l.name === e.target.value);
-                  if (loc) setLocation(loc);
+                  if (loc) setLocation(loc, "manual");
                 }}
                 className="w-full px-4 py-3 rounded-xl border border-amber-200 bg-amber-50 text-gray-700 focus:outline-none focus:ring-2 focus:ring-orange-400 text-sm"
               >
+                {!LOCATIONS.some((l) => l.name === selectedLocation.name) && (
+                  <option value={selectedLocation.name}>
+                    📍 {selectedLocation.name}{selectedLocation.region ? ` (${selectedLocation.region})` : ""}
+                  </option>
+                )}
                 {LOCATIONS.map((loc) => (
                   <option key={loc.name} value={loc.name}>📍 {loc.name}</option>
                 ))}
               </select>
-              <p className="text-xs text-gray-500 mt-2">Used for sunrise/sunset and Rahu Kalam calculations in the Panchangam.</p>
+              <p className="text-xs text-gray-500 mt-2">
+                Used for sunrise/sunset, Tithi, Nakshatra, and Rahu Kalam calculations ({selectedLocation.timezone}).
+              </p>
             </div>
           </div>
         )}

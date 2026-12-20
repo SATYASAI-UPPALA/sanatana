@@ -2,6 +2,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { SCRIPTURES } from "@/lib/scriptures-data";
+import { useStore } from "@/store/useStore";
+import { useT } from "@/lib/translations";
 
 const CATEGORIES = [
   { id: "all", label: "All Scriptures", emoji: "📚" },
@@ -22,6 +24,8 @@ const categoryColors: Record<string, string> = {
 };
 
 export default function ScripturesPage() {
+  const { language } = useStore();
+  const tr = useT(language);
   const [activeCategory, setActiveCategory] = useState("all");
 
   const filtered = SCRIPTURES.filter(
@@ -36,10 +40,10 @@ export default function ScripturesPage() {
         <div className="max-w-screen-xl mx-auto text-center relative">
           <div className="text-6xl mb-4">📜</div>
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Hindu Sacred Scriptures
+            {tr("scriptures.title")}
           </h1>
           <p className="text-emerald-200 text-lg max-w-2xl mx-auto">
-            Explore the Vedas, Upanishads, Bhagavad Gita, Ramayana, Mahabharata, and Puranas — the eternal wisdom of Sanatana Dharma.
+            {tr("scriptures.subtitle")}
           </p>
         </div>
       </div>

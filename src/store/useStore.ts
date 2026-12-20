@@ -2,9 +2,11 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { Language } from "@/types";
-import { LOCATIONS } from "@/lib/panchangam";
+import { LOCATIONS, PanchangLocation } from "@/lib/panchangam";
+import { DEFAULT_THEME, ThemeId, getThemeOption, isValidTheme } from "@/lib/themes";
 
-type Location = (typeof LOCATIONS)[0];
+export type LocationStatus = "idle" | "detecting" | "granted" | "denied" | "error";
+export type LocationSource = "default" | "gps" | "manual";
 
 interface AppStore {
   language: Language;
@@ -12,8 +14,17 @@ interface AppStore {
   darkMode: boolean;
   toggleDarkMode: () => void;
   setDarkMode: (val: boolean) => void;
-  selectedLocation: Location;
-  setLocation: (location: Location) => void;
+  theme: ThemeId;
+  setTheme: (theme: ThemeId) => void;
+  selectedLocation: PanchangLocation;
+  locationSource: LocationSource;
+  setLocation: (location: PanchangLocation, source?: LocationSource) => void;
+  locationStatus: LocationStatus;
+  setLocationStatus: (status: LocationStatus) => void;
+  locationError: string | null;
+  setLocationError: (err: string | null) => void;
+  locationPromptOpen: boolean;
+  setLocationPromptOpen: (open: boolean) => void;
   searchQuery: string;
   setSearchQuery: (q: string) => void;
   bookmarks: string[];
@@ -32,17 +43,36 @@ export const useStore = create<AppStore>()(
 
       darkMode: false,
       toggleDarkMode: () => {
-        const next = !get().darkMode;
-        set({ darkMode: next });
-        applyDarkMode(next);
+        const nextDark = !get().darkMode;
+        const nextTheme: ThemeId = nextDark ? "chola-bronze" : "tala-patra";
+        set({ darkMode: nextDark, theme: nextTheme });
+        applyTheme(nextTheme);
       },
       setDarkMode: (val) => {
-        set({ darkMode: val });
-        applyDarkMode(val);
+        const nextTheme: ThemeId = val ? "chola-bronze" : "tala-patra";
+        set({ darkMode: val, theme: nextTheme });
+        applyTheme(nextTheme);
+      },
+
+      theme: DEFAULT_THEME,
+      setTheme: (theme) => {
+        const safeTheme: ThemeId = isValidTheme(theme) ? theme : DEFAULT_THEME;
+        const opt = getThemeOption(safeTheme);
+        set({ theme: safeTheme, darkMode: opt.isDark });
+        applyTheme(safeTheme);
       },
 
       selectedLocation: LOCATIONS[0],
-      setLocation: (location) => set({ selectedLocation: location }),
+      locationSource: "default",
+      setLocation: (location, source = "manual") =>
+        set({ selectedLocation: location, locationSource: source, locationError: null }),
+
+      locationStatus: "idle",
+      setLocationStatus: (status) => set({ locationStatus: status }),
+      locationError: null,
+      setLocationError: (err) => set({ locationError: err }),
+      locationPromptOpen: false,
+      setLocationPromptOpen: (open) => set({ locationPromptOpen: open }),
 
       searchQuery: "",
       setSearchQuery: (q) => set({ searchQuery: q }),
@@ -66,7 +96,9 @@ export const useStore = create<AppStore>()(
       partialize: (s) => ({
         language: s.language,
         darkMode: s.darkMode,
+        theme: s.theme,
         selectedLocation: s.selectedLocation,
+        locationSource: s.locationSource,
         bookmarks: s.bookmarks,
         recentlyViewed: s.recentlyViewed,
       }),
@@ -74,14 +106,21 @@ export const useStore = create<AppStore>()(
   )
 );
 
-function applyDarkMode(dark: boolean) {
+export function applyTheme(theme: ThemeId) {
   if (typeof document !== "undefined") {
-    document.documentElement.classList.toggle("dark", dark);
-    document.body.style.backgroundColor = dark ? "#0F0A05" : "#FFF8E7";
+    const safeTheme: ThemeId = isValidTheme(theme) ? theme : DEFAULT_THEME;
+    const opt = getThemeOption(safeTheme);
+    document.documentElement.setAttribute("data-theme", safeTheme);
+    document.documentElement.classList.toggle("dark", opt.isDark);
+    // Ensure no legacy inline background overrides the CSS variables
+    document.body.style.backgroundColor = "";
   }
 }
 
-// Called once on app boot to sync persisted dark mode with DOM
+// Called once on app boot to sync persisted dark mode / theme with DOM
 export function initDarkMode(dark: boolean) {
-  applyDarkMode(dark);
+  if (typeof document !== "undefined") {
+    document.documentElement.classList.toggle("dark", dark);
+    document.body.style.backgroundColor = "";
+  }
 }

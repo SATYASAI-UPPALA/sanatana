@@ -1,42 +1,54 @@
+"use client";
 import Link from "next/link";
+import { useStore } from "@/store/useStore";
+import { useT } from "@/lib/translations";
 
 export default function Footer() {
+  const { language } = useStore();
+  const tr = useT(language);
+
   return (
-    <footer className="bg-gray-950 text-gray-300 pt-16 pb-8">
+    <footer className="bg-theme-surface text-theme-text border-t border-theme-border pt-16 pb-8 transition-colors duration-300">
       {/* Om Divider */}
       <div className="max-w-screen-xl mx-auto px-4">
         <div className="flex items-center gap-4 mb-12">
-          <div className="flex-1 h-px bg-gradient-to-r from-transparent via-amber-600 to-transparent" />
-          <span className="text-amber-500 text-2xl">🕉️</span>
-          <div className="flex-1 h-px bg-gradient-to-r from-transparent via-amber-600 to-transparent" />
+          <div
+            className="flex-1 h-px"
+            style={{ background: "linear-gradient(to right, transparent, var(--accent-secondary), transparent)" }}
+          />
+          <span className="text-theme-accent-secondary text-2xl">🕉️</span>
+          <div
+            className="flex-1 h-px"
+            style={{ background: "linear-gradient(to right, transparent, var(--accent-secondary), transparent)" }}
+          />
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12 notranslate" translate="no">
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
-            <div className="text-2xl font-bold text-orange-400 mb-2">SANATANA</div>
-            <p className="text-sm text-gray-400 leading-relaxed mb-4">
-              Discover Hindu Culture & Heritage. Explore gods, festivals, scriptures, and the timeless wisdom of Sanatana Dharma.
+            <div className="text-2xl font-bold text-theme-accent mb-2" data-no-translate>SANATANA</div>
+            <p className="text-sm text-theme-muted leading-relaxed mb-4">
+              {tr("footer.description")}
             </p>
-            <p className="text-xs text-amber-600 italic">
-              "Sanatana Dharma is not a religion — it is a way of living in harmony with the cosmos."
+            <p className="text-xs text-theme-accent-secondary italic">
+              {tr("footer.quote")}
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-amber-400 font-semibold mb-4 text-sm uppercase tracking-wider">Explore</h3>
-            <ul className="space-y-2 text-sm">
+            <h3 className="text-theme-accent font-semibold mb-4 text-sm uppercase tracking-wider">{tr("footer.explore")}</h3>
+            <ul className="space-y-2 text-sm text-theme-muted">
               {[
-                ["Gods & Goddesses", "/gods"],
-                ["Hindu Festivals", "/festivals"],
-                ["Panchangam", "/panchangam"],
-                ["Sacred Scriptures", "/scriptures"],
-                ["Hindu Stories", "/stories"],
-                ["Puja Guides", "/puja-guides"],
+                [tr("nav.gods"), "/gods"],
+                [tr("nav.festivals"), "/festivals"],
+                [tr("nav.panchangam"), "/panchangam"],
+                [tr("nav.scriptures"), "/scriptures"],
+                [tr("nav.stories"), "/stories"],
+                [tr("nav.puja"), "/puja-guides"],
               ].map(([label, href]) => (
                 <li key={href}>
-                  <Link href={href} className="hover:text-orange-400 transition-colors">
+                  <Link href={href} className="hover:text-theme-accent transition-colors">
                     {label}
                   </Link>
                 </li>
@@ -46,18 +58,18 @@ export default function Footer() {
 
           {/* Sacred Sites */}
           <div>
-            <h3 className="text-amber-400 font-semibold mb-4 text-sm uppercase tracking-wider">Sacred Sites</h3>
-            <ul className="space-y-2 text-sm">
+            <h3 className="text-theme-accent font-semibold mb-4 text-sm uppercase tracking-wider">{tr("footer.sacred_sites")}</h3>
+            <ul className="space-y-2 text-sm text-theme-muted">
               {[
-                ["Temples & Pilgrimage", "/temples"],
-                ["12 Jyotirlingas", "/culture/jyotirlingas"],
-                ["Char Dham", "/culture/char-dham"],
-                ["108 Divya Desams", "/culture/divya-desams"],
-                ["51 Shakti Peethas", "/culture/shakti-peethas"],
-                ["Sacred Rivers", "/culture/sacred-rivers"],
+                [tr("nav.temples"), "/temples"],
+                [tr("footer.jyotirlingas"), "/culture/jyotirlingas"],
+                [tr("footer.char_dham"), "/culture/char-dham"],
+                [tr("footer.divya_desams"), "/culture/divya-desams"],
+                [tr("footer.shakti_peethas"), "/culture/shakti-peethas"],
+                [tr("footer.sacred_rivers"), "/culture/sacred-rivers"],
               ].map(([label, href]) => (
                 <li key={href}>
-                  <Link href={href} className="hover:text-orange-400 transition-colors">
+                  <Link href={href} className="hover:text-theme-accent transition-colors">
                     {label}
                   </Link>
                 </li>
@@ -67,18 +79,18 @@ export default function Footer() {
 
           {/* Learn */}
           <div>
-            <h3 className="text-amber-400 font-semibold mb-4 text-sm uppercase tracking-wider">Learn</h3>
-            <ul className="space-y-2 text-sm">
+            <h3 className="text-theme-accent font-semibold mb-4 text-sm uppercase tracking-wider">{tr("footer.learn")}</h3>
+            <ul className="space-y-2 text-sm text-theme-muted">
               {[
-                ["Bhagavad Gita", "/scriptures/bhagavad-gita"],
-                ["Hindu Philosophy", "/culture/philosophy"],
-                ["Hindu Symbols", "/culture/symbols"],
-                ["Hindu Traditions", "/culture"],
-                ["Children's Section", "/stories?children=true"],
-                ["Daily Wisdom", "/culture/daily-wisdom"],
+                [tr("footer.gita"), "/scriptures/bhagavad-gita"],
+                [tr("footer.philosophy"), "/culture/philosophy"],
+                [tr("footer.symbols"), "/culture/symbols"],
+                [tr("footer.traditions"), "/culture"],
+                [tr("footer.children"), "/stories?children=true"],
+                [tr("footer.daily_wisdom"), "/culture/daily-wisdom"],
               ].map(([label, href]) => (
                 <li key={href}>
-                  <Link href={href} className="hover:text-orange-400 transition-colors">
+                  <Link href={href} className="hover:text-theme-accent transition-colors">
                     {label}
                   </Link>
                 </li>
@@ -88,20 +100,25 @@ export default function Footer() {
         </div>
 
         {/* Important Disclaimer */}
-        <div className="border border-amber-900/40 rounded-xl p-4 mb-8 bg-amber-950/20">
-          <p className="text-xs text-gray-400 leading-relaxed">
-            <strong className="text-amber-400">Content Notice:</strong> This website presents Hindu traditions, stories, and practices from multiple traditions and sources. We acknowledge that customs, interpretations, and practices vary significantly across regions, sampradayas, families, and traditions. Content is presented for educational purposes. For religious rituals and practices, please consult your family traditions and qualified priests. We do not claim any single tradition as universally authoritative. All content is presented with deep respect for the diversity of Sanatana Dharma.
+        <div
+          key={language}
+          translate={language === "te" || language === "hi" || language === "ta" ? "no" : undefined}
+          className={`border border-theme-border rounded-xl p-4 mb-8 bg-theme-bg ${
+            language === "te" || language === "hi" || language === "ta" ? "notranslate" : ""
+          }`}
+        >
+          <p className="text-xs text-theme-muted leading-relaxed">
+            <strong className="text-theme-accent">{tr("footer.notice")}:</strong>{" "}
+            {tr("footer.notice_body")}
           </p>
         </div>
 
-        <div className="border-t border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-gray-500">
-            © {new Date().getFullYear()} Sanatana — Discover Hindu Culture & Heritage
+        <div className="border-t border-theme-border pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 notranslate" translate="no">
+          <p className="text-sm text-theme-muted">
+            © {new Date().getFullYear()} {tr("footer.copyright")}
           </p>
-          <div className="flex items-center gap-2 text-xs text-gray-500">
-            <span>Made with</span>
-            <span className="text-red-500">❤️</span>
-            <span>for Bharat</span>
+          <div className="flex items-center gap-2 text-xs text-theme-muted">
+            <span>{tr("footer.made_with")}</span>
           </div>
         </div>
       </div>

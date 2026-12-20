@@ -3,6 +3,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { STORIES } from "@/lib/stories-data";
+import { useStore } from "@/store/useStore";
+import { useT } from "@/lib/translations";
 
 const CATEGORIES = [
   { id: "all", label: "All Stories", emoji: "📚" },
@@ -16,6 +18,8 @@ const CATEGORIES = [
 ];
 
 export default function StoriesPage() {
+  const { language } = useStore();
+  const tr = useT(language);
   const [activeCategory, setActiveCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -45,10 +49,10 @@ export default function StoriesPage() {
         <div className="max-w-screen-xl mx-auto text-center relative">
           <div className="text-6xl mb-4">📖</div>
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Hindu Stories & Mythology
+            {tr("stories.title")}
           </h1>
           <p className="text-purple-200 text-lg max-w-2xl mx-auto mb-6">
-            Ancient tales of gods, heroes, devotees, and sages — with moral lessons and spiritual wisdom for all ages.
+            {tr("stories.subtitle")}
           </p>
           <div className="relative max-w-md mx-auto">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-purple-300" />
@@ -56,7 +60,7 @@ export default function StoriesPage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search stories..."
+              placeholder={tr("stories.search")}
               className="w-full pl-12 pr-4 py-3 rounded-xl bg-white/10 border border-purple-400/30 text-white placeholder-purple-200/60 focus:outline-none focus:ring-2 focus:ring-purple-400"
             />
           </div>

@@ -4,6 +4,8 @@ import { DEITIES } from "@/lib/deities-data";
 import { FESTIVALS } from "@/lib/festivals-data";
 import { STORIES } from "@/lib/stories-data";
 import { BookOpen, Calendar, ArrowRight } from "lucide-react";
+import { useStore } from "@/store/useStore";
+import { useT } from "@/lib/translations";
 
 const SHLOKA_OF_DAY = {
   sanskrit: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन | मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ||",
@@ -13,26 +15,28 @@ const SHLOKA_OF_DAY = {
 };
 
 export default function FeaturedSection() {
+  const { language } = useStore();
+  const tr = useT(language);
   const deityOfWeek = DEITIES.find((d) => d.id === "krishna")!;
   const festivalOfMonth = FESTIVALS.find((f) => f.id === "deepavali")!;
   const storyOfDay = STORIES.find((s) => s.id === "ganesha-race")!;
 
   return (
-    <section className="py-20 bg-gradient-to-b from-gray-50 to-amber-50/20">
+    <section className="py-20 bg-theme-bg transition-colors duration-300">
       <div className="max-w-screen-xl mx-auto px-4">
         <div className="text-center mb-14">
-          <div className="inline-flex items-center gap-2 bg-amber-100 text-amber-800 px-4 py-1.5 rounded-full text-sm font-medium mb-4">
+          <div className="inline-flex items-center gap-2 bg-theme-surface border border-theme-border text-theme-accent px-4 py-1.5 rounded-full text-sm font-medium mb-4">
             <span>⭐</span>
-            Featured Content
+            {tr("home.featured.badge")}
           </div>
-          <h2 className="text-4xl font-bold text-gray-900 mb-3">
-            Daily Inspiration & Discovery
+          <h2 className="text-4xl font-bold text-theme-text mb-3">
+            {tr("home.featured.title")}
           </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {/* Deity of the Week */}
-          <div className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow group">
+          <div className="bg-theme-surface border border-theme-border rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all group">
             <div className="bg-gradient-to-br from-blue-600 to-indigo-700 p-8 text-center relative overflow-hidden">
               <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.3) 1px, transparent 1px)", backgroundSize: "20px 20px" }} />
               <span className="text-7xl block mb-3">{deityOfWeek.iconEmoji}</span>
@@ -41,19 +45,19 @@ export default function FeaturedSection() {
               <div className="text-blue-200 text-sm mt-1">{deityOfWeek.nameTelugu} · {deityOfWeek.nameHindi}</div>
             </div>
             <div className="p-6">
-              <p className="text-gray-600 text-sm leading-relaxed mb-4 line-clamp-3">
+              <p className="text-theme-muted text-sm leading-relaxed mb-4 line-clamp-3">
                 {deityOfWeek.description}
               </p>
               <div className="flex flex-wrap gap-2 mb-4">
                 {deityOfWeek.tags?.slice(0, 3).map((tag) => (
-                  <span key={tag} className="text-xs bg-blue-50 text-blue-700 px-2 py-1 rounded-full">
+                  <span key={tag} className="text-xs bg-theme-bg border border-theme-border text-theme-accent-secondary px-2 py-1 rounded-full">
                     {tag}
                   </span>
                 ))}
               </div>
               <Link
                 href={`/gods/${deityOfWeek.id}`}
-                className="inline-flex items-center gap-2 text-blue-600 font-semibold text-sm hover:text-blue-800 group-hover:translate-x-1 transition-transform"
+                className="inline-flex items-center gap-2 text-theme-accent font-semibold text-sm hover:opacity-80 group-hover:translate-x-1 transition-all"
               >
                 Learn About {deityOfWeek.name.split(" ").pop()} <ArrowRight className="w-4 h-4" />
               </Link>
@@ -61,7 +65,7 @@ export default function FeaturedSection() {
           </div>
 
           {/* Festival of the Month */}
-          <div className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow group">
+          <div className="bg-theme-surface border border-theme-border rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all group">
             <div className="bg-gradient-to-br from-orange-500 to-amber-600 p-8 text-center relative overflow-hidden">
               <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.3) 1px, transparent 1px)", backgroundSize: "20px 20px" }} />
               <span className="text-7xl block mb-3">{festivalOfMonth.iconEmoji}</span>
@@ -70,16 +74,16 @@ export default function FeaturedSection() {
               <div className="text-orange-100 text-sm mt-1">{festivalOfMonth.nameTelugu} · {festivalOfMonth.nameHindi}</div>
             </div>
             <div className="p-6">
-              <p className="text-gray-600 text-sm leading-relaxed mb-4 line-clamp-3">
+              <p className="text-theme-muted text-sm leading-relaxed mb-4 line-clamp-3">
                 {festivalOfMonth.description}
               </p>
               <div className="flex items-center gap-2 mb-4">
-                <Calendar className="w-4 h-4 text-orange-500" />
-                <span className="text-xs text-gray-500">{festivalOfMonth.tithiInfo}</span>
+                <Calendar className="w-4 h-4 text-theme-accent" />
+                <span className="text-xs text-theme-muted">{festivalOfMonth.tithiInfo}</span>
               </div>
               <Link
                 href={`/festivals/${festivalOfMonth.id}`}
-                className="inline-flex items-center gap-2 text-orange-600 font-semibold text-sm hover:text-orange-800 group-hover:translate-x-1 transition-transform"
+                className="inline-flex items-center gap-2 text-theme-accent font-semibold text-sm hover:opacity-80 group-hover:translate-x-1 transition-all"
               >
                 Full Festival Guide <ArrowRight className="w-4 h-4" />
               </Link>
@@ -87,7 +91,7 @@ export default function FeaturedSection() {
           </div>
 
           {/* Story of the Day */}
-          <div className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow group">
+          <div className="bg-theme-surface border border-theme-border rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all group">
             <div className="bg-gradient-to-br from-emerald-500 to-teal-600 p-8 text-center relative overflow-hidden">
               <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.3) 1px, transparent 1px)", backgroundSize: "20px 20px" }} />
               <span className="text-7xl block mb-3">{storyOfDay.iconEmoji}</span>
@@ -95,16 +99,16 @@ export default function FeaturedSection() {
               <h3 className="text-xl font-bold text-white leading-tight">{storyOfDay.title}</h3>
             </div>
             <div className="p-6">
-              <p className="text-gray-600 text-sm leading-relaxed mb-4 line-clamp-3">
+              <p className="text-theme-muted text-sm leading-relaxed mb-4 line-clamp-3">
                 {storyOfDay.description}
               </p>
-              <div className="bg-emerald-50 border border-emerald-100 rounded-lg p-3 mb-4">
-                <div className="text-xs text-emerald-700 font-medium mb-1">💡 Moral</div>
-                <p className="text-xs text-gray-600 line-clamp-2">{storyOfDay.moral}</p>
+              <div className="bg-theme-bg border border-theme-border rounded-lg p-3 mb-4">
+                <div className="text-xs text-theme-accent-secondary font-medium mb-1">💡 Moral</div>
+                <p className="text-xs text-theme-muted line-clamp-2">{storyOfDay.moral}</p>
               </div>
               <Link
                 href={`/stories/${storyOfDay.id}`}
-                className="inline-flex items-center gap-2 text-emerald-600 font-semibold text-sm hover:text-emerald-800 group-hover:translate-x-1 transition-transform"
+                className="inline-flex items-center gap-2 text-theme-accent font-semibold text-sm hover:opacity-80 group-hover:translate-x-1 transition-all"
               >
                 Read the Full Story <ArrowRight className="w-4 h-4" />
               </Link>
@@ -113,28 +117,34 @@ export default function FeaturedSection() {
         </div>
 
         {/* Shloka of the Day */}
-        <div className="mt-10 bg-gradient-to-br from-amber-900 to-orange-950 rounded-3xl p-8 md:p-12 relative overflow-hidden">
-          <div className="absolute inset-0 opacity-5" style={{ backgroundImage: "radial-gradient(circle at 20% 50%, rgba(255,200,50,0.5) 0%, transparent 50%), radial-gradient(circle at 80% 50%, rgba(255,100,0,0.5) 0%, transparent 50%)" }} />
+        <div className="mt-10 bg-theme-surface border border-theme-border rounded-3xl p-8 md:p-12 relative overflow-hidden shadow-md transition-colors duration-300">
+          <div
+            className="absolute inset-0 opacity-10 pointer-events-none"
+            style={{
+              backgroundImage:
+                "radial-gradient(circle at 20% 50%, var(--accent-secondary) 0%, transparent 50%), radial-gradient(circle at 80% 50%, var(--accent) 0%, transparent 50%)",
+            }}
+          />
           <div className="relative z-10 max-w-3xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 bg-amber-700/40 text-amber-300 px-4 py-1.5 rounded-full text-sm font-medium mb-6">
+            <div className="inline-flex items-center gap-2 bg-theme-bg border border-theme-border text-theme-accent px-4 py-1.5 rounded-full text-sm font-medium mb-6">
               <BookOpen className="w-4 h-4" />
-              Shloka of the Day
+              {tr("home.featured.shloka")}
             </div>
-            <div className="text-amber-100 text-xl md:text-2xl font-serif leading-loose mb-4" style={{ fontFamily: "Georgia, serif" }}>
+            <div className="text-theme-text text-xl md:text-2xl font-serif leading-loose mb-4" style={{ fontFamily: "Georgia, serif" }}>
               {SHLOKA_OF_DAY.sanskrit}
             </div>
-            <div className="text-amber-300/70 text-sm italic mb-6">
+            <div className="text-theme-accent-secondary text-sm italic mb-6">
               {SHLOKA_OF_DAY.transliteration}
             </div>
-            <div className="text-amber-100/80 text-base leading-relaxed mb-4">
+            <div className="text-theme-muted text-base leading-relaxed mb-4">
               &ldquo;{SHLOKA_OF_DAY.meaning}&rdquo;
             </div>
-            <div className="text-amber-400 text-sm font-medium">
+            <div className="text-theme-accent text-sm font-medium">
               — {SHLOKA_OF_DAY.source}
             </div>
             <Link
               href="/scriptures/bhagavad-gita"
-              className="mt-6 inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-gray-900 font-semibold px-6 py-3 rounded-xl transition-colors"
+              className="mt-6 inline-flex items-center gap-2 bg-theme-accent text-theme-accent-text font-semibold px-6 py-3 rounded-xl hover:opacity-90 transition-opacity shadow"
             >
               <BookOpen className="w-4 h-4" />
               Explore All 700 Verses

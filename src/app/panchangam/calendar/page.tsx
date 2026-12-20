@@ -1,13 +1,28 @@
 "use client";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
-import { getPanchangam, LOCATIONS } from "@/lib/panchangam";
+import { getPanchangam } from "@/lib/panchangam";
 import { useStore } from "@/store/useStore";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useT } from "@/lib/translations";
+import { translateTerm, translateTithi } from "@/lib/panchangam-translations";
+import { ChevronLeft, ChevronRight, MapPin } from "lucide-react";
+
+function toLocalDateStr(d: Date): string {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
 
 export default function CalendarPage() {
-  const { selectedLocation, setLocation } = useStore();
+  const { selectedLocation, setLocationPromptOpen, language } = useStore();
+  const tr = useT(language);
   const [currentDate, setCurrentDate] = useState(new Date());
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const year = currentDate.getFullYear();
   const month = currentDate.getMonth();
@@ -18,12 +33,12 @@ export default function CalendarPage() {
   const days = useMemo(() => {
     return Array.from({ length: daysInMonth }, (_, i) => {
       const date = new Date(year, month, i + 1);
-      const p = getPanchangam(date, selectedLocation.lat, selectedLocation.lng);
+      const p = getPanchangam(date, selectedLocation.lat, selectedLocation.lng, selectedLocation.timezone);
       return { date, day: i + 1, panchangam: p };
     });
   }, [year, month, selectedLocation]);
 
-  const monthName = currentDate.toLocaleString("en-IN", { month: "long", year: "numeric" });
+  const monthName = currentDate.toLocaleString(language === "en" ? "en-IN" : `${language}-IN`, { month: "long", year: "numeric" });
 
   const prevMonth = () => setCurrentDate(new Date(year, month - 1, 1));
   const nextMonth = () => setCurrentDate(new Date(year, month + 1, 1));
@@ -35,8 +50,8 @@ export default function CalendarPage() {
     <div className="min-h-screen bg-cream">
       <div className="bg-gradient-to-br from-blue-900 via-indigo-900 to-purple-900 py-16 px-4">
         <div className="max-w-screen-xl mx-auto text-center">
-          <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">Hindu Calendar</h1>
-          <p className="text-blue-200 text-sm">Monthly view with daily Tithi, Nakshatra, and festivals</p>
+          <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">{tr("panchangam.calendar_title")}</h1>
+          <p className="text-blue-200 text-sm">{tr("panchangam.calendar_subtitle")}</p>
         </div>
       </div>
 
@@ -56,18 +71,14 @@ export default function CalendarPage() {
 
         {/* Location */}
         <div className="flex justify-center mb-6">
-          <select
-            value={selectedLocation.name}
-            onChange={(e) => {
-              const loc = LOCATIONS.find((l) => l.name === e.target.value);
-              if (loc) setLocation(loc);
-            }}
-            className="px-4 py-2 rounded-xl border border-amber-200 bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm"
+          <button
+            onClick={() => setLocationPromptOpen(true)}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-amber-200 bg-white hover:bg-orange-50 text-gray-700 focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm font-medium transition-colors shadow-sm"
           >
-            {LOCATIONS.map((loc) => (
-              <option key={loc.name} value={loc.name}>{loc.name}</option>
-            ))}
-          </select>
+            <MapPin className="w-4 h-4 text-orange-500" />
+            <span>{mounted ? selectedLocation.name : tr("common.loading")}</span>
+            <span className="text-xs text-orange-600 ml-1">{tr("location.change")}</span>
+          </button>
         </div>
 
         {/* Calendar Grid */}
@@ -93,7 +104,7 @@ export default function CalendarPage() {
               return (
                 <Link
                   key={day}
-                  href={`/panchangam?date=${date.toISOString().split("T")[0]}`}
+                  href={`/panchangam?date=${toLocalDateStr(date)}`}
                   className={`border-b border-r border-amber-50 h-24 md:h-28 p-2 hover:bg-orange-50 transition-colors cursor-pointer ${
                     isToday(date) ? "bg-orange-50 border-orange-200" : ""
                   }`}
@@ -104,10 +115,10 @@ export default function CalendarPage() {
                     ) : day}
                   </div>
                   <div className="text-xs text-blue-600 leading-tight truncate">
-                    {p.tithi.split(" ").pop()}
+                    {translateTithi(p.tithi.split(" ").pop() ?? "", language)}
                   </div>
                   <div className="text-xs text-amber-600 leading-tight truncate">
-                    {p.nakshatra}
+                    {translateTerm(p.nakshatra, language)}
                   </div>
                   {p.isEkadashi && <div className="text-xs text-blue-500 font-medium">Ekadashi</div>}
                   {p.isPurnima && <div className="text-xs text-yellow-600 font-medium">🌕 Purnima</div>}
@@ -120,7 +131,7 @@ export default function CalendarPage() {
 
         <div className="mt-4 flex justify-center">
           <Link href="/panchangam" className="text-orange-600 hover:text-orange-800 font-medium text-sm">
-            ← Back to Today&apos;s Panchangam
+            ← {tr("panchangam.back_today")}
           </Link>
         </div>
       </div>
