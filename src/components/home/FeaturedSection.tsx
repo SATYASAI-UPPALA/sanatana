@@ -179,7 +179,7 @@ export default function FeaturedSection() {
                 className="inline-flex items-center gap-2 bg-theme-accent text-theme-accent-text font-semibold px-6 py-3 rounded-xl hover:opacity-90 transition-opacity shadow"
               >
                 <BookOpen className="w-4 h-4" />
-                Explore Gita Chapters
+                Explore All 700 Verses
               </Link>
               <button
                 onClick={handleCopyShloka}
