@@ -1,4 +1,5 @@
 import Link from "next/link";
+import VoiceNarrationBar from "@/components/audio/VoiceNarrationBar";
 
 const WISDOM_ITEMS = [
   {
@@ -57,6 +58,12 @@ export default function DailyWisdomPage() {
       </div>
 
       <div className="max-w-4xl mx-auto px-4 py-12">
+        <VoiceNarrationBar
+          title="Daily Spiritual Wisdom"
+          contentSelector="#wisdom-voice-content"
+          headingLabel="Listen to Today's Spiritual Wisdom"
+        />
+        <div id="wisdom-voice-content">
         {/* Wisdom Sections */}
         {WISDOM_ITEMS.map((section) => (
           <div key={section.type} className="mb-12">
@@ -93,6 +100,7 @@ export default function DailyWisdomPage() {
         </div>
 
         {/* Back */}
+        </div>
         <div className="border-t border-amber-100 pt-8 flex justify-between">
           <Link href="/culture" className="text-orange-600 hover:text-orange-800 font-medium">← Culture & Traditions</Link>
           <Link href="/scriptures/bhagavad-gita" className="text-orange-600 hover:text-orange-800 font-medium text-sm">Bhagavad Gita →</Link>

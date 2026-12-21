@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { PUJA_GUIDES, getPujaGuideById } from "@/lib/puja-data";
 import InteractivePujaChecklist from "@/components/puja/InteractivePujaChecklist";
 import BookmarkButton from "@/components/ui/BookmarkButton";
+import VoiceNarrationBar from "@/components/audio/VoiceNarrationBar";
 
 export async function generateStaticParams() {
   return PUJA_GUIDES.map((p) => ({ id: p.id }));
@@ -38,7 +39,12 @@ export default async function PujaGuidePage({ params }: { params: Promise<{ id: 
       </div>
 
       <div className="max-w-4xl mx-auto px-4 py-12">
-        <div className="space-y-10">
+        <VoiceNarrationBar
+          title={guide.title}
+          contentSelector="#puja-voice-content"
+          headingLabel={`Hands-Free ${guide.title} Instructions`}
+        />
+        <div id="puja-voice-content" className="space-y-10">
           <Section title="Purpose" icon="🎯">
             <p className="text-gray-700 leading-relaxed">{guide.purpose}</p>
           </Section>

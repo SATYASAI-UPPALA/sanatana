@@ -7,6 +7,7 @@ import {
   CopyVerseButton,
 } from "@/components/scriptures/GitaChapterProgress";
 import BookmarkButton from "@/components/ui/BookmarkButton";
+import VoiceNarrationBar from "@/components/audio/VoiceNarrationBar";
 import type { Metadata } from "next";
 
 export async function generateStaticParams() {
@@ -65,6 +66,12 @@ export default async function ScripturePage({ params }: { params: Promise<{ id: 
       </div>
 
       <div className="max-w-4xl mx-auto px-4 py-12">
+        <VoiceNarrationBar
+          title={scripture.title}
+          contentSelector="#scripture-voice-content"
+          headingLabel={`Listen to ${scripture.title}`}
+        />
+        <div id="scripture-voice-content">
         {/* Introduction */}
         <div className="mb-10">
           <p className="text-gray-700 text-base leading-relaxed mb-4">{scripture.description}</p>
@@ -169,6 +176,7 @@ export default async function ScripturePage({ params }: { params: Promise<{ id: 
         )}
 
         {/* Back link */}
+        </div>
         <div className="mt-12 pt-8 border-t border-amber-100 flex justify-between items-center">
           <Link href="/scriptures" className="text-emerald-600 hover:text-emerald-800 font-medium">
             ← Back to Scriptures

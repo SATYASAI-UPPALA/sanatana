@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getDeityById, DEITIES } from "@/lib/deities-data";
 import DeityDetailClient from "./DeityDetailClient";
+import VoiceNarrationBar from "@/components/audio/VoiceNarrationBar";
 import type { Metadata } from "next";
 
 export async function generateStaticParams() {
@@ -54,7 +55,12 @@ export default async function DeityPage({ params }: { params: Promise<{ id: stri
       </div>
 
       <div className="max-w-4xl mx-auto px-4 py-12">
-        <div className="space-y-10">
+        <VoiceNarrationBar
+          title={deity.name}
+          contentSelector="#deity-voice-content"
+          headingLabel={`Listen About ${deity.name}`}
+        />
+        <div id="deity-voice-content" className="space-y-10">
           {/* Introduction */}
           <Section title="Introduction" icon="🌟">
             <p className="text-gray-700 leading-relaxed text-base">{deity.description}</p>

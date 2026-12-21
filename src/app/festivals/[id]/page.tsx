@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getFestivalById, FESTIVALS } from "@/lib/festivals-data";
 import FestivalDetailClient from "./FestivalDetailClient";
+import VoiceNarrationBar from "@/components/audio/VoiceNarrationBar";
 import type { Metadata } from "next";
 
 export async function generateStaticParams() {
@@ -58,7 +59,12 @@ export default async function FestivalPage({ params }: { params: Promise<{ id: s
       </div>
 
       <div className="max-w-4xl mx-auto px-4 py-12">
-        <div className="space-y-10">
+        <VoiceNarrationBar
+          title={festival.name}
+          contentSelector="#festival-voice-content"
+          headingLabel={`Listen to ${festival.name} Guide`}
+        />
+        <div id="festival-voice-content" className="space-y-10">
           {/* Introduction */}
           <Section title="About This Festival" icon="🎊">
             <p className="text-gray-700 leading-relaxed text-base">{festival.description}</p>

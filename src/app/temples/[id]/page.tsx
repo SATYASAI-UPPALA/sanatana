@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { TEMPLES_DATA, getTempleById } from "@/lib/temples-data";
 import TempleImage from "@/components/ui/TempleImage";
 import BookmarkButton from "@/components/ui/BookmarkButton";
+import VoiceNarrationBar from "@/components/audio/VoiceNarrationBar";
 import { MapPin, Landmark } from "lucide-react";
 
 export async function generateStaticParams() {
@@ -71,6 +72,12 @@ export default async function TemplePage({
       </div>
 
       <div className="max-w-4xl mx-auto px-4 py-12">
+        <VoiceNarrationBar
+          title={temple.name}
+          contentSelector="#temple-voice-content"
+          headingLabel={`Listen to ${temple.name} Guide`}
+        />
+        <div id="temple-voice-content">
         {/* Highlight Cards: Built By & Speciality */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
           <div className="bg-theme-surface border border-theme-border rounded-2xl p-6">
@@ -127,6 +134,7 @@ export default async function TemplePage({
               </p>
             </Section>
           </div>
+        </div>
         </div>
 
         <div className="mt-10 pt-8 border-t border-theme-border flex flex-wrap justify-between gap-4">

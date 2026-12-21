@@ -4,6 +4,7 @@ import Link from "next/link";
 import { RotateCcw, Volume2, VolumeX, Sparkles } from "lucide-react";
 import { JAPA_MANTRAS } from "@/lib/japa-data";
 import { useStore } from "@/store/useStore";
+import { SPEECH_LOCALES, doesVoiceMatchLanguage } from "@/components/audio/VoiceNarrationBar";
 
 function playBellChime(ctx: AudioContext, isComplete: boolean) {
   const osc = ctx.createOscillator();
@@ -19,10 +20,11 @@ function playBellChime(ctx: AudioContext, isComplete: boolean) {
 }
 
 export default function JapaPage() {
-  const { japaCounts, japaTotalBeads, japaTotalMalas, incrementJapa, resetJapa } = useStore();
+  const { japaCounts, japaTotalBeads, japaTotalMalas, incrementJapa, resetJapa, language } = useStore();
   const [selectedId, setSelectedId] = useState(JAPA_MANTRAS[0].id);
   const [target, setTarget] = useState(108);
   const [soundOn, setSoundOn] = useState(true);
+  const [speakMantra, setSpeakMantra] = useState(false);
   const [malaJustCompleted, setMalaJustCompleted] = useState(false);
   const [mounted, setMounted] = useState(false);
   const audioCtxRef = useRef<AudioContext | null>(null);
@@ -41,8 +43,27 @@ export default function JapaPage() {
   const circumference = 2 * Math.PI * ringRadius;
   const dashOffset = circumference - (currentCount / target) * circumference;
 
+  const speakMantraOnce = useCallback(() => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const voices = window.speechSynthesis.getVoices();
+    const match =
+      voices.find((v) => doesVoiceMatchLanguage(v, "sa")) ??
+      voices.find((v) => doesVoiceMatchLanguage(v, language));
+    const u = new SpeechSynthesisUtterance(
+      match ? mantra.sanskrit : mantra.transliteration
+    );
+    u.rate = 0.85;
+    u.lang = match?.lang ?? SPEECH_LOCALES[language] ?? "hi-IN";
+    if (match) u.voice = match;
+    window.speechSynthesis.speak(u);
+  }, [language, mantra.sanskrit, mantra.transliteration]);
+
   const handleChant = useCallback(() => {
     const completed = incrementJapa(mantra.id, target);
+    if (speakMantra) {
+      speakMantraOnce();
+    }
     if (soundOn) {
       try {
         if (!audioCtxRef.current) {
@@ -60,7 +81,7 @@ export default function JapaPage() {
       setMalaJustCompleted(true);
       setTimeout(() => setMalaJustCompleted(false), 3500);
     }
-  }, [incrementJapa, mantra.id, target, soundOn]);
+  }, [incrementJapa, mantra.id, target, soundOn, speakMantra, speakMantraOnce]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -144,6 +165,22 @@ export default function JapaPage() {
             >
               {soundOn ? <Volume2 className="w-4 h-4 text-orange-500" /> : <VolumeX className="w-4 h-4 text-gray-400" />}
               {soundOn ? "Chime On" : "Muted"}
+            </button>
+            <button
+              onClick={() => setSpeakMantra((v) => !v)}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-medium transition-colors ${
+                speakMantra
+                  ? "border-orange-500 bg-orange-50 text-orange-700"
+                  : "border-amber-200 bg-white text-gray-700 hover:border-orange-300"
+              }`}
+            >
+              🗣️ {speakMantra ? "Voice Chant On" : "Voice Chant Off"}
+            </button>
+            <button
+              onClick={speakMantraOnce}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-amber-200 bg-white text-xs font-medium text-gray-700 hover:border-orange-300"
+            >
+              🔊 Hear Mantra
             </button>
             <button
               onClick={() => resetJapa(mantra.id)}

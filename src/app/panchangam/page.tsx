@@ -5,6 +5,7 @@ import { useStore } from "@/store/useStore";
 import { useT } from "@/lib/translations";
 import { translateTerm, translateTithi, translateMasa, translateYoga } from "@/lib/panchangam-translations";
 import { MapPin, Navigation, Download } from "lucide-react";
+import VoiceNarrationBar from "@/components/audio/VoiceNarrationBar";
 
 function parseLocalDate(dateStr: string): Date | null {
   const match = dateStr.match(/^(\d{4})-(\d{2})-(\d{2})$/);
@@ -173,6 +174,25 @@ export default function PanchangamPage() {
 
         {/* Main Panchangam Grid */}
         <div className="max-w-4xl mx-auto">
+          <VoiceNarrationBar
+            title={`Panchangam for ${selectedLocation.name}`}
+            headingLabel="Listen to Daily Panchangam Briefing"
+            compact
+            sections={[
+              {
+                label: "Date & Location",
+                text: `Panchangam for ${selectedDate.toLocaleDateString("en-IN", { weekday: "long", year: "numeric", month: "long", day: "numeric" })} in ${selectedLocation.name}.`,
+              },
+              {
+                label: "Panchangam Elements",
+                text: `Tithi is ${translateTithi(panchangam.tithi, language)}. Vara is ${translateTerm(panchangam.vara, language)}. Nakshatra is ${translateTerm(panchangam.nakshatra, language)}. Yoga is ${translateYoga(panchangam.yoga, language)}. Karana is ${translateTerm(panchangam.karana, language)}. Paksha is ${translateTerm(panchangam.paksha, language)}. Masa is ${translateMasa(panchangam.masa, language)}. Ritu is ${translateTerm(panchangam.ritu, language)}. Ayana is ${translateTerm(panchangam.ayana, language)}. Samvatsara is ${panchangam.samvatsara}.`,
+              },
+              {
+                label: "Key Timings",
+                text: `Sunrise is ${panchangam.sunrise}. Sunset is ${panchangam.sunset}. Abhijit Muhurtham is ${panchangam.abhijitMuhurtham}. Rahu Kalam is ${panchangam.rahuKalam}. Yamagandam is ${panchangam.yamagandam}. Gulika Kalam is ${panchangam.gulikaKalam}. Brahma Muhurtham is ${panchangam.brahmaMuhurtham}.`,
+              },
+            ]}
+          />
           <h2 className="text-2xl font-bold text-gray-900 mb-2 text-center">
             {tr("panchangam.for_date")}{" "}
             {mounted

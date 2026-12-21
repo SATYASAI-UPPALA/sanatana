@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getStoryById, STORIES } from "@/lib/stories-data";
 import StoryDetailClient from "./StoryDetailClient";
+import StoryAudioReader from "@/components/stories/StoryAudioReader";
 import type { Metadata } from "next";
 
 export async function generateStaticParams() {
@@ -44,7 +45,7 @@ export default async function StoryPage({ params }: { params: Promise<{ id: stri
         <div className="max-w-4xl mx-auto text-center relative">
           <div className="text-8xl mb-6">{story.iconEmoji || "📖"}</div>
           <div className="text-amber-300/70 text-sm uppercase tracking-widest mb-3">{story.category}</div>
-          <h1 className="text-3xl md:text-5xl font-bold text-white mb-3">{story.title}</h1>
+          <h1 data-story-title className="text-3xl md:text-5xl font-bold text-white mb-3">{story.title}</h1>
           {(story.titleTelugu || story.titleHindi) && (
             <div className="flex flex-wrap justify-center gap-3 text-amber-200 text-base mb-4">
               {story.titleTelugu && <span>{story.titleTelugu}</span>}
@@ -82,31 +83,12 @@ export default async function StoryPage({ params }: { params: Promise<{ id: stri
           </div>
         )}
 
-        {/* Story Text */}
-        <div className="bg-white border border-amber-100 rounded-2xl p-8 mb-8">
-          <div className="prose prose-lg max-w-none">
-            <div className="space-y-5">
-              {paragraphs.map((para, i) => {
-                const lines = para.split("\n").map((l) => l.trim()).filter(Boolean);
-                const isBulletList = lines.length > 0 && lines.every((l) => l.startsWith("- "));
-                if (isBulletList) {
-                  return (
-                    <ul key={i} className="list-disc pl-6 space-y-2 text-gray-700 text-base leading-relaxed">
-                      {lines.map((line, li) => (
-                        <li key={li}>{line.slice(2)}</li>
-                      ))}
-                    </ul>
-                  );
-                }
-                return (
-                  <p key={i} className="text-gray-700 leading-relaxed text-base whitespace-pre-line">
-                    {para.trim()}
-                  </p>
-                );
-              })}
-            </div>
-          </div>
-        </div>
+        {/* Story Audio Player & Text */}
+        <StoryAudioReader
+          title={story.title}
+          paragraphs={paragraphs}
+          moral={story.moral}
+        />
 
         {/* Moral & Significance */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
@@ -114,7 +96,7 @@ export default async function StoryPage({ params }: { params: Promise<{ id: stri
             <div className="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-6">
               <div className="text-lg mb-3">💡</div>
               <div className="font-bold text-amber-800 mb-2">Moral Lesson</div>
-              <p className="text-gray-700 text-sm leading-relaxed">{story.moral}</p>
+              <p data-story-moral className="text-gray-700 text-sm leading-relaxed">{story.moral}</p>
             </div>
           )}
           {story.spiritualSignificance && (

@@ -7,6 +7,7 @@ import ShaktiPeethasExplorer from "@/components/culture/ShaktiPeethasExplorer";
 import SacredRiversExplorer from "@/components/culture/SacredRiversExplorer";
 import { JYOTIRLINGAS_DATA, CHAR_DHAM_DATA } from "@/lib/sacred-circuits-data";
 import BookmarkButton from "@/components/ui/BookmarkButton";
+import VoiceNarrationBar from "@/components/audio/VoiceNarrationBar";
 
 const CULTURE_PAGES: Record<string, {
   title: string; description: string; content: { heading: string; body: string }[]; emoji: string;
@@ -414,7 +415,12 @@ export default async function CultureSubPage({ params }: { params: Promise<{ id:
       </div>
 
       <div className="max-w-4xl mx-auto px-4 py-12">
-        <div className="space-y-8">
+        <VoiceNarrationBar
+          title={page.title}
+          contentSelector="#culture-voice-content"
+          headingLabel={`Listen to ${page.title}`}
+        />
+        <div id="culture-voice-content" className="space-y-8">
           {page.content.map((section, i) => (
             <div key={i} className="bg-theme-surface border border-theme-border rounded-2xl p-6 hover:shadow-md transition-shadow">
               <h2 className="text-xl font-bold text-theme-text mb-4">{section.heading}</h2>
