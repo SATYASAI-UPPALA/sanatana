@@ -33,6 +33,14 @@ interface AppStore {
   isBookmarked: (id: string) => boolean;
   recentlyViewed: string[];
   addRecentlyViewed: (id: string) => void;
+  notificationsEnabled: boolean;
+  setNotificationsEnabled: (val: boolean) => void;
+  lastNotifiedDate: string | null;
+  setLastNotifiedDate: (dateStr: string | null) => void;
+  japaProgress: Record<string, { count: number; malas: number; total: number }>;
+  incrementJapa: (mantraId: string, target: number) => void;
+  resetJapaRound: (mantraId: string) => void;
+  resetJapaAll: (mantraId: string) => void;
 }
 
 export const useStore = create<AppStore>()(
@@ -89,6 +97,46 @@ export const useStore = create<AppStore>()(
         set((s) => ({
           recentlyViewed: [id, ...s.recentlyViewed.filter((r) => r !== id)].slice(0, 20),
         })),
+
+      notificationsEnabled: false,
+      setNotificationsEnabled: (val) => set({ notificationsEnabled: val }),
+      lastNotifiedDate: null,
+      setLastNotifiedDate: (dateStr) => set({ lastNotifiedDate: dateStr }),
+
+      japaProgress: {},
+      incrementJapa: (mantraId, target) =>
+        set((s) => {
+          const prev = s.japaProgress[mantraId] ?? { count: 0, malas: 0, total: 0 };
+          const nextCount = prev.count + 1;
+          const completed = nextCount >= target;
+          return {
+            japaProgress: {
+              ...s.japaProgress,
+              [mantraId]: {
+                count: completed ? 0 : nextCount,
+                malas: completed ? prev.malas + 1 : prev.malas,
+                total: prev.total + 1,
+              },
+            },
+          };
+        }),
+      resetJapaRound: (mantraId) =>
+        set((s) => {
+          const prev = s.japaProgress[mantraId] ?? { count: 0, malas: 0, total: 0 };
+          return {
+            japaProgress: {
+              ...s.japaProgress,
+              [mantraId]: { ...prev, count: 0 },
+            },
+          };
+        }),
+      resetJapaAll: (mantraId) =>
+        set((s) => ({
+          japaProgress: {
+            ...s.japaProgress,
+            [mantraId]: { count: 0, malas: 0, total: 0 },
+          },
+        })),
     }),
     {
       name: "sanatana-store",
@@ -101,6 +149,9 @@ export const useStore = create<AppStore>()(
         locationSource: s.locationSource,
         bookmarks: s.bookmarks,
         recentlyViewed: s.recentlyViewed,
+        notificationsEnabled: s.notificationsEnabled,
+        lastNotifiedDate: s.lastNotifiedDate,
+        japaProgress: s.japaProgress,
       }),
     }
   )

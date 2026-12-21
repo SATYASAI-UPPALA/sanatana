@@ -108,6 +108,37 @@ export default function PujaGuidesPage() {
       </div>
 
       <div className="max-w-screen-xl mx-auto px-4 py-10">
+        {/* Digital Japa Mala Featured Banner */}
+        <Link
+          href="/japa-mala"
+          className="mb-8 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl p-6 border border-theme-border bg-theme-surface hover:border-theme-accent shadow-sm hover:shadow-md transition-all group"
+        >
+          <div className="flex items-center gap-4 text-center sm:text-left">
+            <div
+              className="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl shadow shrink-0"
+              style={{
+                background: "linear-gradient(135deg, var(--accent), var(--accent-secondary))",
+              }}
+            >
+              📿
+            </div>
+            <div>
+              <div className="text-xs font-bold uppercase tracking-wider text-theme-accent mb-0.5">
+                Interactive Mantra Counter &amp; Voiceover
+              </div>
+              <h2 className="text-xl font-bold text-theme-text group-hover:text-theme-accent transition-colors">
+                Digital Japa Mala (20 Sacred Mantras)
+              </h2>
+              <p className="text-sm text-theme-muted mt-0.5">
+                Chant with a 27/54/108 bead ring, temple bell chime, auto-chant voiceover, and automatic saved progress.
+              </p>
+            </div>
+          </div>
+          <span className="px-5 py-2.5 rounded-xl bg-theme-accent text-theme-accent-text text-sm font-semibold whitespace-nowrap shrink-0 group-hover:opacity-90 transition-opacity">
+            Start Chanting →
+          </span>
+        </Link>
+
         {/* Important Disclaimer */}
         <div className="mb-10 bg-amber-50 border border-amber-200 rounded-2xl p-6">
           <h3 className="font-bold text-amber-800 mb-2 flex items-center gap-2">

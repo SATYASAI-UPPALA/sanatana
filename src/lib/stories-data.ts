@@ -348,6 +348,309 @@ And Hanuman simply touched his forehead to Rama's feet, saying: "What I did was 
     isChildFriendly: true,
     tags: ["hanuman", "ramayana", "lanka", "sita", "devotion"],
   },
+  {
+    id: "nachiketa-yama",
+    title: "Nachiketa & Yama — Secret of the Eternal Soul",
+    titleHindi: "नचिकेता और यमराज — अमर आत्मा का रहस्य",
+    titleTelugu: "నచికేతుడు మరియు యమధర్మరాజు — ఆత్మ జ్ఞాన రహస్యం",
+    category: "Upanishad Stories",
+    deity: "shiva",
+    description: "From the Katha Upanishad: a fearless young boy visits the abode of Death and refuses wealth, kingdoms, and pleasures — asking only for the truth of what survives beyond death.",
+    story: `In ancient times lived a sage named Vajashrava who performed a grand charity ritual (Visvajit Yajna), promising to give away everything he owned. Yet as the donations proceeded, his young son Nachiketa noticed that his father was gifting only old, weak cows that could no longer give milk or pull carts.
+
+Troubled by his father's attachment, young Nachiketa innocently asked: "Father, to whom will you give me?" After Nachiketa asked three times, his father lost patience and blurted out, "I give you to Death (Yama)!"
+
+Bound by his father's word, Nachiketa calmly walked to the realm of Yama. Yama was away, so the determined boy waited at the gate for three days and three nights without food or water.
+
+When Yama returned and saw a young guest left unattended for three nights, he felt deeply remorseful. "For each night you waited, ask me one boon," Yama declared.
+
+For his first boon, Nachiketa asked that his father's anger vanish and that he be welcomed home with love. For his second, he asked to learn the sacred fire ritual (Nachiketa Agni) that leads to inner purity and harmony.
+
+Then came the third boon. "When a person leaves this body," Nachiketa asked quietly, "some say the soul exists, and others say it does not. Teach me the truth beyond death."
+
+Yama tried to test the boy's sincerity. "Ask for sons and grandsons living a hundred years! Ask for herds of elephants, gold, vast kingdoms, celestial music, and pleasures beyond imagination — but do not ask me about death."
+
+Nachiketa replied with astonishing wisdom: "O Death, all these pleasures vanish tomorrow. Wealth can never satisfy a human heart forever. What mortal, having met the immortal, would settle for fading joys? Teach me only the secret of the eternal Self (Atman)."
+
+Overjoyed, Yama praised Nachiketa for choosing the Good (Shreyas) over the merely Pleasant (Preyas). He then revealed the immortal chariot allegory: the body is the chariot, the intellect is the charioteer, the mind is the reins, the senses are the horses, and the Self (Atman) is the silent passenger. Realizing that eternal Atman — unborn, undying, beyond sorrow — is true liberation.
+
+"Arise, awake, and stop not until the goal is reached!" — the timeless call made famous by Swami Vivekananda was inspired directly by this very Upanishad.`,
+    characters: ["Nachiketa", "Yama (Lord of Death)", "Sage Vajashrava"],
+    moral: "True wisdom lies in choosing what is lasting and noble (Shreyas) over short-lived comfort (Preyas). Sincere curiosity and fearless inquiry lead to the highest truth.",
+    spiritualSignificance: "The Katha Upanishad is one of the primary philosophical texts of Vedanta. Its distinction between Shreyas and Preyas and the Chariot Metaphor (Ratha Kalpana) remain foundational guides for mastering the mind and senses.",
+    sourceScripture: "Katha Upanishad (Krishna Yajurveda)",
+    iconEmoji: "✨",
+    isChildFriendly: true,
+    tags: ["upanishad", "katha", "nachiketa", "yama", "atman", "wisdom", "philosophy"],
+  },
+  {
+    id: "bhagiratha-ganga",
+    title: "How Bhagiratha Brought River Ganga to Earth",
+    titleHindi: "भगीरथ की तपस्या और गंगावतरण",
+    titleTelugu: "భగీరథుని తపస్సు — గంగావతరణం",
+    category: "Shiva Stories",
+    deity: "shiva",
+    description: "The extraordinary story of perseverance ('Bhagiratha Prayatnam') — how King Bhagiratha's generations-long devotion brought the celestial River Ganga to Earth, cushioned by Lord Shiva's locks.",
+    story: `Long ago in the Suryavamsha (Solar Dynasty), the 60,000 proud sons of King Sagara were reduced to ashes by the fiery gaze of Sage Kapila after falsely accusing the meditating sage of stealing their sacrificial horse. They could attain peace (moksha) only if the celestial River Ganga descended from heaven and flowed over their ashes.
+
+King Sagara tried to bring Ganga down, and after him his grandson Anshuman, and then his son Dilipa — all failed. Finally, the task fell to young Prince Bhagiratha.
+
+Refusing to give up, Bhagiratha entrusted his kingdom to his ministers and traveled to the Himalayas. There he performed intense penance (tapas) to Lord Brahma for years. Pleased by his selfless determination, Brahma granted the boon: Ganga would descend to Earth — but warned that her immense force would shatter the planet unless someone broke her fall.
+
+Only Lord Shiva could bear such cosmic power. So Bhagiratha stood in unwavering meditation, even standing on one toe, until Lord Shiva smiled and agreed to receive Ganga upon his head.
+
+When Ganga rushed down from heaven in magnificent fury, Shiva caught her swirling torrents inside his tangled locks (Jata). There she wandered gently through the labyrinth of his hair for a time, her pride humbled, before flowing softly onto the earth at Gangotri as calm, life-giving streams.
+
+Leading her southward across plains and mountains, Bhagiratha faced one more hurdle: Ganga accidentally flooded the hermitage of Sage Jahnu, who angrily drank the entire river! With patient humility, Bhagiratha bowed and pleaded until the sage released her from his ear — earning Ganga the name Jahnavi.
+
+At last, Ganga reached the sea-shore (Gangasagar) and flowed over the ashes of Sagara's 60,000 sons, freeing their souls and blessing all of Bharat with sacred, nourishing waters forever.`,
+    characters: ["King Bhagiratha", "Goddess Ganga", "Lord Shiva", "Lord Brahma", "Sage Kapila", "Sage Jahnu"],
+    moral: "Extraordinary goals require unyielding perseverance, humility, and patience. Even today, tireless heroic effort is called 'Bhagiratha Prayatnam' across India.",
+    spiritualSignificance: "Shiva catching Ganga in his matted locks symbolizes balancing boundless raw energy through yogic stillness and wisdom before it enters the world to sustain life.",
+    sourceScripture: "Valmiki Ramayana (Bala Kanda) & Bhagavata Purana",
+    iconEmoji: "🌊",
+    isChildFriendly: true,
+    tags: ["ganga", "shiva", "bhagiratha", "perseverance", "river", "ramayana"],
+  },
+  {
+    id: "markandeya-shiva",
+    title: "Markandeya — The Boy Who Conquered Death",
+    titleHindi: "मार्कंडेय — मृत्यु पर विजय पाने वाले बालक",
+    titleTelugu: "మార్కండేయుడు — మృత్యువును జయించిన భక్తుడు",
+    category: "Shiva Stories",
+    deity: "shiva",
+    description: "Fated to live only sixteen years, young Markandeya clung to a Shiva Lingam chanting the Mahamrityunjaya Mantra — and Lord Shiva Himself intervened to make him eternally young (Chiranjeevi).",
+    story: `Sage Mrikandu and his wife Marudmati prayed sincerely to Lord Shiva for a child. Shiva offered them a difficult choice: a mediocre son who would live a hundred years, or an extraordinarily wise and virtuous son who would live only sixteen years. They humbly chose wisdom and virtue.
+
+Their son Markandeya grew into a radiant, gentle boy filled with deep devotion for Lord Shiva. His parents kept the tragic secret hidden until his sixteenth year approached. Seeing their tears one evening, Markandeya asked why they wept — and learned that his final day was only moments away.
+
+Unshaken by fear, Markandeya walked calmly to a sacred Shiva temple (traditionally remembered at Thirukadaiyur in Tamil Nadu), performed abhishekam, and sat absorbed in the Mahamrityunjaya Mantra: "Om Tryambakam Yajamahe..."
+
+When the appointed second arrived, Yama, the Lord of Death, arrived upon his buffalo carrying the inescapable noose (Kala Pasham). Seeing Markandeya's soul refusing to leave, Yama flung the noose around the boy — just as Markandeya wrapped his arms tightly around the Shiva Lingam.
+
+The noose touched the sacred Lingam itself. In an instant, the stone split open with blinding brilliance and Lord Shiva manifested as Kalantaka (Conqueror of Time). Declaring that a soul completely immersed in divine consciousness stands beyond Time, Shiva protected Markandeya and blessed him to remain sixteen years old forever (Chiranjeevi).
+
+Later, understanding Yama was simply performing his cosmic duty, Shiva restored Yama's order — reminding the universe that both Dharma and Devotion coexist in sacred balance.`,
+    characters: ["Markandeya", "Lord Shiva (Kalantaka)", "Yama", "Sage Mrikandu"],
+    moral: "Fear fades in the light of unwavering faith, inner stillness, and purpose. A meaningful life outweighs mere counting of years.",
+    spiritualSignificance: "This legend celebrates the Mahamrityunjaya Mantra as a prayer for spiritual resilience, healing, and transcendence over fear. Markandeya is revered as one of the great immortal sages (Chiranjeevis).",
+    sourceScripture: "Markandeya Purana & Padma Purana",
+    iconEmoji: "🔱",
+    isChildFriendly: true,
+    tags: ["shiva", "markandeya", "mahamrityunjaya", "devotion", "yama", "chiranjeevi"],
+  },
+  {
+    id: "dhruva-tara",
+    title: "Dhruva — The Child Who Became the Pole Star",
+    titleHindi: "ध्रुव तारा — अटल भक्ति की कथा",
+    titleTelugu: "ధ్రువ తార — అచంచల భక్తి కథ",
+    category: "Vishnu Stories",
+    deity: "vishnu",
+    description: "Hurt by a cruel remark when he was just five years old, Prince Dhruva went to the forest seeking the highest seat in the universe — and earned an eternal place in the night sky as the Pole Star.",
+    story: `King Uttanapada had two queens: Suniti and Suruchi. He favored Suruchi, whose son was Uttama. One day, Suniti's five-year-old son Dhruva climbed joyfully onto his father's lap. Jealous Suruchi pulled him down harshly, saying: "Only my son may sit on the king's throne. If you want that honor, go pray to Lord Vishnu and be born from my womb!"
+
+Heartbroken, little Dhruva ran crying to his mother Suniti. Instead of teaching him anger or revenge, wise Suniti comforted him gently: "Do not wish ill upon anyone, my child. Seek the refuge of Lord Vishnu, whose lap is higher than every throne on earth."
+
+With astonishing courage, five-year-old Dhruva marched into the dense forest of Madhuvana. Along the way, Sage Narada tested his resolve, warning him that forests held wild beasts and penance was hard even for ancient sages. Yet Dhruva's focus never wavered. Impressed, Narada initiated him into the sacred twelve-syllable mantra: "Om Namo Bhagavate Vasudevaya."
+
+For six months, Dhruva stood completely absorbed in meditation on Lord Vishnu — breathing steadily, fearless, and pure. Soon his inner concentration glowed with such cosmic intensity that Lord Vishnu Himself appeared before the boy, smiling radiantly and gently touching Dhruva's cheek with His conch (Panchajanya).
+
+Suddenly flooded with divine wisdom, Dhruva realized how tiny worldly thrones were compared to Vishnu's boundless love. Yet the Lord honored his childlike determination: "You shall rule the kingdom with righteousness for ages, and thereafter occupy the highest, unshakable seat in the sky — Dhruva Loka (the Pole Star) — around which all stars and constellations revolve."
+
+Look north on any clear night, and the steady North Star still shines as a timeless reminder of focused, humble determination.`,
+    characters: ["Dhruva", "Lord Vishnu", "Sage Narada", "Queen Suniti", "King Uttanapada"],
+    moral: "Respond to hurt not with bitterness, but with higher purpose. Determination combined with pure intent can turn anyone into a guiding light.",
+    spiritualSignificance: "Dhruva Tara represents steadiness of mind (Sthirata) amid a constantly spinning universe. Narada's instruction establishes the power of Dwadashakshara Mantra ('Om Namo Bhagavate Vasudevaya').",
+    sourceScripture: "Srimad Bhagavata Purana (Skandha 4)",
+    iconEmoji: "⭐",
+    isChildFriendly: true,
+    tags: ["vishnu", "dhruva", "pole-star", "narada", "bhagavata", "determination"],
+  },
+  {
+    id: "gajendra-moksha",
+    title: "Gajendra Moksha — The Elephant's Prayer of Surrender",
+    titleHindi: "गजेंद्र मोक्ष — पूर्ण शरणागति की कथा",
+    titleTelugu: "గజేంద్ర మోక్షం — పరిపూర్ణ శరణాగతి కథ",
+    category: "Vishnu Stories",
+    deity: "vishnu",
+    description: "Once invincible and proud, the mighty elephant king Gajendra was dragged into a lake by a crocodile. Only when his ego fell away and he offered one wild lotus did Lord Vishnu rush barefoot on Garuda to save him.",
+    story: `On the lush slopes of Mount Trikuta roamed Gajendra, a towering elephant king whose strength frightened even lions and tigers. One scorching afternoon, exhausted from heat, Gajendra stepped eagerly into a cool lotus lake to drink and splash with his herd.
+
+Without warning, a massive crocodile (Makara) clamped onto Gajendra's leg. What began as a struggle lasted not hours, nor days, nor years — tradition describes it as a thousand-year tug-of-war of pride against pride. Every time his herd tried to pull him out, they eventually grew tired and drifted away, helpless.
+
+At last, Gajendra's physical strength was completely drained, and his ego melted into humble awakening. He understood that no worldly strength, no crown, and no companion could rescue him from this trap of life and death.
+
+With his trunk, Gajendra plucked a single fresh pink lotus blooming beside him and lifted it high toward the sky. From the depths of his heart poured the timeless hymn (Gajendra Stuti), surrendering completely to the Supreme Being beyond all names and forms.
+
+High in Vaikuntha, hearing that single cry of pure surrender, Lord Vishnu did not wait to adjust His crown or warn His attendants — He hurried immediately upon Garuda, leaving even Lakshmi puzzled at His speed. Reaching the lake, Vishnu released His radiant Sudarshana Chakra, freeing Gajendra from the crocodile's jaws and granting liberation to both.
+
+Even the crocodile was redeemed — revealed to be a celestial Gandharva (Huhu) freed from an ancient curse.`,
+    characters: ["Gajendra (Elephant King)", "Lord Vishnu", "Garuda", "Crocodile (Huhu)"],
+    moral: "Strength and ego have limits; humility and sincere surrender open the door to grace that no pride can earn.",
+    spiritualSignificance: "Gajendra Moksha is one of the greatest hymns of Bhakti (Prapatti — total surrender). In Telugu tradition, Pothana's immortal poem 'Ala Vaikunthapurambulo...' retelling this scene is among the most beloved verses in Indian literature.",
+    sourceScripture: "Srimad Bhagavata Purana (Skandha 8)",
+    iconEmoji: "🪷",
+    isChildFriendly: true,
+    tags: ["vishnu", "gajendra", "surrender", "bhakti", "pothana", "lotus"],
+  },
+  {
+    id: "yaksha-prashna",
+    title: "Yaksha Prashna — The Riddles of True Wisdom",
+    titleHindi: "यक्ष प्रश्न — धर्मराज युधिष्ठिर के अमर उत्तर",
+    titleTelugu: "యక్ష ప్రశ్నలు — ధర్మరాజు అద్భుత సమాధానాలు",
+    category: "Stories from Mahabharata",
+    deity: "krishna",
+    description: "Beside an enchanted forest lake, all four Pandava brothers collapse after ignoring a mysterious voice. Yudhishthira wins them all back by answering some of the deepest questions ever asked about life and dharma.",
+    story: `During their twelve-year forest exile, the five Pandavas grew parched chasing a deer. Yudhishthira sent his youngest brother Sahadeva to fetch water from a gleaming lake nearby. When Sahadeva did not return, Nakula followed — then Arjuna — then mighty Bhima. None came back.
+
+Growing uneasy, Yudhishthira walked to the lake himself and gasped in grief: all four invincible brothers lay motionless along the shore.
+
+As he stepped toward the cool water, a booming invisible voice warned: "Stop! Your brothers ignored my warning and drank without answering my questions. Answer truthfully, or share their fate."
+
+Instead of drawing his weapon, calm Yudhishthira folded his hands: "Speak, O spirit. I shall answer as best my wisdom allows."
+
+A glowing Yaksha appeared and began firing profound riddles about existence:
+
+• "What is swifter than the wind?" — "The mind."
+• "What outnumbers the blades of grass?" — "The thoughts that arise in a restless mind."
+• "Who is the true friend of one who is traveling?" — "Learning (knowledge)."
+• "What is heavier than the earth, and higher than the sky?" — "A mother is heavier than the earth; a father is higher than the sky."
+• "What is the greatest wonder in the world?" — "Every single day, countless creatures depart for the realm of Death; yet those who remain live as though they will stay forever. What could be more wondrous than this?"
+• "What makes a person truly worthy — birth, study, or conduct?" — "Conduct alone! Neither birth nor reading books alone can save a person whose actions lack goodness."
+
+Delighted, the Yaksha offered to revive ONE brother. Though Bhima and Arjuna were essential for the coming war, Yudhishthira chose Nakula — explaining: "My father had two wives, Kunti and Madri. I survive as Kunti's son; let Madri's son Nakula also live so fairness stands equal."
+
+Instantly, the Yaksha shed his disguise and revealed himself as Dharma (Yama), Yudhishthira's divine father! Deeply moved by Yudhishthira's impartiality, he revived all four brothers and blessed them for the final year of exile.`,
+    characters: ["Yudhishthira", "Yaksha (Lord Dharma)", "Bhima", "Arjuna", "Nakula", "Sahadeva"],
+    moral: "Strength and knowledge without calm wisdom and fairness are incomplete. Integrity matters more than personal advantage.",
+    spiritualSignificance: "Yaksha Prashna is a concise encyclopedia of Hindu ethics (Dharma), psychology, and mindfulness woven into a gripping narrative.",
+    sourceScripture: "Mahabharata (Vana Parva)",
+    iconEmoji: "⚖️",
+    isChildFriendly: true,
+    tags: ["mahabharata", "yudhishthira", "yaksha", "wisdom", "dharma", "riddles"],
+  },
+  {
+    id: "sudama-krishna",
+    title: "Krishna & Sudama — The Handful of Flattened Rice",
+    titleHindi: "कृष्ण और सुदामा — सच्ची मित्रता की अमर गाथा",
+    titleTelugu: "శ్రీకృష్ణుడు మరియు కుచేలుడు — నిజమైన స్నేహానికి ప్రతీక",
+    category: "Krishna Stories",
+    deity: "krishna",
+    description: "Ashamed of his torn clothes and poverty, humble brahmin Sudama visits Emperor Krishna in golden Dwarka carrying only a tiny bundle of flattened rice — and discovers friendship untouched by wealth or status.",
+    story: `In their youth, Krishna and Sudama (Kuchela) studied together under Guru Sandipani. They chopped firewood in rainstorms, shared every hardship, and forged a bond like brothers.
+
+Years later, Krishna ruled the glittering golden city of Dwarka as a mighty king, while Sudama lived in deep poverty — barely able to feed his gentle wife and hungry children. One day his wife quietly pleaded: "Your childhood friend is the generous Lord of Dwarka. Go see him — not to beg, just for his darshan."
+
+Sudama agreed solely out of longing to embrace his friend again. Embarrassed to arrive empty-handed, his wife borrowed a tiny handful of flattened rice (poha / atukulu) from a neighbor and tied it carefully into a worn scrap of cloth.
+
+When Sudama arrived at Dwarka's magnificent palace gates, guards stared at his ragged garments. Yet the instant Krishna heard the name "Sudama," the emperor leaped off his throne, threw aside his royal shawl, and ran barefoot to greet his old friend.
+
+Embracing Sudama tightly with tears of joy, Krishna seated him on his own golden throne and personally washed Sudama's dusty feet with warm water. They laughed for hours recalling their school days under Guru Sandipani.
+
+Noticing Sudama shyly hiding the torn bundle behind his back, Krishna smiled playfully: "What gift have you brought me from your home?" He gently untied the cloth, scooped up a handful of dry flattened rice, and ate it with immense relish — declaring it sweeter than every royal feast in Dwarka! Before Sudama could even share a second handful, Goddess Rukmini playfully stayed Krishna's hand, smiling: "Just one handful already gifted him the wealth of this world — leave something for the rest of us!"
+
+Sudama returned home empty-handed in material terms, yet overflowing with peace, never once asking Krishna for a single coin. As he neared his village, his crumbling hut had vanished — replaced by a radiant, peaceful mansion surrounded by gardens, with his smiling family dressed in silk welcoming him home.`,
+    characters: ["Lord Krishna", "Sudama (Kuchela)", "Goddess Rukmini", "Sudama's Wife"],
+    moral: "True friendship measures love by sincerity, never by wealth or status. Even the smallest gift offered with pure love is priceless.",
+    spiritualSignificance: "The bond between Krishna and Sudama represents Sakha Bhava — approaching the Divine as one's dearest, closest friend without pretension or greed.",
+    sourceScripture: "Srimad Bhagavata Purana (Skandha 10)",
+    iconEmoji: "🤝",
+    isChildFriendly: true,
+    tags: ["krishna", "sudama", "kuchela", "friendship", "bhagavata", "devotion"],
+  },
+  {
+    id: "shabari-rama",
+    title: "Shabari — The Sweetest Berries of Pure Love",
+    titleHindi: "शबरी के जूठे बेर — निष्काम भक्ति",
+    titleTelugu: "శబరి భక్తి — రాములవారికి తియ్యని రేగుపండ్లు",
+    category: "Ramayana Stories",
+    deity: "rama",
+    description: "An elderly tribal woman waited decades in a quiet forest hermitage for Lord Rama, tasting each wild berry first so she would offer Him only the sweetest — teaching that pure love outshines every formality.",
+    story: `In the quiet forests near Pampa Lake lived Shabari, an elderly woman from a humble forest tribe who faithfully served Sage Matanga. Before passing from the world, the sage told her: "Wait here patiently, Shabari. One day, Lord Rama Himself will walk through these woods to bless you."
+
+From that morning onward, for decades, Shabari swept the forest path clean of every thorn and fallen leaf. Each dawn she gathered fresh flowers and wild forest berries (ber / regu pandlu), whispering to herself: "Today my Rama might come."
+
+Seasons turned into years. Her hair grew snow-white and her back gently curved with age, yet her joy never dimmed.
+
+One bright morning, two dusty travelers wearing bark robes stepped down the path — Lord Rama and His brother Lakshmana searching for Sita. Seeing them, Shabari trembled with tears of boundless bliss. She washed their feet, offered them cool mats woven from forest grass, and hurried to bring her basket of berries.
+
+Unknown to her, in her anxious longing to serve only the best, she had bitten off a tiny taste from each berry beforehand — discarding the sour ones and keeping only the sweetest!
+
+Watching Shabari hand partially tasted berries to the prince of Ayodhya, Lakshmana frowned in shock — in royal custom, tasted food (uchchhishta) was considered impure.
+
+But Lord Rama smiled with tender tears in His eyes. Eating the berries with unmistakable joy, He turned gently to Lakshmana: "I have tasted royal delicacies in palaces, yet nothing in the three worlds has ever been sweeter than these berries soaked in Shabari's pure love."
+
+Then Rama taught Shabari the immortal Navadha Bhakti (Nine Forms of Devotion) — reassuring her that God cares nothing for caste, wealth, scholarship, or lineage, only for a sincere, loving heart. Fulfilled at last, Shabari attained supreme peace.`,
+    characters: ["Shabari", "Lord Rama", "Lakshmana", "Sage Matanga"],
+    moral: "Genuine love, patience, and kindness matter far more than social status, wealth, or rigid outward formality.",
+    spiritualSignificance: "Shabari's encounter in the Aranya Kanda is the spiritual heart of equality and inclusive devotion in the Ramayana, culminating in Rama's famous teaching of Navadha Bhakti.",
+    sourceScripture: "Valmiki Ramayana (Aranya Kanda) & Ramcharitmanas",
+    iconEmoji: "🍇",
+    isChildFriendly: true,
+    tags: ["rama", "shabari", "ramayana", "bhakti", "equality", "devotion"],
+  },
+  {
+    id: "mahishasura-mardini",
+    title: "Mahishasura Mardini — Victory of Goddess Durga",
+    titleHindi: "महिषासुर मर्दिनी — माँ दुर्गा की विजय",
+    titleTelugu: "మహిషాసుర మర్దిని — దుర్గాదేవి విజయం",
+    category: "Devi Stories",
+    deity: "durga",
+    description: "When the shape-shifting buffalo demon Mahishasura defeated every god in heaven, the combined radiance of the entire cosmos united into Goddess Durga to restore balance and celebrate Navaratri.",
+    story: `Through fierce penance, the ambitious demon Mahishasura won a daunting boon from Lord Brahma: no man, god, or male creature could ever defeat him. Arrogant in his apparent invincibility, he conquered heaven, drove out the Devas, and plunged the three worlds into tyranny and darkness.
+
+Defeated and helpless, the gods approached Brahma, Vishnu, and Shiva. Hearing of Mahishasura's cruelty, blazing waves of righteous light (Tejas) burst forth from the Trimurti and from every Deva — merging together into a single blinding pillar of radiant energy.
+
+Out of that cosmic fire stepped Goddess Durga, the luminous Mother of the universe — serene yet invincible, riding a majestic lion.
+
+Each deity joyfully placed their signature weapon and blessing into her ten arms: Shiva gave His trident (Trishula), Vishnu His discus (Sudarshana Chakra), Indra His thunderbolt (Vajra), Varuna a conch, Agni a spear, Vayu a bow and arrows, and Himavan a fierce golden lion.
+
+For nine relentless days and nights, Mahishasura fought with cunning illusions — shifting from buffalo to lion, to giant warrior, to raging elephant. Yet calm, fearless Durga dismantled every illusion one by one.
+
+On the tenth day (celebrated as Vijayadashami), as Mahishasura began emerging from his buffalo form, Goddess Durga pinned him down with her trident and struck down the root of arrogance, restoring cosmic peace and light to all realms.
+
+The universe celebrated with gratitude, and ever since, the nine sacred nights (Navaratri) honor the awakening of inner courage, wisdom, and divine Shakti.`,
+    characters: ["Goddess Durga (Mahishasura Mardini)", "Mahishasura", "Lord Shiva", "Lord Vishnu", "Lord Brahma"],
+    moral: "Unity multiplies strength, and arrogance blinds even the powerful. True victory comes from calm inner courage and righteous purpose.",
+    spiritualSignificance: "Celebrated across India during Sharad Navaratri and Durga Puja, the buffalo symbolizes inertia (Tamas) and stubborn ego; Durga represents awakened awareness (Shakti) piercing illusion.",
+    sourceScripture: "Devi Mahatmyam (Markandeya Purana)",
+    iconEmoji: "🌺",
+    isChildFriendly: true,
+    tags: ["durga", "devi", "navaratri", "shakti", "mahishasura", "dussehra"],
+  },
+  {
+    id: "vamana-mahabali",
+    title: "Vamana & King Mahabali — The Three Cosmic Steps",
+    titleHindi: "वामन अवतार और राजा बलि — तीन पग का वरदान",
+    titleTelugu: "వామన అవతారం మరియు బలి చక్రవర్తి — మూడు అడుగుల కథ",
+    category: "Vishnu Stories",
+    deity: "vishnu",
+    description: "To humble an extraordinarily noble yet overly proud king, Lord Vishnu appeared as a gentle dwarf brahmin asking for just three paces of land — and measured the entire universe in two.",
+    story: `King Mahabali — grandson of the great devotee Prahlada — ruled with extraordinary justice, generosity, and care. Under his reign, there was no poverty, dishonesty, or sorrow; yet having conquered even heaven, a quiet trace of pride began growing in his heart: "No one in the cosmos is greater or more generous than I."
+
+To restore balance without harming a virtuous king, Lord Vishnu incarnated as Vamana — a serene, radiant young brahmin boy carrying only a wooden umbrella and a water pot (Kamandalu).
+
+Walking gracefully into Mahabali's grand sacrifice, Vamana spoke gently. Charmed by the boy's glow, Mahabali offered gold, elephants, palaces, and kingdoms. Vamana smiled softly: "Great king, I ask only for three steps of land measured by my own small feet."
+
+Mahabali laughed kindly and agreed — ignoring his teacher Shukracharya's frantic warning that the boy was Lord Vishnu Himself! Mahabali declared proudly: "Even if He is the Supreme Lord asking something of me, what greater honor could exist? A king's word cannot break!"
+
+As the ceremonial water touched Vamana's palm, the small boy expanded instantly into the cosmic Trivikrama — towering beyond sun, moon, and galaxies.
+
+With his FIRST step, He covered the entire Earth. With his SECOND step, He spanned all the heavens above.
+
+Calmly looking down, the Lord asked: "O King, you promised three steps. Where shall I place My third?"
+
+Without a second of hesitation, anger, or regret, Mahabali bowed his own head humbly: "Lord, place Your third step right upon my head."
+
+Deeply moved by Mahabali's absolute integrity and surrender, Vishnu gently placed His foot upon him, dissolving the last trace of ego, and crowned Mahabali ruler of the peaceful Sutala realm — granting him a timeless boon: once every year, during Onam (and Bali Pratipada), he may return to visit his beloved people on earth.`,
+    characters: ["Lord Vishnu (Vamana / Trivikrama)", "King Mahabali", "Guru Shukracharya"],
+    moral: "Integrity and keeping one's word outweigh possessions — and even greatness needs humility to remain truly pure.",
+    spiritualSignificance: "The three steps symbolize transcendence over the three worlds (Earth, Atmosphere, Heaven) and the three states of consciousness (waking, dreaming, deep sleep). Celebrated widely during Onam and Diwali's Bali Pratipada.",
+    sourceScripture: "Srimad Bhagavata Purana (Skandha 8)",
+    iconEmoji: "👣",
+    isChildFriendly: true,
+    tags: ["vishnu", "vamana", "mahabali", "onam", "humility", "bhagavata"],
+  },
 ];
 
 export function getStoryById(id: string): Story | undefined {

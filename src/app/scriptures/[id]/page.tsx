@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getScriptureById, SCRIPTURES } from "@/lib/scriptures-data";
+import BhagavadGitaExplorer from "@/components/scriptures/BhagavadGitaExplorer";
 import type { Metadata } from "next";
 
 export async function generateStaticParams() {
@@ -34,7 +35,7 @@ export default async function ScripturePage({ params }: { params: Promise<{ id: 
   const isGita = scripture.id === "bhagavad-gita";
 
   return (
-    <div className="min-h-screen bg-cream">
+    <div className="min-h-screen bg-theme-bg text-theme-text transition-colors duration-300">
       {/* Hero */}
       <div className={`bg-gradient-to-br ${heroBg} py-20 px-4 relative overflow-hidden`}>
         <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(ellipse at 50% 50%, rgba(255,200,50,0.4) 0%, transparent 60%)" }} />
@@ -57,99 +58,18 @@ export default async function ScripturePage({ params }: { params: Promise<{ id: 
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-4 py-12">
+      <div className="max-w-5xl mx-auto px-4 py-12">
         {/* Introduction */}
         <div className="mb-10">
-          <p className="text-gray-700 text-base leading-relaxed mb-4">{scripture.description}</p>
-          <div className="bg-amber-50 border-l-4 border-amber-500 pl-5 py-4 rounded-r-xl">
-            <div className="font-semibold text-amber-700 mb-1">Significance</div>
-            <p className="text-gray-700 text-sm leading-relaxed">{scripture.significance}</p>
+          <p className="text-theme-text text-base leading-relaxed mb-4">{scripture.description}</p>
+          <div className="bg-theme-surface border-l-4 border-theme-accent-secondary pl-5 py-4 rounded-r-xl">
+            <div className="font-semibold text-theme-accent mb-1">Significance</div>
+            <p className="text-theme-muted text-sm leading-relaxed">{scripture.significance}</p>
           </div>
         </div>
 
-        {/* Bhagavad Gita — Chapters */}
-        {isGita && scripture.content && scripture.content.length > 0 && (
-          <div>
-            <div className="flex items-center gap-3 mb-8">
-              <span className="text-2xl">📖</span>
-              <h2 className="text-2xl font-bold text-gray-900">All 18 Chapters</h2>
-            </div>
-            <div className="space-y-6">
-              {scripture.content.map((chapter) => (
-                <div key={chapter.number} className="bg-white border border-amber-100 rounded-2xl overflow-hidden hover:shadow-md transition-shadow">
-                  <div className="bg-gradient-to-r from-emerald-50 to-teal-50 border-b border-emerald-100 px-6 py-4 flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-bold flex items-center justify-center text-sm flex-shrink-0">
-                      {chapter.number}
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-gray-900">{chapter.title}</h3>
-                      {chapter.titleSanskrit && (
-                        <div className="text-amber-600 text-sm">{chapter.titleSanskrit}</div>
-                      )}
-                    </div>
-                  </div>
-                  <div className="px-6 py-4">
-                    <p className="text-gray-600 text-sm mb-4 leading-relaxed">{chapter.summary}</p>
-
-                    {/* Key Teachings */}
-                    {chapter.keyTeachings && chapter.keyTeachings.length > 0 && (
-                      <div className="mb-4">
-                        <div className="text-xs font-semibold text-emerald-700 uppercase tracking-wide mb-2">
-                          Key Teachings
-                        </div>
-                        <ul className="space-y-1">
-                          {chapter.keyTeachings.map((teaching, i) => (
-                            <li key={i} className="text-xs text-gray-600 flex items-start gap-2">
-                              <span className="text-amber-400 mt-0.5">✦</span>
-                              {teaching}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-
-                    {/* Featured Verses */}
-                    {chapter.verses && chapter.verses.slice(0, 2).map((verse) => (
-                      <div key={verse.number} className="mt-4 bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 rounded-xl p-5">
-                        <div className="text-xs text-amber-600 font-semibold mb-3">
-                          Chapter {chapter.number}, Verse {verse.number}
-                        </div>
-                        <div className="text-base text-gray-800 leading-loose mb-3 font-serif" style={{ fontFamily: "Georgia, serif" }}>
-                          {verse.sanskrit}
-                        </div>
-                        <div className="text-xs text-gray-500 italic mb-3">
-                          {verse.transliteration}
-                        </div>
-                        <div className="border-t border-amber-100 pt-3">
-                          <div className="text-xs font-semibold text-gray-700 mb-1">English</div>
-                          <p className="text-sm text-gray-700 leading-relaxed mb-2">{verse.englishMeaning}</p>
-                          {verse.teluguMeaning && (
-                            <>
-                              <div className="text-xs font-semibold text-gray-700 mb-1">తెలుగు</div>
-                              <p className="text-sm text-gray-600 leading-relaxed mb-2">{verse.teluguMeaning}</p>
-                            </>
-                          )}
-                          {verse.hindiMeaning && (
-                            <>
-                              <div className="text-xs font-semibold text-gray-700 mb-1">हिन्दी</div>
-                              <p className="text-sm text-gray-600 leading-relaxed mb-2">{verse.hindiMeaning}</p>
-                            </>
-                          )}
-                          {verse.explanation && (
-                            <div className="mt-3 bg-white/70 rounded-lg p-3">
-                              <div className="text-xs font-semibold text-emerald-700 mb-1">Explanation</div>
-                              <p className="text-xs text-gray-600 leading-relaxed">{verse.explanation}</p>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
+        {/* Bhagavad Gita — Full Authentic 701 Verses Explorer */}
+        {isGita && <BhagavadGitaExplorer />}
 
         {/* Back link */}
         <div className="mt-12 pt-8 border-t border-amber-100 flex justify-between items-center">

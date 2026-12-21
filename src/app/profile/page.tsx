@@ -1,11 +1,12 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { User, BookOpen, Heart, Bell, Settings, Moon, Sun, Globe, Trash2 } from "lucide-react";
+import { User, BookOpen, Heart, Bell, BellOff, Settings, Moon, Sun, Globe, Trash2 } from "lucide-react";
 import { useStore } from "@/store/useStore";
 import { LANGUAGE_OPTIONS } from "@/lib/languages";
 import { useT } from "@/lib/translations";
 import { LOCATIONS } from "@/lib/panchangam";
+import { getDailySpecialReport, buildNotificationPayload } from "@/lib/daily-specials";
 
 export default function ProfilePage() {
   const {
@@ -14,9 +15,65 @@ export default function ProfilePage() {
     selectedLocation, setLocation, setLocationPromptOpen,
     bookmarks, removeBookmark,
     recentlyViewed,
+    notificationsEnabled, setNotificationsEnabled,
+    setLastNotifiedDate,
   } = useStore();
   const tr = useT(language);
   const [activeTab, setActiveTab] = useState<"settings" | "bookmarks" | "recent">("settings");
+  const [permState, setPermState] = useState<NotificationPermission | "unsupported">("default");
+  const [notifMsg, setNotifMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && "Notification" in window) {
+      setPermState(Notification.permission);
+    } else {
+      setPermState("unsupported");
+    }
+  }, []);
+
+  const handleNotifToggle = async () => {
+    setNotifMsg(null);
+    if (typeof window === "undefined" || !("Notification" in window)) {
+      setPermState("unsupported");
+      setNotifMsg("Browser notifications are not supported on this device.");
+      return;
+    }
+    if (notificationsEnabled && Notification.permission === "granted") {
+      setNotificationsEnabled(false);
+      setNotifMsg("Daily special notifications turned off.");
+      return;
+    }
+    let perm = Notification.permission;
+    if (perm === "default") {
+      try {
+        perm = await Notification.requestPermission();
+      } catch {
+        perm = "denied";
+      }
+    }
+    setPermState(perm);
+    if (perm === "granted") {
+      setNotificationsEnabled(true);
+      const report = getDailySpecialReport(
+        new Date(),
+        selectedLocation.lat,
+        selectedLocation.lng,
+        selectedLocation.timezone,
+        language
+      );
+      const { title, body } = buildNotificationPayload(report, language);
+      try {
+        new Notification(title, { body, tag: `sanatana-daily-${report.dateKey}-profile` });
+        setLastNotifiedDate(report.dateKey);
+      } catch {
+        // ignore
+      }
+      setNotifMsg("Daily special notifications enabled!");
+    } else {
+      setNotificationsEnabled(false);
+      setNotifMsg("Notifications are blocked in your browser. Please allow them in site settings.");
+    }
+  };
 
   return (
     <div className="min-h-screen bg-amber-50">
@@ -36,7 +93,7 @@ export default function ProfilePage() {
         <div className="grid grid-cols-3 gap-4 mb-8">
           <StatCard icon={<Heart className="w-5 h-5 text-red-500" />} label="Bookmarks" count={bookmarks.length} onClick={() => setActiveTab("bookmarks")} />
           <StatCard icon={<BookOpen className="w-5 h-5 text-blue-500" />} label="Recently Viewed" count={recentlyViewed.length} onClick={() => setActiveTab("recent")} />
-          <StatCard icon={<Bell className="w-5 h-5 text-amber-500" />} label="Reminders" count={0} onClick={() => {}} />
+          <StatCard icon={<Bell className="w-5 h-5 text-amber-500" />} label="Reminders" count={notificationsEnabled && permState === "granted" ? 1 : 0} onClick={() => setActiveTab("settings")} />
         </div>
 
         {/* Tabs */}
@@ -93,6 +150,43 @@ export default function ProfilePage() {
                   <div className={`absolute top-1 w-4 h-4 rounded-full bg-white shadow transition-transform ${darkMode ? "translate-x-7" : "translate-x-1"}`} />
                 </button>
               </div>
+            </div>
+
+            {/* Daily Special Notifications */}
+            <div className="bg-white border border-amber-100 rounded-2xl p-6">
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  {notificationsEnabled && permState === "granted" ? (
+                    <Bell className="w-5 h-5 text-orange-500 shrink-0" />
+                  ) : (
+                    <BellOff className="w-5 h-5 text-gray-400 shrink-0" />
+                  )}
+                  <div>
+                    <div className="font-semibold text-gray-900 text-sm">Daily Special &amp; Tithi Notifications</div>
+                    <div className="text-xs text-gray-500">
+                      Get daily alerts for special dates, tithi, why it&apos;s special, which temple to visit, and what to do.
+                    </div>
+                  </div>
+                </div>
+                <button
+                  onClick={handleNotifToggle}
+                  aria-label="Toggle daily notifications"
+                  className={`relative w-12 h-6 rounded-full transition-colors shrink-0 ${
+                    notificationsEnabled && permState === "granted" ? "bg-orange-600" : "bg-gray-200"
+                  }`}
+                >
+                  <div
+                    className={`absolute top-1 w-4 h-4 rounded-full bg-white shadow transition-transform ${
+                      notificationsEnabled && permState === "granted" ? "translate-x-7" : "translate-x-1"
+                    }`}
+                  />
+                </button>
+              </div>
+              {notifMsg && (
+                <p className="text-xs mt-3 text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                  {notifMsg}
+                </p>
+              )}
             </div>
 
             {/* Location */}

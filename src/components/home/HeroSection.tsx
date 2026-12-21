@@ -52,9 +52,12 @@ export default function HeroSection() {
           <span className="text-7xl md:text-8xl drop-shadow-2xl">🕉️</span>
         </div>
 
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-5 leading-tight drop-shadow-md">
+        <h1
+          className="notranslate text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-[1.48] md:leading-[1.42] tracking-normal drop-shadow-md"
+          translate="no"
+        >
           <span
-            className="bg-clip-text text-transparent"
+            className="inline-block bg-clip-text text-transparent py-1"
             style={{
               backgroundImage:
                 "linear-gradient(to right, var(--accent-secondary), #F6D88E, var(--accent-secondary))",
@@ -63,10 +66,13 @@ export default function HeroSection() {
             {tr("home.hero.title1")}
           </span>
           <br />
-          {tr("home.hero.title2")}
+          <span className="inline-block pt-1">{tr("home.hero.title2")}</span>
         </h1>
 
-        <p className="text-base md:text-xl text-stone-100 mb-8 max-w-2xl mx-auto leading-relaxed opacity-90">
+        <p
+          className="notranslate text-base md:text-xl text-stone-100 mb-8 max-w-2xl mx-auto leading-[1.75] opacity-90"
+          translate="no"
+        >
           {tr("home.hero.subtitle")}
         </p>
 
@@ -82,18 +88,20 @@ export default function HeroSection() {
                 window.location.href = `/search?q=${encodeURIComponent(query)}`;
             }}
             placeholder={tr("home.hero.search_placeholder")}
-            className="w-full pl-12 pr-24 py-4 rounded-2xl border border-theme-accent-secondary/50 bg-black/35 backdrop-blur-sm text-white placeholder-stone-200/80 focus:outline-none focus:ring-2 focus:ring-theme-accent-secondary transition-all text-sm md:text-base"
+            className="notranslate w-full pl-12 pr-32 py-4 rounded-2xl border border-theme-accent-secondary/50 bg-black/35 backdrop-blur-sm text-white placeholder-stone-200/80 focus:outline-none focus:ring-2 focus:ring-theme-accent-secondary transition-all text-sm md:text-base"
+            translate="no"
           />
           <button
             onClick={() => query.trim() && (window.location.href = `/search?q=${encodeURIComponent(query)}`)}
-            className="absolute right-2 top-1/2 -translate-y-1/2 bg-theme-accent text-theme-accent-text px-4 py-2 rounded-xl text-sm font-semibold hover:opacity-90 transition-opacity"
+            className="notranslate absolute right-2 top-1/2 -translate-y-1/2 bg-theme-accent text-theme-accent-text px-4 py-2 rounded-xl text-sm font-semibold hover:opacity-90 transition-opacity whitespace-nowrap"
+            translate="no"
           >
             {tr("common.search")}
           </button>
         </div>
 
         {/* CTAs */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
+        <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10 notranslate" translate="no">
           <Link
             href="/gods"
             className="inline-flex items-center justify-center gap-2 bg-theme-accent text-theme-accent-text font-semibold px-8 py-4 rounded-2xl shadow-lg hover:opacity-90 transition-opacity text-base"

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getDeityById, DEITIES } from "@/lib/deities-data";
 import DeityDetailClient from "./DeityDetailClient";
+import TempleImage from "@/components/ui/TempleImage";
 import type { Metadata } from "next";
 
 export async function generateStaticParams() {
@@ -36,7 +37,19 @@ export default async function DeityPage({ params }: { params: Promise<{ id: stri
       <div className={`bg-gradient-to-br ${heroBg} py-20 px-4 relative overflow-hidden`}>
         <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(ellipse at 50% 50%, rgba(255,200,50,0.4) 0%, transparent 60%)" }} />
         <div className="max-w-4xl mx-auto text-center relative">
-          <div className="text-8xl mb-6">{deity.iconEmoji || "🕉️"}</div>
+          {deity.imageUrl ? (
+            <div className="w-40 sm:w-48 aspect-[4/5] mx-auto mb-6 rounded-2xl overflow-hidden border-2 border-amber-300/60 shadow-2xl bg-black/20">
+              <TempleImage
+                src={deity.imageUrl}
+                alt={deity.name}
+                emoji={deity.iconEmoji || "🕉️"}
+                position="top"
+                className="w-full h-full"
+              />
+            </div>
+          ) : (
+            <div className="text-8xl mb-6">{deity.iconEmoji || "🕉️"}</div>
+          )}
           <div className="text-amber-300 text-sm uppercase tracking-widest mb-3 capitalize">
             {deity.category}
           </div>

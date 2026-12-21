@@ -83,6 +83,14 @@ export default function Footer() {
             <ul className="space-y-2 text-sm text-theme-muted">
               {[
                 [tr("footer.gita"), "/scriptures/bhagavad-gita"],
+                ["AI Guru Chatbot", "/ai-guru"],
+                ["Janma Nakshatra Finder", "/nakshatra-finder"],
+                ["Virtual Pooja Altar", "/virtual-pooja"],
+                ["Digital Japa Mala", "/japa-mala"],
+                ["Quiz — Dharma Test", "/dharma-quiz"],
+                ["Story Audio / Podcast", "/story-podcast"],
+                ["Devotee Stories", "/community"],
+                ["Free E-Books (PDF)", "/ebooks"],
                 [tr("footer.philosophy"), "/culture/philosophy"],
                 [tr("footer.symbols"), "/culture/symbols"],
                 [tr("footer.traditions"), "/culture"],

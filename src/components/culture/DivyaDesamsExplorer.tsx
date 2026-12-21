@@ -106,7 +106,7 @@ export default function DivyaDesamsExplorer() {
                 href={`/temples/${temple.id}`}
                 className="group bg-theme-surface border border-theme-border rounded-2xl overflow-hidden shadow-sm hover:shadow-lg hover:border-theme-accent transition-all"
               >
-                <div className="relative h-44 w-full overflow-hidden">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-theme-bg">
                   <TempleImage
                     src={temple.imageUrl}
                     alt={temple.name}
@@ -177,7 +177,7 @@ export default function DivyaDesamsExplorer() {
               onClick={() => setActiveTemple(dd)}
               className="text-left group bg-theme-surface border border-theme-border rounded-2xl overflow-hidden hover:border-theme-accent hover:shadow-xl transition-all flex flex-col"
             >
-              <div className="relative h-44 w-full overflow-hidden">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-theme-bg">
                 <TempleImage
                   src={dd.imageUrl || ""}
                   alt={dd.name}

@@ -4,6 +4,7 @@ export const DEITIES: Deity[] = [
   // TRIMURTI
   {
     id: "brahma",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Brahma%2C_dal_soffitto_del_tempio_di_huchchappaiyya_gudi%2C_aihole_%28balgakot%29%2C_karnataka%2C_VII_secolo_%28cropped%29.jpg/960px-Brahma%2C_dal_soffitto_del_tempio_di_huchchappaiyya_gudi%2C_aihole_%28balgakot%29%2C_karnataka%2C_VII_secolo_%28cropped%29.jpg",
     name: "Lord Brahma",
     nameHindi: "भगवान ब्रह्मा",
     nameTelugu: "బ్రహ్మ దేవుడు",
@@ -39,6 +40,7 @@ export const DEITIES: Deity[] = [
   },
   {
     id: "vishnu",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Vishnu_from_Gita_Govinda.jpg/960px-Vishnu_from_Gita_Govinda.jpg",
     name: "Lord Vishnu",
     nameHindi: "भगवान विष्णु",
     nameTelugu: "విష్ణుమూర్తి",
@@ -77,6 +79,7 @@ export const DEITIES: Deity[] = [
   },
   {
     id: "shiva",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Bangalore_Shiva.jpg/960px-Bangalore_Shiva.jpg",
     name: "Lord Shiva",
     nameHindi: "भगवान शिव",
     nameTelugu: "శివుడు",
@@ -118,6 +121,7 @@ export const DEITIES: Deity[] = [
   // TRIDEVI
   {
     id: "saraswati",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/1/12/Saraswati.jpg",
     name: "Goddess Saraswati",
     nameHindi: "देवी सरस्वती",
     nameTelugu: "సరస్వతి దేవి",
@@ -152,6 +156,7 @@ export const DEITIES: Deity[] = [
   },
   {
     id: "lakshmi",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Raja_Ravi_Varma%2C_Goddess_Lakshmi%2C_1896.jpg/960px-Raja_Ravi_Varma%2C_Goddess_Lakshmi%2C_1896.jpg",
     name: "Goddess Lakshmi",
     nameHindi: "देवी लक्ष्मी",
     nameTelugu: "లక్ష్మీ దేవి",
@@ -185,6 +190,7 @@ export const DEITIES: Deity[] = [
   },
   {
     id: "parvati",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/3/32/Goddess_Parvati_and_her_son_Ganesha.jpg",
     name: "Goddess Parvati",
     nameHindi: "देवी पार्वती",
     nameTelugu: "పార్వతీ దేవి",
@@ -222,6 +228,7 @@ export const DEITIES: Deity[] = [
   // MAJOR DEITIES
   {
     id: "ganesha",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Ganesha_Basohli_miniature_circa_1730_Dubost_p73.jpg/960px-Ganesha_Basohli_miniature_circa_1730_Dubost_p73.jpg",
     name: "Lord Ganesha",
     nameHindi: "भगवान गणेश",
     nameTelugu: "గణపతి",
@@ -261,6 +268,7 @@ export const DEITIES: Deity[] = [
   },
   {
     id: "hanuman",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Hanuman_Statue_at_Sidhheshwar_Temple%2C_Chhindwara%2C_MP.jpg/960px-Hanuman_Statue_at_Sidhheshwar_Temple%2C_Chhindwara%2C_MP.jpg",
     name: "Lord Hanuman",
     nameHindi: "हनुमानजी",
     nameTelugu: "హనుమంతుడు",
@@ -294,6 +302,7 @@ export const DEITIES: Deity[] = [
   },
   {
     id: "rama",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Rama_in_Adhyatma_Ramayana.jpg/960px-Rama_in_Adhyatma_Ramayana.jpg",
     name: "Lord Rama",
     nameHindi: "भगवान राम",
     nameTelugu: "శ్రీరాముడు",
@@ -329,6 +338,7 @@ export const DEITIES: Deity[] = [
   },
   {
     id: "krishna",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/a/a9/Krishna_Holds_Up_Mount_Govardhan_%28MET_70694%29_cropped.png",
     name: "Lord Krishna",
     nameHindi: "भगवान कृष्ण",
     nameTelugu: "శ్రీకృష్ణుడు",
@@ -366,6 +376,7 @@ export const DEITIES: Deity[] = [
   },
   {
     id: "durga",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/IMG_1697_Durga_Temple.jpg/960px-IMG_1697_Durga_Temple.jpg",
     name: "Goddess Durga",
     nameHindi: "देवी दुर्गा",
     nameTelugu: "దుర్గా మాత",
@@ -401,6 +412,7 @@ export const DEITIES: Deity[] = [
   },
   {
     id: "kartikeya",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Batu_Caves%2C_Lord_Murugan_Statue._2019-12-01_10-49-22.jpg/960px-Batu_Caves%2C_Lord_Murugan_Statue._2019-12-01_10-49-22.jpg",
     name: "Lord Kartikeya / Murugan",
     nameHindi: "भगवान कार्तिकेय",
     nameTelugu: "కార్తికేయుడు",
@@ -433,6 +445,7 @@ export const DEITIES: Deity[] = [
   },
   {
     id: "narasimha",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/South_India%2C_late_Chola_Period_-_Yoga_Narashimha%2C_Vishnu_in_his_Man-Lion_Avatar_-_1973.187_-_Cleveland_Museum_of_Art.tif/lossy-page1-960px-South_India%2C_late_Chola_Period_-_Yoga_Narashimha%2C_Vishnu_in_his_Man-Lion_Avatar_-_1973.187_-_Cleveland_Museum_of_Art.tif.jpg",
     name: "Lord Narasimha",
     nameHindi: "भगवान नरसिंह",
     nameTelugu: "నరసింహ స్వామి",
@@ -461,6 +474,7 @@ export const DEITIES: Deity[] = [
   },
   {
     id: "venkateswara",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/d/de/Malekallu_Tirupathi-balaji%2C_Arsikere.jpg",
     name: "Lord Venkateswara",
     nameHindi: "भगवान वेंकटेश्वर",
     nameTelugu: "వేంకటేశ్వర స్వామి",
@@ -490,6 +504,7 @@ export const DEITIES: Deity[] = [
   },
   {
     id: "surya",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Surya_with_Adityas_and_attendants.jpg/960px-Surya_with_Adityas_and_attendants.jpg",
     name: "Lord Surya",
     nameHindi: "भगवान सूर्य",
     nameTelugu: "సూర్య దేవుడు",
@@ -519,6 +534,7 @@ export const DEITIES: Deity[] = [
   },
   {
     id: "kali",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Kali_by_Raja_Ravi_Varma.jpg/960px-Kali_by_Raja_Ravi_Varma.jpg",
     name: "Goddess Kali",
     nameHindi: "देवी काली",
     nameTelugu: "కాళి మాత",
@@ -548,6 +564,7 @@ export const DEITIES: Deity[] = [
   },
   {
     id: "ayyappa",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/0/0d/Ayyappa_Swamy_bazaar_art%2C_c.1950%27s.jpg",
     name: "Lord Ayyappa",
     nameHindi: "भगवान अय्यप्पा",
     nameTelugu: "అయ్యప్పస్వామి",
@@ -571,6 +588,7 @@ export const DEITIES: Deity[] = [
   },
   {
     id: "jagannath",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/6/6e/Shri_Jagann%C4%81tha.jpg",
     name: "Lord Jagannath",
     nameHindi: "भगवान जगन्नाथ",
     nameTelugu: "జగన్నాథ స్వామి",
@@ -593,6 +611,7 @@ export const DEITIES: Deity[] = [
   },
   {
     id: "radha",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/8/86/Radharani_10.JPG",
     name: "Goddess Radha",
     nameHindi: "राधा रानी",
     nameTelugu: "రాధా రాణి",
@@ -615,6 +634,7 @@ export const DEITIES: Deity[] = [
   },
   {
     id: "dattatreya",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/d/d1/Ravi_Varma-Dattatreya.jpg",
     name: "Lord Dattatreya",
     nameHindi: "भगवान दत्तात्रेय",
     nameTelugu: "దత్తాత్రేయ స్వామి",

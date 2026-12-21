@@ -8,11 +8,14 @@ import { useT } from "@/lib/translations";
 
 const CATEGORIES = [
   { id: "all", label: "All Stories", emoji: "📚" },
+  { id: "Upanishad Stories", label: "Upanishads", emoji: "✨" },
   { id: "Ganesha Stories", label: "Ganesha", emoji: "🐘" },
   { id: "Vishnu Stories", label: "Vishnu", emoji: "🔵" },
   { id: "Shiva Stories", label: "Shiva", emoji: "🕉️" },
   { id: "Krishna Stories", label: "Krishna", emoji: "🎶" },
+  { id: "Ramayana Stories", label: "Ramayana", emoji: "🏹" },
   { id: "Hanuman Stories", label: "Hanuman", emoji: "🐒" },
+  { id: "Devi Stories", label: "Devi / Shakti", emoji: "🌺" },
   { id: "Stories from Mahabharata", label: "Mahabharata", emoji: "⚔️" },
   { id: "children", label: "For Children", emoji: "👶" },
 ];
@@ -105,11 +108,14 @@ export default function StoriesPage() {
 
 function StoryCard({ story }: { story: (typeof STORIES)[0] }) {
   const categoryColors: Record<string, string> = {
+    "Upanishad Stories": "from-amber-500 to-orange-700",
     "Ganesha Stories": "from-orange-500 to-amber-600",
     "Vishnu Stories": "from-blue-500 to-indigo-600",
-    "Shiva Stories": "from-gray-600 to-gray-700",
+    "Shiva Stories": "from-slate-600 to-indigo-800",
     "Krishna Stories": "from-blue-600 to-purple-700",
+    "Ramayana Stories": "from-orange-600 to-red-700",
     "Hanuman Stories": "from-red-500 to-orange-600",
+    "Devi Stories": "from-rose-600 to-pink-700",
     "Stories from Mahabharata": "from-indigo-600 to-blue-700",
   };
   const bg = categoryColors[story.category] || "from-purple-500 to-indigo-600";
