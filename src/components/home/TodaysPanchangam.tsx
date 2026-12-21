@@ -1,5 +1,5 @@
 "use client";
-import { useMemo } from "react";
+import { useMemo, useState, useEffect } from "react";
 import Link from "next/link";
 import { getPanchangam } from "@/lib/panchangam";
 import { useStore } from "@/store/useStore";
@@ -9,11 +9,35 @@ import { Sun, Moon, Clock, AlertCircle } from "lucide-react";
 export default function TodaysPanchangam() {
   const { selectedLocation, language } = useStore();
   const tr = useT(language);
+  const [today, setToday] = useState<Date | null>(null);
+
+  useEffect(() => {
+    setToday(new Date());
+  }, []);
 
   const panchangam = useMemo(
-    () => getPanchangam(new Date(), selectedLocation.lat, selectedLocation.lng),
-    [selectedLocation]
+    () =>
+      today
+        ? getPanchangam(
+            today,
+            selectedLocation.lat,
+            selectedLocation.lng,
+            selectedLocation.utcOffsetMinutes ?? 330
+          )
+        : null,
+    [today, selectedLocation]
   );
+
+  if (!panchangam || !today) {
+    return (
+      <section className="py-16 bg-gradient-to-b from-amber-50 to-orange-50">
+        <div className="max-w-screen-xl mx-auto px-4 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">{tr("home.panchangam.title")}</h2>
+          <p className="text-gray-500 text-sm">Loading today&apos;s sidereal Panchangam...</p>
+        </div>
+      </section>
+    );
+  }
 
   const cards = [
     { label: tr("panchangam.tithi"), value: panchangam.tithi, icon: "🌙", color: "from-blue-50 to-indigo-50 border-blue-200" },
@@ -31,7 +55,6 @@ export default function TodaysPanchangam() {
     { label: tr("panchangam.abhijit"), value: panchangam.abhijitMuhurtham, icon: <Clock className="w-4 h-4 text-green-500" /> },
   ];
 
-  const today = new Date();
   const dateStr = today.toLocaleDateString("en-IN", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
 
   return (
@@ -58,6 +81,12 @@ export default function TodaysPanchangam() {
           )}
           {panchangam.isAmavasya && (
             <span className="bg-gray-100 text-gray-700 px-4 py-2 rounded-full text-sm font-semibold">🌑 Amavasya Today</span>
+          )}
+          {panchangam.isPradosham && (
+            <span className="bg-orange-100 text-orange-800 px-4 py-2 rounded-full text-sm font-semibold">🕉️ Pradosham Today</span>
+          )}
+          {panchangam.isSankashti && (
+            <span className="bg-amber-100 text-amber-800 px-4 py-2 rounded-full text-sm font-semibold">🐘 Sankashti Chaturthi</span>
           )}
         </div>
 

@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Search, Calendar } from "lucide-react";
 import { FESTIVALS } from "@/lib/festivals-data";
@@ -15,9 +16,14 @@ const CATEGORIES = [
   { id: "spiritual", label: "Spiritual", emoji: "🙏" },
 ];
 
-export default function FestivalsPage() {
-  const [activeCategory, setActiveCategory] = useState("all");
+function FestivalsPageContent() {
+  const searchParams = useSearchParams();
+  const [activeCategory, setActiveCategory] = useState(searchParams.get("category") ?? "all");
   const [searchQuery, setSearchQuery] = useState("");
+
+  useEffect(() => {
+    setActiveCategory(searchParams.get("category") ?? "all");
+  }, [searchParams]);
 
   const filtered = FESTIVALS.filter((f) => {
     const matchCat = activeCategory === "all" || f.category === activeCategory;
@@ -151,5 +157,13 @@ function FestivalCard({ festival }: { festival: (typeof FESTIVALS)[0] }) {
         </div>
       </div>
     </Link>
+  );
+}
+
+export default function FestivalsPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-cream flex items-center justify-center"><div className="text-4xl animate-pulse">🪔</div></div>}>
+      <FestivalsPageContent />
+    </Suspense>
   );
 }

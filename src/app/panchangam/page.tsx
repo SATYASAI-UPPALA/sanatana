@@ -1,45 +1,88 @@
 "use client";
-import { useState, useMemo, useCallback } from "react";
-import { getPanchangam, LOCATIONS } from "@/lib/panchangam";
+import { useState, useMemo, useCallback, useEffect, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
+import Link from "next/link";
+import {
+  getPanchangam,
+  LOCATIONS,
+  formatLocalDateInput,
+  parseLocalDateInput,
+  generateObservancesIcs,
+} from "@/lib/panchangam";
 import { useStore } from "@/store/useStore";
-import { MapPin, ChevronDown } from "lucide-react";
+import { MapPin, ChevronDown, Download, Calendar } from "lucide-react";
 
-export default function PanchangamPage() {
+function PanchangamContent() {
+  const searchParams = useSearchParams();
   const { selectedLocation, setLocation } = useStore();
-  const [selectedDate, setSelectedDate] = useState(new Date());
+  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [showLocationPicker, setShowLocationPicker] = useState(false);
 
+  useEffect(() => {
+    const param = searchParams.get("date");
+    const parsed = param ? parseLocalDateInput(param) : null;
+    setSelectedDate(parsed ?? new Date());
+  }, [searchParams]);
+
+  const activeDate = selectedDate ?? new Date(2026, 0, 1);
+
   const panchangam = useMemo(
-    () => getPanchangam(selectedDate, selectedLocation.lat, selectedLocation.lng),
+    () =>
+      selectedDate
+        ? getPanchangam(
+            selectedDate,
+            selectedLocation.lat,
+            selectedLocation.lng,
+            selectedLocation.utcOffsetMinutes ?? 330
+          )
+        : null,
     [selectedDate, selectedLocation]
   );
 
   const handleDateChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const d = new Date(e.target.value);
-    if (!isNaN(d.getTime())) setSelectedDate(d);
+    const parsed = parseLocalDateInput(e.target.value);
+    if (parsed) setSelectedDate(parsed);
   }, []);
 
-  const dateInputValue = selectedDate.toISOString().split("T")[0];
+  const handleExportIcs = useCallback(() => {
+    const d = selectedDate ?? new Date();
+    const ics = generateObservancesIcs(d.getFullYear(), d.getMonth(), selectedLocation);
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `sanatana-observances-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}.ics`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }, [selectedDate, selectedLocation]);
 
-  const panchangamItems = [
-    { label: "Tithi", value: panchangam.tithi, icon: "🌙", description: "Lunar day" },
-    { label: "Vara", value: panchangam.vara, icon: "📅", description: "Day of week" },
-    { label: "Nakshatra", value: panchangam.nakshatra, icon: "⭐", description: "Lunar mansion" },
-    { label: "Yoga", value: panchangam.yoga, icon: "🔱", description: "Luni-solar combination" },
-    { label: "Karana", value: panchangam.karana, icon: "🌀", description: "Half of a Tithi" },
-    { label: "Paksha", value: panchangam.paksha, icon: "☽", description: "Lunar fortnight" },
-    { label: "Masa", value: panchangam.masa, icon: "📆", description: "Hindu month" },
-    { label: "Ritu", value: panchangam.ritu, icon: "🌿", description: "Season" },
-    { label: "Ayana", value: panchangam.ayana, icon: "🌞", description: "Solar half-year" },
-    { label: "Samvatsara", value: panchangam.samvatsara, icon: "🕰️", description: "Hindu year name" },
-  ];
+  const dateInputValue = selectedDate ? formatLocalDateInput(selectedDate) : "";
 
-  const timings = [
-    { label: "Sunrise", value: panchangam.sunrise, icon: "🌅", color: "text-orange-500" },
-    { label: "Sunset", value: panchangam.sunset, icon: "🌇", color: "text-indigo-500" },
-    { label: "Rahu Kalam", value: panchangam.rahuKalam, icon: "⚠️", color: "text-red-500", note: "Inauspicious" },
-    { label: "Abhijit Muhurtham", value: panchangam.abhijitMuhurtham, icon: "✨", color: "text-green-600", note: "Most Auspicious" },
-  ];
+  const panchangamItems = panchangam
+    ? [
+        { label: "Tithi", value: panchangam.tithi, icon: "🌙", description: "Lunar day" },
+        { label: "Vara", value: panchangam.vara, icon: "📅", description: "Day of week" },
+        { label: "Nakshatra", value: panchangam.nakshatra, icon: "⭐", description: "Sidereal lunar mansion" },
+        { label: "Yoga", value: panchangam.yoga, icon: "🔱", description: "Luni-solar yoga" },
+        { label: "Karana", value: panchangam.karana, icon: "🌀", description: "Half of a Tithi" },
+        { label: "Paksha", value: panchangam.paksha, icon: "☽", description: "Lunar fortnight" },
+        { label: "Masa", value: panchangam.masa, icon: "📆", description: "Solar-linked month" },
+        { label: "Ritu", value: panchangam.ritu, icon: "🌿", description: "Season" },
+        { label: "Ayana", value: panchangam.ayana, icon: "🌞", description: "Solar half-year" },
+        { label: "Samvatsara", value: panchangam.samvatsara, icon: "🕰️", description: "60-year cycle name" },
+      ]
+    : [];
+
+  const timings = panchangam
+    ? [
+        { label: "Sunrise", value: panchangam.sunrise, icon: "🌅", color: "text-orange-500", note: selectedLocation.name },
+        { label: "Sunset", value: panchangam.sunset, icon: "🌇", color: "text-indigo-500", note: selectedLocation.name },
+        { label: "Rahu Kalam", value: panchangam.rahuKalam, icon: "⚠️", color: "text-red-500", note: "Avoid new starts" },
+        { label: "Abhijit Muhurtham", value: panchangam.abhijitMuhurtham, icon: "✨", color: "text-green-600", note: "Auspicious midday" },
+        { label: "Yamagandam", value: panchangam.yamagandam, icon: "🕯️", color: "text-amber-600", note: "Inauspicious period" },
+        { label: "Gulika Kalam", value: panchangam.gulikaKalam, icon: "⏳", color: "text-purple-600", note: "Neutral / mixed" },
+      ]
+    : [];
 
   return (
     <div className="min-h-screen bg-cream">
@@ -51,16 +94,35 @@ export default function PanchangamPage() {
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
             Hindu Panchangam
           </h1>
-          <p className="text-blue-200 text-lg max-w-2xl mx-auto">
-            Complete daily Panchangam with Tithi, Nakshatra, Yoga, Karana, Vara, and auspicious timings.
+          <p className="text-blue-200 text-lg max-w-2xl mx-auto mb-6">
+            Daily sidereal (Nirayana / Lahiri) Panchangam with Tithi, Nakshatra, Yoga, Karana, Yamagandam, Gulika, and Abhijit Muhurtham.
           </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <Link
+              href="/panchangam/calendar"
+              className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 border border-white/25 text-white px-4 py-2 rounded-xl text-sm font-medium transition-colors"
+            >
+              <Calendar className="w-4 h-4" /> Monthly Calendar
+            </Link>
+            <Link
+              href="/panchangam/muhurtam"
+              className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 border border-white/25 text-white px-4 py-2 rounded-xl text-sm font-medium transition-colors"
+            >
+              ✨ Muhurtam Guide
+            </Link>
+            <button
+              onClick={handleExportIcs}
+              className="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-gray-900 px-4 py-2 rounded-xl text-sm font-semibold transition-colors"
+            >
+              <Download className="w-4 h-4" /> Export Month Reminders (.ics)
+            </button>
+          </div>
         </div>
       </div>
 
       <div className="max-w-screen-xl mx-auto px-4 py-10">
         {/* Controls */}
         <div className="flex flex-col sm:flex-row gap-4 mb-8 max-w-2xl mx-auto">
-          {/* Date picker */}
           <div className="flex-1">
             <label className="block text-sm font-medium text-gray-700 mb-2">Select Date</label>
             <input
@@ -71,7 +133,6 @@ export default function PanchangamPage() {
             />
           </div>
 
-          {/* Location picker */}
           <div className="flex-1 relative">
             <label className="block text-sm font-medium text-gray-700 mb-2">Location</label>
             <button
@@ -85,7 +146,7 @@ export default function PanchangamPage() {
               <ChevronDown className="w-4 h-4 text-gray-500" />
             </button>
             {showLocationPicker && (
-              <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-amber-200 rounded-xl shadow-lg z-50 max-h-60 overflow-y-auto">
+              <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-amber-200 rounded-xl shadow-lg z-50 max-h-64 overflow-y-auto">
                 {LOCATIONS.map((loc) => (
                   <button
                     key={loc.name}
@@ -100,87 +161,106 @@ export default function PanchangamPage() {
           </div>
         </div>
 
-        {/* Special Day Badge */}
-        {(panchangam.isEkadashi || panchangam.isPurnima || panchangam.isAmavasya) && (
-          <div className="max-w-2xl mx-auto mb-8">
-            {panchangam.isEkadashi && (
-              <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 text-center text-blue-800 font-medium">
-                🔵 This is Ekadashi — a sacred fasting day dedicated to Lord Vishnu
+        {!panchangam ? (
+          <div className="text-center py-20 text-gray-500">Loading Panchangam...</div>
+        ) : (
+          <>
+            {/* Special Day Badges */}
+            {panchangam.festivals.length > 0 && (
+              <div className="max-w-2xl mx-auto mb-8 flex flex-wrap justify-center gap-3">
+                {panchangam.isEkadashi && (
+                  <div className="bg-blue-50 border border-blue-200 rounded-xl px-4 py-3 text-center text-blue-800 font-medium text-sm">
+                    🔵 Ekadashi — sacred fasting day dedicated to Lord Vishnu
+                  </div>
+                )}
+                {panchangam.isPurnima && (
+                  <div className="bg-yellow-50 border border-yellow-200 rounded-xl px-4 py-3 text-center text-yellow-800 font-medium text-sm">
+                    🌕 Purnima (Full Moon) — auspicious for Satyanarayana Vratam & prayers
+                  </div>
+                )}
+                {panchangam.isAmavasya && (
+                  <div className="bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-center text-gray-700 font-medium text-sm">
+                    🌑 Amavasya (New Moon) — sacred day for ancestor remembrance (Pitru Tarpan)
+                  </div>
+                )}
+                {panchangam.isPradosham && (
+                  <div className="bg-orange-50 border border-orange-200 rounded-xl px-4 py-3 text-center text-orange-800 font-medium text-sm">
+                    🕉️ Pradosham — auspicious twilight worship of Lord Shiva
+                  </div>
+                )}
+                {panchangam.isSankashti && (
+                  <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 text-center text-amber-800 font-medium text-sm">
+                    🐘 Sankashti Chaturthi — sacred fasting day for Lord Ganesha
+                  </div>
+                )}
               </div>
             )}
-            {panchangam.isPurnima && (
-              <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-4 text-center text-yellow-800 font-medium">
-                🌕 This is Purnima (Full Moon) — an auspicious day for prayers and charity
-              </div>
-            )}
-            {panchangam.isAmavasya && (
-              <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 text-center text-gray-700 font-medium">
-                🌑 This is Amavasya (New Moon) — sacred day for ancestor rituals (Pitru Tarpan)
-              </div>
-            )}
-          </div>
-        )}
 
-        {/* Main Panchangam Grid */}
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-2xl font-bold text-gray-900 mb-6 text-center">
-            Panchangam for{" "}
-            {selectedDate.toLocaleDateString("en-IN", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
-          </h2>
-          <p className="text-center text-amber-700 text-sm mb-8">📍 {selectedLocation.name}</p>
+            <div className="max-w-4xl mx-auto">
+              <h2 className="text-2xl font-bold text-gray-900 mb-2 text-center">
+                Panchangam for{" "}
+                {activeDate.toLocaleDateString("en-IN", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
+              </h2>
+              <p className="text-center text-amber-700 text-sm mb-8">📍 {selectedLocation.name} ({selectedLocation.timezone})</p>
 
-          {/* Panchangam Cards */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-8">
-            {panchangamItems.map((item) => (
-              <div key={item.label} className="bg-white border border-amber-100 rounded-2xl p-4 text-center hover:shadow-md transition-shadow">
-                <div className="text-2xl mb-2">{item.icon}</div>
-                <div className="text-xs text-gray-500 uppercase tracking-wide mb-1">{item.label}</div>
-                <div className="text-sm font-bold text-gray-900 leading-tight mb-1">{item.value}</div>
-                <div className="text-xs text-amber-600">{item.description}</div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-8">
+                {panchangamItems.map((item) => (
+                  <div key={item.label} className="bg-white border border-amber-100 rounded-2xl p-4 text-center hover:shadow-md transition-shadow">
+                    <div className="text-2xl mb-2">{item.icon}</div>
+                    <div className="text-xs text-gray-500 uppercase tracking-wide mb-1">{item.label}</div>
+                    <div className="text-sm font-bold text-gray-900 leading-tight mb-1">{item.value}</div>
+                    <div className="text-xs text-amber-600">{item.description}</div>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
 
-          {/* Timings */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-10">
-            {timings.map((t) => (
-              <div key={t.label} className="bg-white border border-amber-100 rounded-2xl p-5 text-center hover:shadow-md transition-shadow">
-                <div className="text-3xl mb-2">{t.icon}</div>
-                <div className="text-xs text-gray-500 uppercase tracking-wide mb-1">{t.label}</div>
-                <div className={`text-sm font-bold ${t.color} mb-1`}>{t.value}</div>
-                {t.note && <div className="text-xs text-gray-400">{t.note}</div>}
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-10">
+                {timings.map((t) => (
+                  <div key={t.label} className="bg-white border border-amber-100 rounded-2xl p-5 text-center hover:shadow-md transition-shadow">
+                    <div className="text-3xl mb-2">{t.icon}</div>
+                    <div className="text-xs text-gray-500 uppercase tracking-wide mb-1">{t.label}</div>
+                    <div className={`text-sm font-bold ${t.color} mb-1`}>{t.value}</div>
+                    {t.note && <div className="text-xs text-gray-400">{t.note}</div>}
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
 
-          {/* Explanation Section */}
-          <div className="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-8">
-            <h3 className="text-xl font-bold text-gray-900 mb-6 text-center">Understanding Panchangam</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {[
-                { term: "Tithi (तिथि)", meaning: "The lunar day — there are 30 tithis in a lunar month. Each tithi has specific auspiciousness for different activities. The 15th is Purnima (Full Moon), the 30th is Amavasya (New Moon)." },
-                { term: "Nakshatra (नक्षत्र)", meaning: "The lunar mansion — the position of the Moon in one of the 27 constellations. Each Nakshatra has specific qualities and governs different aspects of life." },
-                { term: "Yoga (योग)", meaning: "A combination derived from the sum of Sun and Moon longitudes. There are 27 Yogas, ranging from auspicious to inauspicious. Vishkambha and Vaidhriti are considered inauspicious." },
-                { term: "Karana (करण)", meaning: "Half of a Tithi. There are 11 Karanas in total. Vishti (Bhadra) Karana is considered inauspicious for starting new activities." },
-                { term: "Vara (वार)", meaning: "The day of the week, each governed by a different planet. Sunday (Sun), Monday (Moon), Tuesday (Mars), Wednesday (Mercury), Thursday (Jupiter), Friday (Venus), Saturday (Saturn)." },
-                { term: "Rahu Kalam", meaning: "A 90-minute period each day considered inauspicious for starting new ventures. The timing varies by day of the week." },
-              ].map((item) => (
-                <div key={item.term} className="bg-white rounded-xl p-4 border border-amber-100">
-                  <h4 className="font-bold text-orange-700 mb-2">{item.term}</h4>
-                  <p className="text-gray-600 text-sm leading-relaxed">{item.meaning}</p>
+              <div className="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-8">
+                <h3 className="text-xl font-bold text-gray-900 mb-6 text-center">Understanding Panchangam</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {[
+                    { term: "Tithi (तिथि)", meaning: "The lunar day — 30 tithis in a lunar month. The 15th is Purnima (Full Moon), the 30th is Amavasya (New Moon)." },
+                    { term: "Nakshatra (नक्षत्र)", meaning: "The sidereal lunar mansion — the Moon's position in one of the 27 constellations using Lahiri Ayanamsa." },
+                    { term: "Yoga (योग)", meaning: "Derived from the sum of sidereal Sun and Moon longitudes. There are 27 Yogas." },
+                    { term: "Karana (करण)", meaning: "Half of a Tithi — 4 fixed Karanas and 7 repeating movable Karanas form a lunar month." },
+                    { term: "Vara (वार)", meaning: "The weekday, governed traditionally by Sun, Moon, Mars, Mercury, Jupiter, Venus, and Saturn." },
+                    { term: "Rahu / Yamaganda / Gulika", meaning: "Eighth-segments of local daytime (sunrise to sunset) varying by weekday and location." },
+                  ].map((item) => (
+                    <div key={item.term} className="bg-white rounded-xl p-4 border border-amber-100">
+                      <h4 className="font-bold text-orange-700 mb-2">{item.term}</h4>
+                      <p className="text-gray-600 text-sm leading-relaxed">{item.meaning}</p>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-          </div>
+              </div>
 
-          {/* Accuracy Note */}
-          <div className="mt-6 bg-blue-50 border border-blue-200 rounded-xl p-4">
-            <p className="text-sm text-blue-700">
-              <strong>📌 Accuracy Note:</strong> The Panchangam calculations shown here are based on approximate astronomical algorithms. For precise muhurtams, Griha Pravesh, marriage dates, or other important occasions, please consult your local Panchangam and a qualified Jyotishi (Vedic astrologer). Regional conventions (Drik vs. Lahiri vs. Surya Siddhanta) may also affect calculations.
-            </p>
-          </div>
-        </div>
+              <div className="mt-6 bg-blue-50 border border-blue-200 rounded-xl p-4">
+                <p className="text-sm text-blue-700">
+                  <strong>📌 Accuracy Note:</strong> These calculations use simplified sidereal (Lahiri Ayanamsa) astronomy evaluated near local sunrise. For weddings, Griha Pravesh, or exact tithi transition times, please consult your local Panchangam or a qualified Jyotishi.
+                </p>
+              </div>
+            </div>
+          </>
+        )}
       </div>
     </div>
+  );
+}
+
+export default function PanchangamPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-cream flex items-center justify-center"><div className="text-4xl animate-pulse">🕉️</div></div>}>
+      <PanchangamContent />
+    </Suspense>
   );
 }

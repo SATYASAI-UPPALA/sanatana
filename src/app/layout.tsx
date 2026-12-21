@@ -11,11 +11,11 @@ export const metadata: Metadata = {
     template: "%s | SANATANA",
   },
   description:
-    "Explore Hindu gods and goddesses, festivals, Panchangam, Bhagavad Gita, ancient scriptures, stories, temples, and the timeless wisdom of Sanatana Dharma.",
+    "Explore Hindu gods and goddesses, festivals, Panchangam, Bhagavad Gita, ancient scriptures, stories, temples, Japa Mala, and the timeless wisdom of Sanatana Dharma.",
   keywords: [
     "Hindu culture", "Sanatana Dharma", "Hindu festivals", "Panchangam",
     "Bhagavad Gita", "Hindu gods", "Vedas", "Upanishads",
-    "Ramayana", "Mahabharata", "Hindu temples", "Sanskrit mantras", "Telugu Panchangam",
+    "Ramayana", "Mahabharata", "Hindu temples", "Sanskrit mantras", "Japa Mala",
   ],
   openGraph: {
     title: "SANATANA — Discover Hindu Culture & Heritage",
@@ -25,16 +25,29 @@ export const metadata: Metadata = {
   },
 };
 
+const DARK_MODE_BOOT_SCRIPT = `
+try {
+  var raw = localStorage.getItem("sanatana-store");
+  if (raw) {
+    var parsed = JSON.parse(raw);
+    if (parsed && parsed.state && parsed.state.darkMode) {
+      document.documentElement.classList.add("dark");
+    }
+  }
+} catch (e) {}
+`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: DARK_MODE_BOOT_SCRIPT }} />
         <link
-          href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif+Telugu:wght@400;600;700&family=Noto+Serif+Tamil:wght@400;600;700&family=Noto+Serif+Kannada:wght@400;600;700&family=Noto+Serif+Malayalam:wght@400;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif+Telugu:wght@400;600;700&family=Noto+Serif+Tamil:wght@400;600;700&family=Noto+Serif+Kannada:wght@400;600;700&family=Noto+Serif+Malayalam:wght@400;600;700&family=Noto+Serif+Gujarati:wght@400;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="antialiased bg-amber-50 transition-colors duration-200" suppressHydrationWarning>
+      <body className="antialiased bg-cream text-gray-900 transition-colors duration-200" suppressHydrationWarning>
         <StoreBootstrap />
         <Navbar />
         <main className="pt-[88px]">{children}</main>

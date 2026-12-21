@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { SCRIPTURES } from "@/lib/scriptures-data";
 
@@ -21,8 +22,13 @@ const categoryColors: Record<string, string> = {
   other: "from-gray-500 to-gray-600",
 };
 
-export default function ScripturesPage() {
-  const [activeCategory, setActiveCategory] = useState("all");
+function ScripturesPageContent() {
+  const searchParams = useSearchParams();
+  const [activeCategory, setActiveCategory] = useState(searchParams.get("category") ?? "all");
+
+  useEffect(() => {
+    setActiveCategory(searchParams.get("category") ?? "all");
+  }, [searchParams]);
 
   const filtered = SCRIPTURES.filter(
     (s) => activeCategory === "all" || s.category === activeCategory
@@ -74,13 +80,13 @@ export default function ScripturesPage() {
                 <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">Bhagavad Gita</h2>
                 <p className="text-emerald-100/80 mb-2">भगवद्गीता · భగవద్గీత</p>
                 <p className="text-emerald-100/70 text-sm leading-relaxed mb-6 max-w-xl">
-                  The Song of God — 18 chapters, 700 verses of timeless wisdom spoken by Lord Krishna to Arjuna. Explore every verse with Sanskrit, transliteration, and meanings in Telugu, Hindi, and English.
+                  The Song of God — 18 chapters with summaries, key teachings, and selected verses in Sanskrit, transliteration, Telugu, Hindi, and English.
                 </p>
                 <Link
                   href="/scriptures/bhagavad-gita"
                   className="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-gray-900 font-bold px-8 py-3 rounded-xl transition-colors"
                 >
-                  📖 Explore All 700 Verses
+                  📖 Explore 18 Chapters
                 </Link>
               </div>
             </div>
@@ -130,5 +136,13 @@ export default function ScripturesPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function ScripturesPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-cream flex items-center justify-center"><div className="text-4xl animate-pulse">📜</div></div>}>
+      <ScripturesPageContent />
+    </Suspense>
   );
 }

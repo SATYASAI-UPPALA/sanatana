@@ -72,3 +72,150 @@
   0%   { background-position: -200% center; }
   100% { background-position:  200% center; }
 }
+
+/* Warm Temple-Night Dark Mode */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #120c06;
+  color: #f5ebd6;
+}
+
+html.dark .bg-cream,
+html.dark .bg-\[\#FFF8E7\],
+html.dark .bg-amber-50 {
+  background-color: #160f08;
+}
+
+html.dark .bg-white {
+  background-color: #21170d;
+}
+
+html.dark .bg-gray-50 {
+  background-color: #1a120a;
+}
+
+html.dark .bg-orange-50 {
+  background-color: #2c1b0c;
+}
+
+html.dark .bg-emerald-50 {
+  background-color: #0e221b;
+}
+
+html.dark .bg-purple-50 {
+  background-color: #1f1429;
+}
+
+html.dark .bg-blue-50 {
+  background-color: #101b2c;
+}
+
+html.dark .bg-red-50 {
+  background-color: #2a1212;
+}
+
+html.dark .bg-yellow-50 {
+  background-color: #29210c;
+}
+
+html.dark .bg-pink-50 {
+  background-color: #28131d;
+}
+
+html.dark .bg-amber-100 {
+  background-color: #342412;
+}
+
+html.dark .bg-orange-100 {
+  background-color: #38210d;
+}
+
+html.dark .bg-gray-100 {
+  background-color: #2b2117;
+}
+
+/* Dark mode gradients used by homepage/cards */
+html.dark section.bg-gradient-to-b.from-amber-50.to-orange-50,
+html.dark section.bg-gradient-to-b.from-gray-50 {
+  background-image: linear-gradient(to bottom, #160f08, #1c130a);
+}
+
+html.dark .bg-gradient-to-br.from-amber-50.to-orange-50,
+html.dark .bg-gradient-to-br.from-blue-50.to-indigo-50,
+html.dark .bg-gradient-to-br.from-yellow-50.to-amber-50,
+html.dark .bg-gradient-to-br.from-purple-50.to-violet-50,
+html.dark .bg-gradient-to-br.from-purple-50.to-indigo-50,
+html.dark .bg-gradient-to-br.from-green-50.to-emerald-50,
+html.dark .bg-gradient-to-br.from-orange-50.to-amber-50,
+html.dark .bg-gradient-to-br.from-rose-50.to-pink-50,
+html.dark .bg-gradient-to-br.from-red-50.to-orange-50,
+html.dark .bg-gradient-to-br.from-emerald-50.to-teal-50,
+html.dark .bg-gradient-to-br.from-violet-50.to-purple-50,
+html.dark .bg-gradient-to-br.from-cyan-50.to-blue-50,
+html.dark .bg-gradient-to-br.from-pink-50.to-rose-50,
+html.dark .bg-gradient-to-br.from-stone-50.to-amber-50,
+html.dark .bg-gradient-to-r.from-emerald-50.to-teal-50 {
+  background-image: linear-gradient(to bottom right, #23180e, #1a120a);
+}
+
+/* Text contrast in dark mode */
+html.dark .text-gray-900 { color: #f8efdc; }
+html.dark .text-gray-800 { color: #efe0c2; }
+html.dark .text-gray-700 { color: #dfd0b5; }
+html.dark .text-gray-600 { color: #cbb898; }
+html.dark .text-gray-500 { color: #b5a182; }
+html.dark .text-gray-400 { color: #9c8869; }
+html.dark .text-amber-800 { color: #fcd37b; }
+html.dark .text-amber-700 { color: #f6b850; }
+html.dark .text-orange-800 { color: #fdb874; }
+html.dark .text-orange-700 { color: #fb923c; }
+html.dark .text-blue-800 { color: #93c5fd; }
+html.dark .text-emerald-700 { color: #6ee7b7; }
+html.dark .text-purple-700 { color: #d8b4fe; }
+html.dark .text-red-700 { color: #fca5a5; }
+html.dark .text-green-700 { color: #86efac; }
+
+/* Borders */
+html.dark .border-amber-50,
+html.dark .border-amber-100,
+html.dark .border-amber-200,
+html.dark .border-orange-100,
+html.dark .border-orange-200,
+html.dark .border-emerald-100,
+html.dark .border-emerald-200,
+html.dark .border-purple-100,
+html.dark .border-purple-200,
+html.dark .border-blue-200,
+html.dark .border-yellow-200,
+html.dark .border-green-200,
+html.dark .border-rose-200,
+html.dark .border-red-200,
+html.dark .border-violet-200,
+html.dark .border-cyan-200,
+html.dark .border-pink-200,
+html.dark .border-stone-200,
+html.dark .border-gray-100,
+html.dark .border-gray-200 {
+  border-color: rgba(212, 175, 55, 0.2);
+}
+
+html.dark .divide-amber-50 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(212, 175, 55, 0.14);
+}
+
+/* Form controls */
+html.dark input:not([type="checkbox"]),
+html.dark select,
+html.dark textarea {
+  background-color: #19110a;
+  color: #f5ebd6;
+  border-color: rgba(212, 175, 55, 0.3);
+}
+
+html.dark header nav {
+  background-color: rgba(22, 15, 8, 0.96);
+  border-bottom-color: rgba(212, 175, 55, 0.22);
+}

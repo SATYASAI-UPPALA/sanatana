@@ -154,12 +154,13 @@ src/
 
 | Layer | Technology |
 |-------|-----------|
-| Framework | Next.js 14 (App Router) |
-| Language | TypeScript |
-| Styling | Tailwind CSS v4 |
-| State | Zustand |
+| Framework | Next.js 16.5 (App Router) |
+| Language | TypeScript 5 |
+| React | React 19.3 |
+| Styling | Tailwind CSS 3.4 |
+| State | Zustand 5 |
 | Icons | Lucide React |
-| Fonts | Google Fonts (Noto Serif scripts) |
+| Fonts | Google Fonts (Noto Serif Indic scripts) |
 | Build | Turbopack |
 
 ---

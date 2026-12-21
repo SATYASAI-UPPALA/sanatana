@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { STORIES } from "@/lib/stories-data";
@@ -15,9 +16,17 @@ const CATEGORIES = [
   { id: "children", label: "For Children", emoji: "👶" },
 ];
 
-export default function StoriesPage() {
-  const [activeCategory, setActiveCategory] = useState("all");
+function StoriesPageContent() {
+  const searchParams = useSearchParams();
+  const initialCategory = searchParams.get("children") === "true" ? "children" : "all";
+  const [activeCategory, setActiveCategory] = useState(initialCategory);
   const [searchQuery, setSearchQuery] = useState("");
+
+  useEffect(() => {
+    if (searchParams.get("children") === "true") {
+      setActiveCategory("children");
+    }
+  }, [searchParams]);
 
   const filtered = STORIES.filter((s) => {
     const matchCat =
@@ -151,5 +160,13 @@ function StoryCard({ story }: { story: (typeof STORIES)[0] }) {
         )}
       </div>
     </Link>
+  );
+}
+
+export default function StoriesPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-cream flex items-center justify-center"><div className="text-4xl animate-pulse">📖</div></div>}>
+      <StoriesPageContent />
+    </Suspense>
   );
 }

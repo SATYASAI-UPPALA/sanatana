@@ -1,12 +1,14 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Search, Calendar } from "lucide-react";
 import { useStore } from "@/store/useStore";
 import { useT } from "@/lib/translations";
 
 export default function HeroSection() {
   const [query, setQuery] = useState("");
+  const router = useRouter();
   const { language } = useStore();
   const tr = useT(language);
 
@@ -59,13 +61,13 @@ export default function HeroSection() {
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Enter" && query.trim())
-                window.location.href = `/search?q=${encodeURIComponent(query)}`;
+                router.push(`/search?q=${encodeURIComponent(query.trim())}`);
             }}
             placeholder={tr("home.hero.search_placeholder")}
             className="w-full pl-12 pr-24 py-4 rounded-2xl border border-amber-400 border-opacity-40 bg-white bg-opacity-10 text-white placeholder-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-400 transition-all text-sm md:text-base"
           />
           <button
-            onClick={() => query.trim() && (window.location.href = `/search?q=${encodeURIComponent(query)}`)}
+            onClick={() => query.trim() && router.push(`/search?q=${encodeURIComponent(query.trim())}`)}
             className="absolute right-2 top-1/2 -translate-y-1/2 bg-gradient-to-r from-orange-600 to-amber-600 text-white px-4 py-2 rounded-xl text-sm font-semibold hover:from-orange-700 hover:to-amber-700 transition-all"
           >
             {tr("common.search")}

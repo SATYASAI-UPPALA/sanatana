@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Menu, X, Search, Sun, Moon, Globe, User, ChevronDown, Bookmark } from "lucide-react";
 import { useStore } from "@/store/useStore";
 import { LANGUAGE_OPTIONS } from "@/lib/languages";
@@ -10,9 +10,11 @@ import type { Language } from "@/types";
 
 export default function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const { darkMode, toggleDarkMode, language, setLanguage, bookmarks } = useStore();
   const tr = useT(language);
 
+  const [mounted, setMounted] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -24,6 +26,7 @@ export default function Navbar() {
   const langRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    setMounted(true);
     const fn = () => setScrolled(window.scrollY > 10);
     window.addEventListener("scroll", fn, { passive: true });
     return () => window.removeEventListener("scroll", fn);
@@ -92,6 +95,7 @@ export default function Navbar() {
     },
     { label: tr("nav.stories"), href: "/stories" },
     { label: tr("nav.puja"), href: "/puja-guides" },
+    { label: "Japa Mala", href: "/japa" },
     { label: tr("nav.temples"), href: "/temples" },
     { label: tr("nav.culture"), href: "/culture" },
   ];
@@ -157,11 +161,11 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* Tablet nav */}
-          <div className="hidden lg:flex xl:hidden items-center gap-0.5 flex-1">
-            {NAV_ITEMS.slice(0, 6).map((item) => (
+          {/* Tablet nav — show all items compactly with horizontal overflow protection */}
+          <div className="hidden lg:flex xl:hidden items-center gap-0.5 flex-1 overflow-x-auto no-scrollbar">
+            {NAV_ITEMS.map((item) => (
               <Link key={item.href} href={item.href}
-                className={`px-2.5 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap ${
+                className={`px-2 py-2 rounded-lg text-xs font-medium transition-all whitespace-nowrap ${
                   isActive(item.href) ? "text-orange-600 bg-orange-50" : "text-gray-700 hover:text-orange-600 hover:bg-orange-50"
                 }`}
               >
@@ -194,16 +198,16 @@ export default function Navbar() {
                     autoFocus
                     onKeyDown={(e) => {
                       if (e.key === "Enter" && searchVal.trim()) {
-                        window.location.href = `/search?q=${encodeURIComponent(searchVal)}`;
+                        router.push(`/search?q=${encodeURIComponent(searchVal.trim())}`);
                         setSearchOpen(false);
                       }
                       if (e.key === "Escape") setSearchOpen(false);
                     }}
                   />
                   <div className="flex flex-wrap gap-1.5 mt-2">
-                    {["Ganesha", "Deepavali", "Bhagavad Gita", "Shivaratri"].map((s) => (
+                    {["Ganesha", "Deepavali", "Bhagavad Gita", "Tirumala"].map((s) => (
                       <button key={s}
-                        onClick={() => { window.location.href = `/search?q=${encodeURIComponent(s)}`; setSearchOpen(false); }}
+                        onClick={() => { router.push(`/search?q=${encodeURIComponent(s)}`); setSearchOpen(false); }}
                         className="text-xs bg-orange-50 text-orange-700 px-2.5 py-1 rounded-full hover:bg-orange-100 transition-colors"
                       >
                         {s}
@@ -267,7 +271,7 @@ export default function Navbar() {
               title="Bookmarks"
             >
               <Bookmark className="w-5 h-5" />
-              {bookmarks.length > 0 && (
+              {mounted && bookmarks.length > 0 && (
                 <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-orange-600 text-white text-[9px] font-bold rounded-full flex items-center justify-center">
                   {bookmarks.length > 9 ? "9+" : bookmarks.length}
                 </span>

@@ -1,21 +1,52 @@
 "use client";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { DEITIES } from "@/lib/deities-data";
 import { FESTIVALS } from "@/lib/festivals-data";
 import { STORIES } from "@/lib/stories-data";
-import { BookOpen, Calendar, ArrowRight } from "lucide-react";
+import { BHAGAVAD_GITA_CHAPTERS } from "@/lib/scriptures-data";
+import { BookOpen, Calendar, ArrowRight, Copy, Check } from "lucide-react";
 
-const SHLOKA_OF_DAY = {
-  sanskrit: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन | मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ||",
-  transliteration: "Karmanye vadhikaraste Ma Phaleshu Kadachana | Ma Karma Phala Hetur Bhur Ma Te Sangostva Akarmani",
-  meaning: "You have a right to perform your prescribed duties, but you are not entitled to the fruits of your actions. Never consider yourself the cause of the results of your activities, and never be attached to inaction.",
-  source: "Bhagavad Gita 2.47",
-};
+const ALL_SHLOKAS = BHAGAVAD_GITA_CHAPTERS.flatMap((ch) =>
+  (ch.verses ?? []).map((v) => ({
+    sanskrit: v.sanskrit,
+    transliteration: v.transliteration,
+    meaning: v.englishMeaning,
+    source: `Bhagavad Gita ${ch.number}.${v.number}`,
+  }))
+);
+
+function getDaySeed(date: Date): number {
+  const start = new Date(date.getFullYear(), 0, 0);
+  return Math.floor((date.getTime() - start.getTime()) / 86400000);
+}
 
 export default function FeaturedSection() {
-  const deityOfWeek = DEITIES.find((d) => d.id === "krishna")!;
-  const festivalOfMonth = FESTIVALS.find((f) => f.id === "deepavali")!;
-  const storyOfDay = STORIES.find((s) => s.id === "ganesha-race")!;
+  const [daySeed, setDaySeed] = useState(0);
+  const [monthSeed, setMonthSeed] = useState(0);
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    const now = new Date();
+    setDaySeed(getDaySeed(now));
+    setMonthSeed(now.getMonth());
+  }, []);
+
+  const deityOfWeek = DEITIES[Math.floor(daySeed / 7) % DEITIES.length];
+  const festivalOfMonth = FESTIVALS[monthSeed % FESTIVALS.length];
+  const storyOfDay = STORIES[daySeed % STORIES.length];
+  const shlokaOfDay = ALL_SHLOKAS[daySeed % ALL_SHLOKAS.length];
+
+  const handleCopyShloka = async () => {
+    const text = `${shlokaOfDay.sanskrit}\n\n${shlokaOfDay.transliteration}\n\n"${shlokaOfDay.meaning}"\n— ${shlokaOfDay.source} (SANATANA)`;
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard API may be unavailable in restricted contexts
+    }
+  };
 
   return (
     <section className="py-20 bg-gradient-to-b from-gray-50 to-amber-50/20">
@@ -28,6 +59,7 @@ export default function FeaturedSection() {
           <h2 className="text-4xl font-bold text-gray-900 mb-3">
             Daily Inspiration & Discovery
           </h2>
+          <p className="text-gray-500 text-sm">Rotates automatically every day, week, and month</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -65,7 +97,7 @@ export default function FeaturedSection() {
             <div className="bg-gradient-to-br from-orange-500 to-amber-600 p-8 text-center relative overflow-hidden">
               <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.3) 1px, transparent 1px)", backgroundSize: "20px 20px" }} />
               <span className="text-7xl block mb-3">{festivalOfMonth.iconEmoji}</span>
-              <div className="text-xs text-orange-100 uppercase tracking-wider mb-1">Festival of the Month</div>
+              <div className="text-xs text-orange-100 uppercase tracking-wider mb-1">Featured Festival</div>
               <h3 className="text-2xl font-bold text-white">{festivalOfMonth.name}</h3>
               <div className="text-orange-100 text-sm mt-1">{festivalOfMonth.nameTelugu} · {festivalOfMonth.nameHindi}</div>
             </div>
@@ -120,25 +152,34 @@ export default function FeaturedSection() {
               <BookOpen className="w-4 h-4" />
               Shloka of the Day
             </div>
-            <div className="text-amber-100 text-xl md:text-2xl font-serif leading-loose mb-4" style={{ fontFamily: "Georgia, serif" }}>
-              {SHLOKA_OF_DAY.sanskrit}
+            <div className="text-amber-100 text-xl md:text-2xl font-serif leading-loose mb-4">
+              {shlokaOfDay.sanskrit}
             </div>
             <div className="text-amber-300/70 text-sm italic mb-6">
-              {SHLOKA_OF_DAY.transliteration}
+              {shlokaOfDay.transliteration}
             </div>
             <div className="text-amber-100/80 text-base leading-relaxed mb-4">
-              &ldquo;{SHLOKA_OF_DAY.meaning}&rdquo;
+              &ldquo;{shlokaOfDay.meaning}&rdquo;
             </div>
             <div className="text-amber-400 text-sm font-medium">
-              — {SHLOKA_OF_DAY.source}
+              — {shlokaOfDay.source}
             </div>
-            <Link
-              href="/scriptures/bhagavad-gita"
-              className="mt-6 inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-gray-900 font-semibold px-6 py-3 rounded-xl transition-colors"
-            >
-              <BookOpen className="w-4 h-4" />
-              Explore All 700 Verses
-            </Link>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <Link
+                href="/scriptures/bhagavad-gita"
+                className="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-gray-900 font-semibold px-6 py-3 rounded-xl transition-colors"
+              >
+                <BookOpen className="w-4 h-4" />
+                Explore Gita Chapters
+              </Link>
+              <button
+                onClick={handleCopyShloka}
+                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-amber-400/40 text-amber-100 font-semibold px-6 py-3 rounded-xl transition-colors"
+              >
+                {copied ? <Check className="w-4 h-4 text-green-300" /> : <Copy className="w-4 h-4" />}
+                {copied ? "Copied Shloka" : "Copy & Share"}
+              </button>
+            </div>
           </div>
         </div>
       </div>
