@@ -28,7 +28,7 @@ const CATEGORIES = [
   {
     emoji: "📖",
     title: "Bhagavad Gita",
-    description: "All 700 verses with Sanskrit, transliteration, Telugu, Hindi, and English meanings.",
+    description: "All 18 chapters with summaries, key teachings, and featured verses in Sanskrit, Telugu, Hindi, and English.",
     href: "/scriptures/bhagavad-gita",
     color: "from-emerald-500 to-teal-600",
   },

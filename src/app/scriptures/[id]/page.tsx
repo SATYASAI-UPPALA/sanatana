@@ -1,6 +1,12 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getScriptureById, SCRIPTURES } from "@/lib/scriptures-data";
+import {
+  GitaProgressBanner,
+  GitaChapterToggle,
+  CopyVerseButton,
+} from "@/components/scriptures/GitaChapterProgress";
+import BookmarkButton from "@/components/ui/BookmarkButton";
 import type { Metadata } from "next";
 
 export async function generateStaticParams() {
@@ -49,11 +55,12 @@ export default async function ScripturePage({ params }: { params: Promise<{ id: 
             {scripture.titleHindi && <span>· {scripture.titleHindi}</span>}
           </div>
           {(scripture.chapters || scripture.verses) && (
-            <div className="flex justify-center gap-6 text-sm text-amber-200/70">
+            <div className="flex justify-center gap-6 text-sm text-amber-200/70 mb-5">
               {scripture.chapters && <span>📑 {scripture.chapters} Chapters</span>}
               {scripture.verses && <span>📝 {scripture.verses.toLocaleString()} Verses</span>}
             </div>
           )}
+          <BookmarkButton type="scripture" id={scripture.id} label="Bookmark Scripture" />
         </div>
       </div>
 
@@ -70,10 +77,11 @@ export default async function ScripturePage({ params }: { params: Promise<{ id: 
         {/* Bhagavad Gita — Chapters */}
         {isGita && scripture.content && scripture.content.length > 0 && (
           <div>
-            <div className="flex items-center gap-3 mb-8">
+            <div className="flex items-center gap-3 mb-6">
               <span className="text-2xl">📖</span>
               <h2 className="text-2xl font-bold text-gray-900">All 18 Chapters</h2>
             </div>
+            <GitaProgressBanner totalChapters={scripture.content.length} />
             <div className="space-y-6">
               {scripture.content.map((chapter) => (
                 <div key={chapter.number} className="bg-white border border-amber-100 rounded-2xl overflow-hidden hover:shadow-md transition-shadow">
@@ -81,12 +89,13 @@ export default async function ScripturePage({ params }: { params: Promise<{ id: 
                     <div className="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-bold flex items-center justify-center text-sm flex-shrink-0">
                       {chapter.number}
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <h3 className="font-bold text-gray-900">{chapter.title}</h3>
                       {chapter.titleSanskrit && (
                         <div className="text-amber-600 text-sm">{chapter.titleSanskrit}</div>
                       )}
                     </div>
+                    <GitaChapterToggle chapterNumber={chapter.number} />
                   </div>
                   <div className="px-6 py-4">
                     <p className="text-gray-600 text-sm mb-4 leading-relaxed">{chapter.summary}</p>
@@ -108,11 +117,19 @@ export default async function ScripturePage({ params }: { params: Promise<{ id: 
                       </div>
                     )}
 
-                    {/* Featured Verses */}
-                    {chapter.verses && chapter.verses.slice(0, 2).map((verse) => (
+                    {/* Featured Verses (show all included verses — previously sliced out BG 2.47!) */}
+                    {chapter.verses && chapter.verses.map((verse) => (
                       <div key={verse.number} className="mt-4 bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 rounded-xl p-5">
-                        <div className="text-xs text-amber-600 font-semibold mb-3">
-                          Chapter {chapter.number}, Verse {verse.number}
+                        <div className="flex items-center justify-between gap-2 mb-3">
+                          <div className="text-xs text-amber-600 font-semibold">
+                            Chapter {chapter.number}, Verse {verse.number}
+                          </div>
+                          <CopyVerseButton
+                            sanskrit={verse.sanskrit}
+                            transliteration={verse.transliteration}
+                            englishMeaning={verse.englishMeaning}
+                            reference={`Bhagavad Gita ${chapter.number}.${verse.number}`}
+                          />
                         </div>
                         <div className="text-base text-gray-800 leading-loose mb-3 font-serif" style={{ fontFamily: "Georgia, serif" }}>
                           {verse.sanskrit}

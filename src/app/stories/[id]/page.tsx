@@ -86,11 +86,24 @@ export default async function StoryPage({ params }: { params: Promise<{ id: stri
         <div className="bg-white border border-amber-100 rounded-2xl p-8 mb-8">
           <div className="prose prose-lg max-w-none">
             <div className="space-y-5">
-              {paragraphs.map((para, i) => (
-                <p key={i} className="text-gray-700 leading-relaxed text-base">
-                  {para.trim()}
-                </p>
-              ))}
+              {paragraphs.map((para, i) => {
+                const lines = para.split("\n").map((l) => l.trim()).filter(Boolean);
+                const isBulletList = lines.length > 0 && lines.every((l) => l.startsWith("- "));
+                if (isBulletList) {
+                  return (
+                    <ul key={i} className="list-disc pl-6 space-y-2 text-gray-700 text-base leading-relaxed">
+                      {lines.map((line, li) => (
+                        <li key={li}>{line.slice(2)}</li>
+                      ))}
+                    </ul>
+                  );
+                }
+                return (
+                  <p key={i} className="text-gray-700 leading-relaxed text-base whitespace-pre-line">
+                    {para.trim()}
+                  </p>
+                );
+              })}
             </div>
           </div>
         </div>

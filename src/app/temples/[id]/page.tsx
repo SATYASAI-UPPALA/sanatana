@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { TEMPLES_DATA, getTempleById } from "@/lib/temples-data";
 import TempleImage from "@/components/ui/TempleImage";
+import BookmarkButton from "@/components/ui/BookmarkButton";
 import { MapPin, Landmark } from "lucide-react";
 
 export async function generateStaticParams() {
@@ -60,10 +61,11 @@ export default async function TemplePage({
             <p className="text-amber-200 text-base md:text-lg font-medium">
               {temple.deity}
             </p>
-            <p className="text-amber-100/80 text-sm mt-1 flex items-center gap-1.5">
+            <p className="text-amber-100/80 text-sm mt-1 flex items-center gap-1.5 mb-4">
               <MapPin className="w-4 h-4 shrink-0" />
               {temple.location}
             </p>
+            <BookmarkButton type="temple" id={temple.id} label="Bookmark Temple" />
           </div>
         </div>
       </div>

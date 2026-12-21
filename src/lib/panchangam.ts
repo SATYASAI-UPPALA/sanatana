@@ -633,3 +633,70 @@ export const LOCATIONS: PanchangLocation[] = [
   { name: "Mathura", lat: 27.4924, lng: 77.6737, timezone: "Asia/Kolkata" },
   { name: "Ayodhya", lat: 26.7956, lng: 82.1949, timezone: "Asia/Kolkata" },
 ];
+
+/** Format a Date as YYYY-MM-DD in local time (avoids UTC shift before 05:30 IST). */
+export function formatLocalDateInput(date: Date): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+/** Parse YYYY-MM-DD strictly as a local calendar date. */
+export function parseLocalDateInput(value: string): Date | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
+  if (!match) return null;
+  const y = Number(match[1]);
+  const m = Number(match[2]);
+  const d = Number(match[3]);
+  const dt = new Date(y, m - 1, d);
+  if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+  return dt;
+}
+
+/** Generate an RFC 5545 .ics calendar file with monthly Ekadashi, Purnima, and Amavasya dates. */
+export function generateObservancesIcs(
+  year: number,
+  monthZeroIndexed: number,
+  location: PanchangLocation
+): string {
+  const daysInMonth = new Date(year, monthZeroIndexed + 1, 0).getDate();
+  const lines: string[] = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//SANATANA//Hindu Panchangam//EN",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+    `X-WR-CALNAME:Sanatana Observances (${location.name})`,
+  ];
+
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dt = new Date(year, monthZeroIndexed, d);
+    const p = getPanchangam(dt, location.lat, location.lng, location.timezone);
+    const events: string[] = [];
+    if (p.isEkadashi) events.push("Ekadashi Vrat");
+    if (p.isPurnima) events.push("Purnima");
+    if (p.isAmavasya) events.push("Amavasya");
+    if (events.length === 0) continue;
+
+    const dtStart = `${year}${String(monthZeroIndexed + 1).padStart(2, "0")}${String(d).padStart(2, "0")}`;
+    const nextDt = new Date(year, monthZeroIndexed, d + 1);
+    const dtEnd = `${nextDt.getFullYear()}${String(nextDt.getMonth() + 1).padStart(2, "0")}${String(nextDt.getDate()).padStart(2, "0")}`;
+
+    lines.push(
+      "BEGIN:VEVENT",
+      `UID:sanatana-${dtStart}-${location.name.toLowerCase().replace(/\s+/g, "-")}@sanatana`,
+      `DTSTAMP:${stamp}`,
+      `DTSTART;VALUE=DATE:${dtStart}`,
+      `DTEND;VALUE=DATE:${dtEnd}`,
+      `SUMMARY:${events.join(" & ")} (${p.tithi})`,
+      `DESCRIPTION:Tithi: ${p.tithi}\\nNakshatra: ${p.nakshatra}\\nLocation: ${location.name}\\nApproximate sidereal Panchangam — verify locally.`,
+      "END:VEVENT"
+    );
+  }
+
+  lines.push("END:VCALENDAR");
+  return lines.join("\r\n");
+}

@@ -1,11 +1,11 @@
 "use client";
 import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
-import { getPanchangam } from "@/lib/panchangam";
+import { getPanchangam, generateObservancesIcs } from "@/lib/panchangam";
 import { useStore } from "@/store/useStore";
 import { useT } from "@/lib/translations";
 import { translateTerm, translateTithi } from "@/lib/panchangam-translations";
-import { ChevronLeft, ChevronRight, MapPin } from "lucide-react";
+import { ChevronLeft, ChevronRight, MapPin, Download } from "lucide-react";
 
 function toLocalDateStr(d: Date): string {
   const y = d.getFullYear();
@@ -43,6 +43,17 @@ export default function CalendarPage() {
   const prevMonth = () => setCurrentDate(new Date(year, month - 1, 1));
   const nextMonth = () => setCurrentDate(new Date(year, month + 1, 1));
 
+  const handleExportIcs = () => {
+    const ics = generateObservancesIcs(year, month, selectedLocation);
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `sanatana-observances-${year}-${String(month + 1).padStart(2, "0")}.ics`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   const today = new Date();
   const isToday = (d: Date) => d.toDateString() === today.toDateString();
 
@@ -69,8 +80,8 @@ export default function CalendarPage() {
           </button>
         </div>
 
-        {/* Location */}
-        <div className="flex justify-center mb-6">
+        {/* Location & Export */}
+        <div className="flex flex-wrap justify-center gap-3 mb-6">
           <button
             onClick={() => setLocationPromptOpen(true)}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-amber-200 bg-white hover:bg-orange-50 text-gray-700 focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm font-medium transition-colors shadow-sm"
@@ -78,6 +89,13 @@ export default function CalendarPage() {
             <MapPin className="w-4 h-4 text-orange-500" />
             <span>{mounted ? selectedLocation.name : tr("common.loading")}</span>
             <span className="text-xs text-orange-600 ml-1">{tr("location.change")}</span>
+          </button>
+          <button
+            onClick={handleExportIcs}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-sm font-medium transition-colors shadow-sm"
+          >
+            <Download className="w-4 h-4" />
+            <span>Export Observances (.ics)</span>
           </button>
         </div>
 

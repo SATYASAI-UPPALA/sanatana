@@ -1,10 +1,10 @@
 "use client";
 import { useState, useMemo, useCallback, useEffect } from "react";
-import { getPanchangam } from "@/lib/panchangam";
+import { getPanchangam, generateObservancesIcs } from "@/lib/panchangam";
 import { useStore } from "@/store/useStore";
 import { useT } from "@/lib/translations";
 import { translateTerm, translateTithi, translateMasa, translateYoga } from "@/lib/panchangam-translations";
-import { MapPin, Navigation } from "lucide-react";
+import { MapPin, Navigation, Download } from "lucide-react";
 
 function parseLocalDate(dateStr: string): Date | null {
   const match = dateStr.match(/^(\d{4})-(\d{2})-(\d{2})$/);
@@ -52,6 +52,21 @@ export default function PanchangamPage() {
     if (d) setSelectedDate(d);
   }, []);
 
+  const handleExportIcs = useCallback(() => {
+    const ics = generateObservancesIcs(
+      selectedDate.getFullYear(),
+      selectedDate.getMonth(),
+      selectedLocation
+    );
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `sanatana-observances-${selectedDate.getFullYear()}-${String(selectedDate.getMonth() + 1).padStart(2, "0")}.ics`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }, [selectedDate, selectedLocation]);
+
   const dateInputValue = toLocalDateInput(selectedDate);
 
   const panchangamItems = [
@@ -87,9 +102,16 @@ export default function PanchangamPage() {
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
             {tr("panchangam.page_title")}
           </h1>
-          <p className="text-blue-200 text-lg max-w-2xl mx-auto">
+          <p className="text-blue-200 text-lg max-w-2xl mx-auto mb-6">
             {tr("panchangam.page_subtitle")}
           </p>
+          <button
+            onClick={handleExportIcs}
+            className="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-gray-900 px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow"
+          >
+            <Download className="w-4 h-4" />
+            Export Month Reminders (.ics)
+          </button>
         </div>
       </div>
 

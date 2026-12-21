@@ -1,25 +1,56 @@
 "use client";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { DEITIES } from "@/lib/deities-data";
 import { FESTIVALS } from "@/lib/festivals-data";
 import { STORIES } from "@/lib/stories-data";
-import { BookOpen, Calendar, ArrowRight } from "lucide-react";
+import { BHAGAVAD_GITA_CHAPTERS } from "@/lib/scriptures-data";
+import { BookOpen, Calendar, ArrowRight, Copy, Check } from "lucide-react";
 import { useStore } from "@/store/useStore";
 import { useT } from "@/lib/translations";
 
-const SHLOKA_OF_DAY = {
-  sanskrit: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन | मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ||",
-  transliteration: "Karmanye vadhikaraste Ma Phaleshu Kadachana | Ma Karma Phala Hetur Bhur Ma Te Sangostva Akarmani",
-  meaning: "You have a right to perform your prescribed duties, but you are not entitled to the fruits of your actions. Never consider yourself the cause of the results of your activities, and never be attached to inaction.",
-  source: "Bhagavad Gita 2.47",
-};
+const ALL_SHLOKAS = BHAGAVAD_GITA_CHAPTERS.flatMap((ch) =>
+  (ch.verses ?? []).map((v) => ({
+    sanskrit: v.sanskrit,
+    transliteration: v.transliteration,
+    meaning: v.englishMeaning,
+    source: `Bhagavad Gita ${ch.number}.${v.number}`,
+  }))
+);
+
+function getDaySeed(date: Date): number {
+  const start = new Date(date.getFullYear(), 0, 0);
+  return Math.floor((date.getTime() - start.getTime()) / 86400000);
+}
 
 export default function FeaturedSection() {
   const { language } = useStore();
   const tr = useT(language);
-  const deityOfWeek = DEITIES.find((d) => d.id === "krishna")!;
-  const festivalOfMonth = FESTIVALS.find((f) => f.id === "deepavali")!;
-  const storyOfDay = STORIES.find((s) => s.id === "ganesha-race")!;
+  const [daySeed, setDaySeed] = useState(0);
+  const [monthSeed, setMonthSeed] = useState(0);
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    const now = new Date();
+    setDaySeed(getDaySeed(now));
+    setMonthSeed(now.getMonth());
+  }, []);
+
+  const deityOfWeek = DEITIES[Math.floor(daySeed / 7) % DEITIES.length];
+  const festivalOfMonth = FESTIVALS[monthSeed % FESTIVALS.length];
+  const storyOfDay = STORIES[daySeed % STORIES.length];
+  const shlokaOfDay = ALL_SHLOKAS[daySeed % ALL_SHLOKAS.length];
+
+  const handleCopyShloka = async () => {
+    const text = `${shlokaOfDay.sanskrit}\n\n${shlokaOfDay.transliteration}\n\n"${shlokaOfDay.meaning}"\n— ${shlokaOfDay.source} (SANATANA)`;
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard API may be unavailable
+    }
+  };
 
   return (
     <section className="py-20 bg-theme-bg transition-colors duration-300">
@@ -131,24 +162,33 @@ export default function FeaturedSection() {
               {tr("home.featured.shloka")}
             </div>
             <div className="text-theme-text text-xl md:text-2xl font-serif leading-loose mb-4" style={{ fontFamily: "Georgia, serif" }}>
-              {SHLOKA_OF_DAY.sanskrit}
+              {shlokaOfDay.sanskrit}
             </div>
             <div className="text-theme-accent-secondary text-sm italic mb-6">
-              {SHLOKA_OF_DAY.transliteration}
+              {shlokaOfDay.transliteration}
             </div>
             <div className="text-theme-muted text-base leading-relaxed mb-4">
-              &ldquo;{SHLOKA_OF_DAY.meaning}&rdquo;
+              &ldquo;{shlokaOfDay.meaning}&rdquo;
             </div>
             <div className="text-theme-accent text-sm font-medium">
-              — {SHLOKA_OF_DAY.source}
+              — {shlokaOfDay.source}
             </div>
-            <Link
-              href="/scriptures/bhagavad-gita"
-              className="mt-6 inline-flex items-center gap-2 bg-theme-accent text-theme-accent-text font-semibold px-6 py-3 rounded-xl hover:opacity-90 transition-opacity shadow"
-            >
-              <BookOpen className="w-4 h-4" />
-              Explore All 700 Verses
-            </Link>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <Link
+                href="/scriptures/bhagavad-gita"
+                className="inline-flex items-center gap-2 bg-theme-accent text-theme-accent-text font-semibold px-6 py-3 rounded-xl hover:opacity-90 transition-opacity shadow"
+              >
+                <BookOpen className="w-4 h-4" />
+                Explore Gita Chapters
+              </Link>
+              <button
+                onClick={handleCopyShloka}
+                className="inline-flex items-center gap-2 bg-theme-bg border border-theme-border text-theme-text font-semibold px-6 py-3 rounded-xl hover:opacity-90 transition-opacity"
+              >
+                {copied ? <Check className="w-4 h-4 text-green-600" /> : <Copy className="w-4 h-4" />}
+                {copied ? "Copied Shloka" : "Copy & Share"}
+              </button>
+            </div>
           </div>
         </div>
       </div>

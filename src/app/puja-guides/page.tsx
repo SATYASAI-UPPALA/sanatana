@@ -101,9 +101,15 @@ export default function PujaGuidesPage() {
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
             {tr("puja.title")}
           </h1>
-          <p className="text-amber-200 text-lg max-w-2xl mx-auto">
+          <p className="text-amber-200 text-lg max-w-2xl mx-auto mb-6">
             {tr("puja.subtitle")}
           </p>
+          <Link
+            href="/japa"
+            className="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-gray-900 font-semibold px-6 py-3 rounded-xl transition-colors text-sm"
+          >
+            📿 Open 108-Bead Japa Mala Counter
+          </Link>
         </div>
       </div>
 

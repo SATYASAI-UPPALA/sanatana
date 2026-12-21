@@ -43,11 +43,16 @@ module.exports = {
         devanagari: ["Noto Serif Devanagari", "serif"],
         telugu: ["Noto Serif Telugu", "serif"],
         tamil: ["Noto Serif Tamil", "serif"],
+        kannada: ["Noto Serif Kannada", "serif"],
+        malayalam: ["Noto Serif Malayalam", "serif"],
+        gujarati: ["Noto Serif Gujarati", "serif"],
+        bengali: ["Noto Serif Bengali", "serif"],
       },
       animation: {
         float: "float 6s ease-in-out infinite",
         glow: "glow 2s ease-in-out infinite alternate",
         shimmer: "shimmer 2s linear infinite",
+        "bounce-once": "bounceOnce 0.55s ease-out 1",
       },
       keyframes: {
         float: {
@@ -61,6 +66,11 @@ module.exports = {
         shimmer: {
           "0%": { backgroundPosition: "-200% center" },
           "100%": { backgroundPosition: "200% center" },
+        },
+        bounceOnce: {
+          "0%": { transform: "translate(-50%, 16px)", opacity: "0" },
+          "60%": { transform: "translate(-50%, -4px)", opacity: "1" },
+          "100%": { transform: "translate(-50%, 0)", opacity: "1" },
         },
       },
       backgroundImage: {
@@ -77,5 +87,13 @@ module.exports = {
     "bg-amber-50",
     "animate-float",
     "animate-glow",
+    "animate-bounce-once",
+    "font-devanagari",
+    "font-telugu",
+    "font-tamil",
+    "font-kannada",
+    "font-malayalam",
+    "font-gujarati",
+    "font-bengali",
   ],
 };

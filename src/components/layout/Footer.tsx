@@ -46,6 +46,7 @@ export default function Footer() {
                 [tr("nav.scriptures"), "/scriptures"],
                 [tr("nav.stories"), "/stories"],
                 [tr("nav.puja"), "/puja-guides"],
+                ["Japa Mala Counter", "/japa"],
               ].map(([label, href]) => (
                 <li key={href}>
                   <Link href={href} className="hover:text-theme-accent transition-colors">

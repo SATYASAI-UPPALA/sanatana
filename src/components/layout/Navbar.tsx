@@ -111,6 +111,7 @@ export default function Navbar() {
     },
     { label: tr("nav.stories"), href: "/stories" },
     { label: tr("nav.puja"), href: "/puja-guides" },
+    { label: "Japa Mala", href: "/japa" },
     { label: tr("nav.temples"), href: "/temples" },
     { label: tr("nav.culture"), href: "/culture" },
   ];

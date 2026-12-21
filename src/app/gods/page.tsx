@@ -1,16 +1,24 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Search, Bookmark, BookmarkCheck } from "lucide-react";
 import { DEITIES } from "@/lib/deities-data";
 import { useStore } from "@/store/useStore";
 import { useT } from "@/lib/translations";
 
-export default function GodsPage() {
-  const [activeCategory, setActiveCategory] = useState("all");
+function GodsPageContent() {
+  const searchParams = useSearchParams();
+  const initialCat = searchParams.get("category") ?? "all";
+  const [activeCategory, setActiveCategory] = useState(initialCat);
   const [searchQuery, setSearchQuery] = useState("");
   const { language } = useStore();
   const tr = useT(language);
+
+  useEffect(() => {
+    const cat = searchParams.get("category");
+    setActiveCategory(cat || "all");
+  }, [searchParams]);
 
   const CATEGORIES = [
     { id: "all", label: "All Deities", emoji: "🕉️" },
@@ -147,7 +155,7 @@ function DeityCard({ deity }: { deity: (typeof DEITIES)[number] }) {
         <div className="p-5">
           <h3 className="font-bold text-gray-900 text-lg mb-0.5 group-hover:text-orange-600 transition-colors">{deity.name}</h3>
           <div className="text-amber-600 text-sm mb-3">{deity.nameTelugu} · {deity.nameHindi}</div>
-          <p className="text-gray-500 text-xs leading-relaxed line-clamp-3">{deity.description}</p>
+          <div className="text-xs text-gray-500 line-clamp-3">{deity.description}</div>
           {deity.tags && (
             <div className="flex flex-wrap gap-1 mt-3">
               {deity.tags.slice(0, 2).map((tag) => (
@@ -158,5 +166,13 @@ function DeityCard({ deity }: { deity: (typeof DEITIES)[number] }) {
         </div>
       </Link>
     </div>
+  );
+}
+
+export default function GodsPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-amber-50 flex items-center justify-center"><div className="text-4xl animate-pulse">🕉️</div></div>}>
+      <GodsPageContent />
+    </Suspense>
   );
 }

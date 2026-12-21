@@ -6,6 +6,7 @@ import SacredShrinesGallery from "@/components/culture/SacredShrinesGallery";
 import ShaktiPeethasExplorer from "@/components/culture/ShaktiPeethasExplorer";
 import SacredRiversExplorer from "@/components/culture/SacredRiversExplorer";
 import { JYOTIRLINGAS_DATA, CHAR_DHAM_DATA } from "@/lib/sacred-circuits-data";
+import BookmarkButton from "@/components/ui/BookmarkButton";
 
 const CULTURE_PAGES: Record<string, {
   title: string; description: string; content: { heading: string; body: string }[]; emoji: string;
@@ -117,7 +118,7 @@ const CULTURE_PAGES: Record<string, {
       },
       {
         heading: "Bhakti Yoga — The Path of Devotion",
-        body: "Bhakti Yoga is the path of loving devotion to a personal form of God. It is considered the most accessible path in Kali Yuga. The Bhagavata Purana describes nine forms of Bhakti: hearing (Shravana), singing (Kirtana), remembering (Smarana), serving the feet (Padasevana), worshipping (Archana), salutation (Vandana), friendship (Sakhya), and total surrender (Atma-nivedana).",
+        body: "Bhakti Yoga is the path of loving devotion to a personal form of God. It is considered the most accessible path in Kali Yuga. The Bhagavata Purana (7.5.23) describes nine forms of Bhakti (Navavidha Bhakti): hearing (Shravana), singing (Kirtana), remembering (Smarana), serving the feet (Padasevana), worshipping (Archana), salutation (Vandana), servitude (Dasya), friendship (Sakhya), and total surrender (Atma-nivedana).",
       },
       {
         heading: "Jnana Yoga — The Path of Knowledge",
@@ -145,6 +146,36 @@ const CULTURE_PAGES: Record<string, {
       {
         heading: "Hindu Sacred Texts",
         body: "The Vedas (Shruti — revealed texts): Rigveda, Yajurveda, Samaveda, Atharvaveda\nThe Upanishads: Philosophical texts attached to the Vedas\nThe Bhagavad Gita: Krishna's teachings to Arjuna\nThe Itihasas (Ramayana and Mahabharata): Great epics\nThe Puranas: 18 major texts with stories of deities and cosmology\nThe Dharmashastra and Agama texts: Guides to ritual and law",
+      },
+    ],
+  },
+  "classical-arts": {
+    title: "Classical Indian Arts",
+    description: "Bharatanatyam, Kuchipudi, Odissi, Carnatic and Hindustani Music — the sacred arts rooted in Hindu tradition.",
+    emoji: "🎭",
+    content: [
+      {
+        heading: "Art as Sacred Offering (Natya & Sangita)",
+        body: "Rooted in the Samaveda and Sage Bharata's Natya Shastra, classical dance and music evolved inside temples as vehicles for storytelling, devotion (Bhakti), and emotional refinement (Rasa).",
+      },
+      {
+        heading: "Classical Dance & Music Traditions",
+        body: "• Bharatanatyam (Tamil Nadu), Kuchipudi (Andhra Pradesh), Odissi (Odisha), Kathak (North India), Kathakali & Mohiniyattam (Kerala), Manipuri (Manipur), and Sattriya (Assam).\n• Both Carnatic and Hindustani music rest on Raga (melodic framework) and Tala (rhythmic cycle).",
+      },
+    ],
+  },
+  "ayurveda": {
+    title: "Ayurveda & Dharmic Living",
+    description: "The classical Indian science of life rooted in Vedic tradition — diet, lifestyle, and wellness.",
+    emoji: "🌿",
+    content: [
+      {
+        heading: "What is Ayurveda?",
+        body: "Ayurveda ('science of life') is closely connected with the Atharvaveda and texts like Charaka Samhita and Sushruta Samhita. It emphasizes prevention, seasonal balance, and harmony with nature.",
+      },
+      {
+        heading: "The Three Doshas & Dinacharya",
+        body: "Vata (Air + Space), Pitta (Fire + Water), and Kapha (Water + Earth) describe constitutional balance. Daily practices include waking early, mindful seasonal food, yoga/pranayama, and restful sleep. Always consult licensed healthcare professionals for medical conditions.",
       },
     ],
   },
@@ -377,7 +408,8 @@ export default async function CultureSubPage({ params }: { params: Promise<{ id:
         <div className="max-w-4xl mx-auto text-center relative">
           <div className="text-7xl mb-5">{page.emoji}</div>
           <h1 className="text-3xl md:text-5xl font-bold text-white mb-3">{page.title}</h1>
-          <p className="text-amber-200 max-w-xl mx-auto">{page.description}</p>
+          <p className="text-amber-200 max-w-xl mx-auto mb-5">{page.description}</p>
+          <BookmarkButton type="culture" id={id} label="Bookmark Topic" />
         </div>
       </div>
 

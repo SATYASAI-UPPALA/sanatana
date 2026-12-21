@@ -19,7 +19,7 @@ export default function StoreBootstrap() {
     const el = document.documentElement;
     el.setAttribute("lang", language);
     // Add script-specific font class
-    el.classList.remove("font-devanagari", "font-telugu", "font-tamil", "font-kannada", "font-malayalam");
+    el.classList.remove("font-devanagari", "font-telugu", "font-tamil", "font-kannada", "font-malayalam", "font-gujarati", "font-bengali");
     const scriptFonts: Record<string, string> = {
       te: "font-telugu",
       hi: "font-devanagari",
@@ -28,6 +28,8 @@ export default function StoreBootstrap() {
       ta: "font-tamil",
       kn: "font-kannada",
       ml: "font-malayalam",
+      gu: "font-gujarati",
+      bn: "font-bengali",
     };
     if (scriptFonts[language]) el.classList.add(scriptFonts[language]);
   }, [language]);
