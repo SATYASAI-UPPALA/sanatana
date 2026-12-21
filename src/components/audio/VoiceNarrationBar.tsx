@@ -174,6 +174,7 @@ export default function VoiceNarrationBar({
   const fallbackTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const gotBoundaryRef = useRef(false);
   const activeWordElRef = useRef<HTMLButtonElement | null>(null);
+  const utterRef = useRef<SpeechSynthesisUtterance | null>(null);
 
   const activeLang: Language = mounted ? language : "en";
   const activeLangMeta = useMemo(
@@ -351,9 +352,23 @@ export default function VoiceNarrationBar({
             : fullDisplayText;
 
         const utterance = new SpeechSynthesisUtterance(spokenText);
+        utterRef.current = utterance; // prevent Chrome GC killing utterance mid-speech
         utterance.rate = rate;
-        utterance.lang = chosenVoice?.lang ?? targetLocale;
-        if (chosenVoice) utterance.voice = chosenVoice;
+        utterance.volume = 1;
+        // Fall back to a working local English voice if no native voice matches the active language
+        const localFallback =
+          sortedVoices.find((v) => v.localService && /^en/i.test(v.lang)) ??
+          sortedVoices.find((v) => v.localService) ??
+          sortedVoices[0];
+        const effectiveVoice = chosenVoice ?? localFallback;
+        utterance.lang = effectiveVoice?.lang ?? targetLocale;
+        if (effectiveVoice) utterance.voice = effectiveVoice;
+
+        try {
+          window.speechSynthesis.resume();
+        } catch {
+          // ignore
+        }
 
         gotBoundaryRef.current = false;
 

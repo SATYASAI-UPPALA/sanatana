@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getScriptureById, SCRIPTURES } from "@/lib/scriptures-data";
 import BookmarkButton from "@/components/ui/BookmarkButton";
 import VoiceNarrationBar from "@/components/audio/VoiceNarrationBar";
+import GitaAudioPlayer from "@/components/audio/GitaAudioPlayer";
 import BhagavadGitaExplorer from "@/components/scriptures/BhagavadGitaExplorer";
 import type { Metadata } from "next";
 
@@ -62,11 +63,15 @@ export default async function ScripturePage({ params }: { params: Promise<{ id: 
       </div>
 
       <div className="max-w-5xl mx-auto px-4 py-12">
-        <VoiceNarrationBar
-          title={scripture.title}
-          contentSelector="#scripture-voice-content"
-          headingLabel={`Listen to ${scripture.title}`}
-        />
+        {isGita ? (
+          <GitaAudioPlayer />
+        ) : (
+          <VoiceNarrationBar
+            title={scripture.title}
+            contentSelector="#scripture-voice-content"
+            headingLabel={`Listen to ${scripture.title}`}
+          />
+        )}
         <div id="scripture-voice-content">
         {/* Introduction */}
         <div className="mb-10">
