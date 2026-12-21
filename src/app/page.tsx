@@ -11,8 +11,8 @@ import OmDivider from "@/components/ui/OmDivider";
 export default function HomePage() {
   return (
     <>
-      {/* Hero sits inside a wrapper that removes the pt-[100px] from layout */}
-      <div className="-mt-[100px]">
+      {/* Hero sits inside a wrapper that removes the pt-[88px] from layout */}
+      <div className="-mt-[88px]">
         <HeroSection />
       </div>
       <SanatanaIntro />
