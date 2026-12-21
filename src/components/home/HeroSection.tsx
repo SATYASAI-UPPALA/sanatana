@@ -71,9 +71,12 @@ export default function HeroSection() {
               <span>Eternal Heritage of Bharat</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-5 leading-[1.12] drop-shadow-md">
+            <h1
+              className="notranslate text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-5 leading-[1.35] md:leading-[1.28] tracking-normal drop-shadow-md"
+              translate="no"
+            >
               <span
-                className="bg-clip-text text-transparent"
+                className="inline-block bg-clip-text text-transparent py-0.5"
                 style={{
                   backgroundImage:
                     "linear-gradient(to right, #D4AF37, #F6D88E, #FF9F43)",
@@ -82,10 +85,13 @@ export default function HeroSection() {
                 {tr("home.hero.title1")}
               </span>
               <br />
-              {tr("home.hero.title2")}
+              <span className="inline-block pt-0.5">{tr("home.hero.title2")}</span>
             </h1>
 
-            <p className="text-base md:text-lg text-stone-100/90 mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            <p
+              className="notranslate text-base md:text-lg text-stone-100/90 mb-8 max-w-xl mx-auto lg:mx-0 leading-[1.7]"
+              translate="no"
+            >
               {tr("home.hero.subtitle")}
             </p>
 
@@ -100,19 +106,21 @@ export default function HeroSection() {
                   if (e.key === "Enter") handleSearch();
                 }}
                 placeholder={tr("home.hero.search_placeholder")}
-                className="w-full pl-12 pr-28 py-4 rounded-2xl border border-amber-400/45 bg-black/45 backdrop-blur-md text-white placeholder-stone-200/75 focus:outline-none focus:ring-2 focus:ring-amber-400 transition-all text-sm md:text-base"
+                className="notranslate w-full pl-12 pr-32 py-4 rounded-2xl border border-amber-400/45 bg-black/45 backdrop-blur-md text-white placeholder-stone-200/75 focus:outline-none focus:ring-2 focus:ring-amber-400 transition-all text-sm md:text-base"
+                translate="no"
               />
               <button
                 type="button"
                 onClick={handleSearch}
-                className="absolute right-2 top-1/2 -translate-y-1/2 bg-theme-accent text-theme-accent-text px-5 py-2.5 rounded-xl text-sm font-semibold hover:opacity-90 transition-opacity"
+                className="notranslate absolute right-2 top-1/2 -translate-y-1/2 bg-theme-accent text-theme-accent-text px-5 py-2.5 rounded-xl text-sm font-semibold hover:opacity-90 transition-opacity whitespace-nowrap"
+                translate="no"
               >
                 {tr("common.search")}
               </button>
             </div>
 
             {/* CTAs */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8 notranslate" translate="no">
               <Link
                 href="/gods"
                 className="inline-flex items-center justify-center gap-2 bg-theme-accent text-theme-accent-text font-semibold px-8 py-4 rounded-2xl shadow-lg hover:opacity-90 transition-opacity text-base"

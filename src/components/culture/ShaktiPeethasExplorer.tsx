@@ -216,7 +216,7 @@ export default function ShaktiPeethasExplorer() {
               }
               className="text-left group bg-theme-surface border border-theme-border rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:border-theme-accent transition-all flex flex-col"
             >
-              <div className="relative h-48 w-full overflow-hidden">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-theme-bg">
                 <TempleImage
                   src={mp.imageUrl}
                   alt={mp.name}
@@ -297,7 +297,7 @@ export default function ShaktiPeethasExplorer() {
               onClick={() => openPeetha(sp)}
               className="text-left group bg-theme-surface border border-theme-border rounded-2xl overflow-hidden hover:border-theme-accent hover:shadow-xl transition-all flex flex-col"
             >
-              <div className="relative h-40 w-full overflow-hidden">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-theme-bg">
                 <TempleImage
                   src={sp.imageUrl || ""}
                   alt={sp.name}

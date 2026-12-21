@@ -114,7 +114,7 @@ export default function TemplesPage() {
               onClick={() => setActiveItem(templeToModal(temple))}
               className="text-left group bg-theme-surface border border-theme-border rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:border-theme-accent transition-all duration-300 hover:-translate-y-1 flex flex-col"
             >
-              <div className="relative h-52 w-full overflow-hidden">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-theme-bg">
                 <TempleImage
                   src={temple.imageUrl}
                   alt={temple.name}
@@ -182,7 +182,7 @@ export default function TemplesPage() {
                 onClick={() => setActiveItem(shrineToModal(jl))}
                 className="group bg-theme-bg border border-theme-border rounded-2xl overflow-hidden hover:border-theme-accent hover:shadow-md transition-all flex flex-col text-left"
               >
-                <div className="relative h-28 w-full overflow-hidden">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-theme-bg">
                   <TempleImage
                     src={jl.imageUrl}
                     alt={jl.name}

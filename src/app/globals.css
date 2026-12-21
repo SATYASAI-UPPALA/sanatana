@@ -62,12 +62,31 @@
     background-color: var(--bg);
     color: var(--text);
     @apply antialiased;
-    font-family: 'Segoe UI', Arial, sans-serif;
+    font-family: 'Segoe UI', 'Noto Serif Telugu', 'Noto Serif Devanagari', 'Noto Serif Tamil', 'Noto Serif Kannada', 'Noto Serif Malayalam', Arial, sans-serif;
+    line-height: 1.65;
     transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: Georgia, 'Palatino Linotype', serif;
+    font-family: Georgia, 'Palatino Linotype', 'Noto Serif Telugu', 'Noto Serif Devanagari', 'Noto Serif Tamil', 'Noto Serif Kannada', 'Noto Serif Malayalam', serif;
+    line-height: 1.42;
+  }
+
+  /* Extra vertical breathing room for Indic scripts (subscripts/vattulu & tall matras) */
+  html.translated-ltr h1,
+  html.translated-ltr h2,
+  html.translated-ltr h3,
+  html.translated-ltr h4 {
+    line-height: 1.5 !important;
+  }
+
+  html.translated-ltr p {
+    line-height: 1.8 !important;
+  }
+
+  .gradient-text-fix {
+    display: inline-block;
+    padding-bottom: 0.12em;
   }
 
   ::-webkit-scrollbar { width: 8px; }
@@ -95,6 +114,9 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    display: inline-block;
+    padding-top: 0.08em;
+    padding-bottom: 0.14em;
   }
 
   .scripture-block {
@@ -125,6 +147,29 @@
 @keyframes shimmer {
   0%   { background-position: -200% center; }
   100% { background-position:  200% center; }
+}
+
+@keyframes sanatana-marquee {
+  0%   { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.sanatana-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: sanatana-marquee 58s linear infinite;
+  will-change: transform;
+}
+
+.sanatana-ticker-wrap:hover .sanatana-ticker-track,
+.sanatana-ticker-wrap:focus-within .sanatana-ticker-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sanatana-ticker-track {
+    animation: none;
+  }
 }
 
 /* Hide Google Translate's injected banner, iframe & tooltips */

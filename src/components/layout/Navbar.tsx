@@ -7,6 +7,8 @@ import { useStore } from "@/store/useStore";
 import { LANGUAGE_OPTIONS } from "@/lib/languages";
 import { THEME_OPTIONS, getThemeOption } from "@/lib/themes";
 import { useT } from "@/lib/translations";
+import DailySpecialTicker from "@/components/layout/DailySpecialTicker";
+import NearbyTemplesModal from "@/components/layout/NearbyTemplesModal";
 import type { Language } from "@/types";
 
 export default function Navbar() {
@@ -33,6 +35,7 @@ export default function Navbar() {
   const [langOpen, setLangOpen] = useState(false);
   const [themeOpen, setThemeOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [nearbyOpen, setNearbyOpen] = useState(false);
   const [searchVal, setSearchVal] = useState("");
   const dropTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const searchRef = useRef<HTMLDivElement>(null);
@@ -96,6 +99,7 @@ export default function Navbar() {
         { label: `📅 ${tr("common.today")}`, href: "/panchangam" },
         { label: "🗓️ Hindu Calendar", href: "/panchangam/calendar" },
         { label: "✨ Muhurtam Guide", href: "/panchangam/muhurtam" },
+        { label: "🌟 Janma Nakshatra Finder", href: "/nakshatra-finder" },
       ],
     },
     {
@@ -109,29 +113,35 @@ export default function Navbar() {
         { label: "⚔️ Mahabharata", href: "/scriptures/mahabharata" },
       ],
     },
-    { label: tr("nav.stories"), href: "/stories" },
-    { label: tr("nav.puja"), href: "/puja-guides" },
-    { label: "Japa Mala", href: "/japa" },
+    {
+      label: tr("nav.stories"), href: "/stories",
+      children: [
+        { label: "📚 All Stories (18)", href: "/stories" },
+        { label: "🎧 Story Audio / Podcast", href: "/story-podcast" },
+        { label: "🤝 Devotee Stories", href: "/community" },
+        { label: "🏆 Quiz — Dharma Test", href: "/dharma-quiz" },
+      ],
+    },
+    {
+      label: tr("nav.puja"), href: "/puja-guides",
+      children: [
+        { label: "🔱 All Puja Guides", href: "/puja-guides" },
+        { label: "🪔 Virtual Pooja Altar", href: "/virtual-pooja" },
+        { label: "📿 Digital Japa Mala (WAV)", href: "/japa-mala" },
+        { label: "🗣️ Voice Japa Counter", href: "/japa" },
+        { label: "🧘‍♂️ AI Guru Chatbot", href: "/ai-guru" },
+        { label: "📖 Free E-Books (PDF)", href: "/ebooks" },
+      ],
+    },
     { label: tr("nav.temples"), href: "/temples" },
     { label: tr("nav.culture"), href: "/culture" },
   ];
 
   return (
+    <>
     <header className="fixed top-0 left-0 right-0 z-50 notranslate" translate="no">
-      {/* Announcement bar */}
-      <div
-        className="text-xs text-center py-1.5 px-4 hidden sm:block select-none transition-colors duration-300"
-        style={{
-          background: "linear-gradient(to right, var(--accent), var(--accent-secondary), var(--accent))",
-          color: "var(--accent-text)",
-        }}
-      >
-        🕉️&nbsp;
-        <span className="font-medium tracking-wide">
-          {tr("nav.tagline")}
-        </span>
-        &nbsp;🕉️
-      </div>
+      {/* Scrolling Daily Panchangam & Special Ticker */}
+      <DailySpecialTicker />
 
       {/* Nav bar */}
       <nav
@@ -139,9 +149,9 @@ export default function Navbar() {
           scrolled ? "shadow-md" : "shadow-sm"
         }`}
       >
-        <div className="max-w-screen-xl mx-auto px-4 h-16 flex items-center gap-3">
+        <div className="w-full max-w-[1600px] mx-auto px-4 lg:px-6 h-16 flex items-center justify-between gap-4">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 flex-shrink-0 group mr-2">
+          <Link href="/" className="flex items-center gap-2 flex-shrink-0 group">
             <div
               className="w-9 h-9 rounded-full flex items-center justify-center shadow group-hover:scale-105 transition-transform"
               style={{
@@ -156,15 +166,15 @@ export default function Navbar() {
             </div>
           </Link>
 
-          {/* Desktop nav — full */}
-          <div className="hidden xl:flex items-center gap-0 flex-1 min-w-0">
+          {/* Desktop nav — full (2xl+: all 9 items with generous spacing) */}
+          <div className="hidden 2xl:flex items-center justify-center gap-1 min-w-0">
             {NAV_ITEMS.map((item) => (
-              <div key={item.href} className="relative"
+              <div key={item.href} className="relative shrink-0"
                 onMouseEnter={() => item.children && enterDrop(item.href)}
                 onMouseLeave={leaveDrop}
               >
                 <Link href={item.href}
-                  className={`flex items-center gap-0.5 px-1.5 2xl:px-2.5 py-2 rounded-lg text-[13px] 2xl:text-sm font-medium transition-all whitespace-nowrap ${
+                  className={`flex items-center gap-0.5 px-2.5 py-2 rounded-lg text-[13px] min-[1680px]:text-sm font-medium transition-all whitespace-nowrap ${
                     isActive(item.href)
                       ? "text-theme-accent bg-theme-bg"
                       : "text-theme-text hover:text-theme-accent hover:bg-theme-bg"
@@ -192,11 +202,91 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* Tablet nav */}
-          <div className="hidden lg:flex xl:hidden items-center gap-0.5 flex-1">
-            {NAV_ITEMS.slice(0, 6).map((item) => (
+          {/* Standard desktop nav (xl to <2xl: 7 core items + More dropdown so links never collide) */}
+          <div className="hidden xl:flex 2xl:hidden items-center justify-center gap-0.5 min-w-0">
+            {[NAV_ITEMS[0], NAV_ITEMS[1], NAV_ITEMS[2], NAV_ITEMS[3], NAV_ITEMS[4], NAV_ITEMS[7], NAV_ITEMS[8]].map((item) => (
+              <div key={item.href} className="relative shrink-0"
+                onMouseEnter={() => item.children && enterDrop(`xl-${item.href}`)}
+                onMouseLeave={leaveDrop}
+              >
+                <Link href={item.href}
+                  className={`flex items-center gap-0.5 px-2 py-2 rounded-lg text-[13px] font-medium transition-all whitespace-nowrap ${
+                    isActive(item.href)
+                      ? "text-theme-accent bg-theme-bg"
+                      : "text-theme-text hover:text-theme-accent hover:bg-theme-bg"
+                  }`}
+                >
+                  {item.label}
+                  {item.children && <ChevronDown className="w-3 h-3 opacity-50 flex-shrink-0" />}
+                </Link>
+                {item.children && openDropdown === `xl-${item.href}` && (
+                  <div
+                    className="absolute top-full left-0 mt-1 w-56 bg-theme-surface rounded-xl shadow-xl border border-theme-border py-1.5 z-50"
+                    onMouseEnter={() => enterDrop(`xl-${item.href}`)}
+                    onMouseLeave={leaveDrop}
+                  >
+                    {item.children.map((c) => (
+                      <Link key={c.href} href={c.href}
+                        className="flex items-center gap-2 px-4 py-2.5 text-sm text-theme-text hover:text-theme-accent hover:bg-theme-bg transition-colors"
+                      >
+                        {c.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+            <div className="relative shrink-0"
+              onMouseEnter={() => enterDrop("xl-more")}
+              onMouseLeave={leaveDrop}
+            >
+              <button
+                type="button"
+                onClick={() => setOpenDropdown(openDropdown === "xl-more" ? null : "xl-more")}
+                aria-expanded={openDropdown === "xl-more"}
+                className={`flex items-center gap-0.5 px-2 py-2 rounded-lg text-[13px] font-medium transition-all whitespace-nowrap ${
+                  isActive("/stories") || isActive("/puja-guides")
+                    ? "text-theme-accent bg-theme-bg"
+                    : "text-theme-text hover:text-theme-accent hover:bg-theme-bg"
+                }`}
+              >
+                More
+                <ChevronDown className="w-3 h-3 opacity-50 flex-shrink-0" />
+              </button>
+              {openDropdown === "xl-more" && (
+                <div
+                  className="absolute top-full right-0 mt-1 w-56 bg-theme-surface rounded-xl shadow-xl border border-theme-border py-1.5 z-50"
+                  onMouseEnter={() => enterDrop("xl-more")}
+                  onMouseLeave={leaveDrop}
+                >
+                  {[
+                    { label: tr("nav.stories"), href: "/stories" },
+                    { label: tr("nav.puja"), href: "/puja-guides" },
+                    { label: "🧘‍♂️ AI Guru Chatbot", href: "/ai-guru" },
+                    { label: "🌟 Nakshatra Finder", href: "/nakshatra-finder" },
+                    { label: "🪔 Virtual Pooja Altar", href: "/virtual-pooja" },
+                    { label: "📿 Digital Japa Mala", href: "/japa-mala" },
+                    { label: "🏆 Dharma Quiz", href: "/dharma-quiz" },
+                    { label: "🎧 Story Audio Podcast", href: "/story-podcast" },
+                    { label: "🤝 Devotee Stories", href: "/community" },
+                    { label: "📚 Free E-Books (PDF)", href: "/ebooks" },
+                  ].map((c) => (
+                    <Link key={c.href} href={c.href}
+                      className="flex items-center gap-2 px-4 py-2.5 text-sm text-theme-text hover:text-theme-accent hover:bg-theme-bg transition-colors"
+                    >
+                      {c.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Tablet nav (lg to <xl: 5 core items + More dropdown) */}
+          <div className="hidden lg:flex xl:hidden items-center justify-center gap-0.5 min-w-0">
+            {NAV_ITEMS.slice(0, 5).map((item) => (
               <Link key={item.href} href={item.href}
-                className={`px-2.5 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap ${
+                className={`px-2 py-2 rounded-lg text-[13px] font-medium transition-all whitespace-nowrap shrink-0 ${
                   isActive(item.href)
                     ? "text-theme-accent bg-theme-bg"
                     : "text-theme-text hover:text-theme-accent hover:bg-theme-bg"
@@ -205,20 +295,70 @@ export default function Navbar() {
                 {item.label}
               </Link>
             ))}
+            <div className="relative shrink-0"
+              onMouseEnter={() => enterDrop("lg-more")}
+              onMouseLeave={leaveDrop}
+            >
+              <button
+                type="button"
+                onClick={() => setOpenDropdown(openDropdown === "lg-more" ? null : "lg-more")}
+                aria-expanded={openDropdown === "lg-more"}
+                className={`flex items-center gap-0.5 px-2 py-2 rounded-lg text-[13px] font-medium transition-all whitespace-nowrap ${
+                  NAV_ITEMS.slice(5).some((i) => isActive(i.href))
+                    ? "text-theme-accent bg-theme-bg"
+                    : "text-theme-text hover:text-theme-accent hover:bg-theme-bg"
+                }`}
+              >
+                More
+                <ChevronDown className="w-3 h-3 opacity-50 flex-shrink-0" />
+              </button>
+              {openDropdown === "lg-more" && (
+                <div
+                  className="absolute top-full right-0 mt-1 w-56 bg-theme-surface rounded-xl shadow-xl border border-theme-border py-1.5 z-50"
+                  onMouseEnter={() => enterDrop("lg-more")}
+                  onMouseLeave={leaveDrop}
+                >
+                  {[
+                    ...NAV_ITEMS.slice(5).map((c) => ({ label: c.label, href: c.href })),
+                    { label: "📿 Digital Japa Mala", href: "/japa-mala" },
+                  ].map((c) => (
+                    <Link key={c.href} href={c.href}
+                      className="flex items-center gap-2 px-4 py-2.5 text-sm text-theme-text hover:text-theme-accent hover:bg-theme-bg transition-colors"
+                    >
+                      {c.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
 
-          <div className="flex-1 hidden xl:block" />
-
           {/* Right controls */}
-          <div className="flex items-center gap-0.5 sm:gap-1 ml-auto shrink-0">
+          <div className="flex items-center gap-0.5 sm:gap-1 shrink-0 relative z-10 bg-theme-surface pl-1">
+            {/* Nearby Temples & Special Pujas */}
+            <button
+              onClick={() => {
+                setNearbyOpen(true);
+                setSearchOpen(false);
+                setLangOpen(false);
+                setThemeOpen(false);
+              }}
+              className="p-2 rounded-lg text-theme-text hover:text-theme-accent hover:bg-theme-bg transition-colors flex items-center justify-center shrink-0"
+              title="Nearby Temples & Special Pujas (Maps)"
+              aria-label="Nearby Temples and Special Pujas"
+            >
+              <span className="text-base leading-none">🛕</span>
+            </button>
+
             {/* Location */}
             <button
               onClick={() => setLocationPromptOpen(true)}
-              className="p-2 rounded-lg text-theme-text hover:text-theme-accent hover:bg-theme-bg transition-colors flex items-center gap-1 max-w-[115px] shrink-0"
+              className="p-2 rounded-lg text-theme-text hover:text-theme-accent hover:bg-theme-bg transition-colors flex items-center gap-1.5 max-w-[130px] shrink-0"
               title={mounted ? `${selectedLocation.name} — ${tr("location.change")}` : "Set location"}
+              aria-label={mounted ? `Location: ${selectedLocation.name}` : "Set location"}
             >
               <MapPin className="w-4 h-4 text-theme-accent shrink-0" />
-              <span className="hidden 2xl:inline text-xs font-medium truncate">
+              <span className="hidden min-[1680px]:inline text-xs font-medium truncate">
                 {mounted ? selectedLocation.name : "Location"}
               </span>
             </button>
@@ -438,6 +578,16 @@ export default function Navbar() {
             <button
               onClick={() => {
                 setMobileOpen(false);
+                setNearbyOpen(true);
+              }}
+              className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-theme-accent text-theme-accent-text text-sm font-semibold hover:opacity-90 transition-opacity"
+            >
+              <span>🛕</span>
+              <span>Nearby Temples &amp; Special Pujas</span>
+            </button>
+            <button
+              onClick={() => {
+                setMobileOpen(false);
                 setLocationPromptOpen(true);
               }}
               className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-theme-bg border border-theme-border text-theme-text text-sm font-medium hover:text-theme-accent transition-colors"
@@ -493,5 +643,7 @@ export default function Navbar() {
         </div>
       )}
     </header>
+    <NearbyTemplesModal open={nearbyOpen} onClose={() => setNearbyOpen(false)} />
+    </>
   );
 }

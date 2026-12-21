@@ -127,7 +127,7 @@ export default function FeaturedSection() {
               <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.3) 1px, transparent 1px)", backgroundSize: "20px 20px" }} />
               <span className="text-7xl block mb-3">{storyOfDay.iconEmoji}</span>
               <div className="text-xs text-emerald-100 uppercase tracking-wider mb-1">Story of the Day</div>
-              <h3 className="text-xl font-bold text-white leading-tight">{storyOfDay.title}</h3>
+              <h3 className="text-xl font-bold text-white leading-[1.45]">{storyOfDay.title}</h3>
             </div>
             <div className="p-6">
               <p className="text-theme-muted text-sm leading-relaxed mb-4 line-clamp-3">

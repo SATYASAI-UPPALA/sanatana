@@ -1,16 +1,27 @@
 "use client";
 import { useState } from "react";
 
+const POSITION_CLASS: Record<string, string> = {
+  top: "object-top",
+  upper: "object-[50%_22%]",
+  center: "object-center",
+  bottom: "object-bottom",
+};
+
 export default function TempleImage({
   src,
   alt,
   emoji = "🛕",
   className = "",
+  position = "upper",
+  fit = "cover",
 }: {
   src: string;
   alt: string;
   emoji?: string;
   className?: string;
+  position?: "top" | "upper" | "center" | "bottom";
+  fit?: "cover" | "contain";
 }) {
   const [failed, setFailed] = useState(false);
 
@@ -33,7 +44,9 @@ export default function TempleImage({
       loading="lazy"
       decoding="async"
       onError={() => setFailed(true)}
-      className={`object-cover ${className}`}
+      className={`block ${fit === "contain" ? "object-contain" : "object-cover"} ${
+        POSITION_CLASS[position] ?? "object-[50%_22%]"
+      } ${className}`}
     />
   );
 }

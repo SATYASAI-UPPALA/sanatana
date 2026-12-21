@@ -3,6 +3,7 @@ import { Festival } from "@/types";
 export const FESTIVALS: Festival[] = [
   {
     id: "maha-shivaratri",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/02_Mahashivratree_festival.JPG/960px-02_Mahashivratree_festival.JPG",
     name: "Maha Shivaratri",
     nameHindi: "महाशिवरात्रि",
     nameTelugu: "మహా శివరాత్రి",
@@ -88,6 +89,7 @@ export const FESTIVALS: Festival[] = [
   },
   {
     id: "ganesh-chaturthi",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Ganesh_pundal.jpg/960px-Ganesh_pundal.jpg",
     name: "Ganesh Chaturthi",
     nameHindi: "गणेश चतुर्थी",
     nameTelugu: "వినాయక చవితి",
@@ -168,6 +170,7 @@ export const FESTIVALS: Festival[] = [
   },
   {
     id: "navaratri",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Shardiya_Navratri_Festival_in_Pune_2020.jpg/960px-Shardiya_Navratri_Festival_in_Pune_2020.jpg",
     name: "Navaratri",
     nameHindi: "नवरात्रि",
     nameTelugu: "నవరాత్రులు",
@@ -243,6 +246,7 @@ export const FESTIVALS: Festival[] = [
   },
   {
     id: "deepavali",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/The_Rangoli_of_Lights.jpg/960px-The_Rangoli_of_Lights.jpg",
     name: "Deepavali",
     nameHindi: "दीपावली",
     nameTelugu: "దీపావళి",
@@ -322,6 +326,7 @@ export const FESTIVALS: Festival[] = [
   },
   {
     id: "krishna-janmashtami",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/0/07/Yesoda-krishna.jpg",
     name: "Krishna Janmashtami",
     nameHindi: "कृष्ण जन्माष्टमी",
     nameTelugu: "కృష్ణ జన్మాష్టమి",
@@ -389,6 +394,7 @@ export const FESTIVALS: Festival[] = [
   },
   {
     id: "rama-navami",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Ayodhya_Ram_Lalla_Virajman_Sarkar.jpg/960px-Ayodhya_Ram_Lalla_Virajman_Sarkar.jpg",
     name: "Sri Rama Navami",
     nameHindi: "श्री राम नवमी",
     nameTelugu: "శ్రీ రామ నవమి",
@@ -451,6 +457,7 @@ export const FESTIVALS: Festival[] = [
   },
   {
     id: "ugadi",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/A_Happy_Ugadi_puja_tray_Telugu_Hindu_New_Year_Vaisakhi.jpg/960px-A_Happy_Ugadi_puja_tray_Telugu_Hindu_New_Year_Vaisakhi.jpg",
     name: "Ugadi",
     nameHindi: "उगादि",
     nameTelugu: "ఉగాది",
@@ -511,6 +518,7 @@ export const FESTIVALS: Festival[] = [
   },
   {
     id: "holi",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Holi_festival%2C_Vrindavan%2C_Mathura%2C_Uttar_Pradesh%2C_India_%282018%29_1.jpg/960px-Holi_festival%2C_Vrindavan%2C_Mathura%2C_Uttar_Pradesh%2C_India_%282018%29_1.jpg",
     name: "Holi",
     nameHindi: "होली",
     nameTelugu: "హోళీ",
@@ -566,6 +574,7 @@ export const FESTIVALS: Festival[] = [
   },
   {
     id: "makar-sankranti",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/5/53/Photo_of_makar_sankranti_devootees.jpg",
     name: "Makar Sankranti",
     nameHindi: "मकर संक्रांति",
     nameTelugu: "మకర సంక్రాంతి",
@@ -632,6 +641,7 @@ export const FESTIVALS: Festival[] = [
   },
   {
     id: "vaikunta-ekadashi",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/a/a6/Sri_Vaikuntha_Ekadashi_ISKCON_Bangalore.jpg",
     name: "Vaikunta Ekadashi",
     nameHindi: "वैकुण्ठ एकादशी",
     nameTelugu: "వైకుంఠ ఏకాదశి",
@@ -687,6 +697,7 @@ export const FESTIVALS: Festival[] = [
   },
   {
     id: "raksha-bandhan",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Rakhi_1.JPG/960px-Rakhi_1.JPG",
     name: "Raksha Bandhan",
     nameHindi: "रक्षाबंधन",
     nameTelugu: "రక్షా బంధన్",
@@ -718,6 +729,7 @@ export const FESTIVALS: Festival[] = [
   },
   {
     id: "guru-purnima",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Guru_Purnima_celebration.jpg/960px-Guru_Purnima_celebration.jpg",
     name: "Guru Purnima",
     nameHindi: "गुरु पूर्णिमा",
     nameTelugu: "గురు పూర్ణిమ",

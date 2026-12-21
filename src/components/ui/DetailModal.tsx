@@ -65,11 +65,12 @@ export default function DetailModal({
     >
       <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-theme-surface border border-theme-border rounded-3xl shadow-2xl">
         {/* Hero Image */}
-        <div className="relative h-56 sm:h-64 w-full overflow-hidden">
+        <div className="relative h-56 sm:h-64 w-full overflow-hidden bg-theme-bg">
           <TempleImage
             src={item.imageUrl || ""}
             alt={item.title}
             emoji={item.emoji || "🛕"}
+            position="upper"
             className="w-full h-full"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />

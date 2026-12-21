@@ -15,10 +15,10 @@ export default function FestivalDetailClient({ id, name }: { id: string; name: s
   return (
     <button
       onClick={() => saved ? removeBookmark(bookmarkKey) : addBookmark(bookmarkKey)}
-      className={`flex items-center gap-2 px-5 py-2.5 rounded-xl border-2 font-medium text-sm transition-all mt-4 ${
+      className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border-2 font-medium text-sm transition-all mt-4 mx-auto ${
         saved
-          ? "border-orange-500 bg-orange-50 text-orange-700"
-          : "border-amber-300 bg-white bg-opacity-10 text-white hover:border-amber-400"
+          ? "border-amber-400 bg-amber-500/25 text-amber-100"
+          : "border-amber-300/60 bg-black/30 backdrop-blur-sm text-white hover:border-amber-300 hover:bg-black/45"
       }`}
     >
       {saved ? <BookmarkCheck className="w-4 h-4" /> : <Bookmark className="w-4 h-4" />}

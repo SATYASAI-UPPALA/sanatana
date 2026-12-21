@@ -84,8 +84,15 @@ interface AppStore {
   japaCounts: Record<string, number>;
   japaTotalBeads: number;
   japaTotalMalas: number;
+  notificationsEnabled: boolean;
+  setNotificationsEnabled: (val: boolean) => void;
+  lastNotifiedDate: string | null;
+  setLastNotifiedDate: (dateStr: string | null) => void;
+  japaProgress: Record<string, { count: number; malas: number; total: number }>;
   incrementJapa: (mantraId: string, target?: number) => boolean;
   resetJapa: (mantraId: string) => void;
+  resetJapaRound: (mantraId: string) => void;
+  resetJapaAll: (mantraId: string) => void;
 }
 
 export const useStore = create<AppStore>()(
@@ -157,13 +164,28 @@ export const useStore = create<AppStore>()(
       japaCounts: {},
       japaTotalBeads: 0,
       japaTotalMalas: 0,
+      notificationsEnabled: false,
+      setNotificationsEnabled: (val) => set({ notificationsEnabled: val }),
+      lastNotifiedDate: null,
+      setLastNotifiedDate: (dateStr) => set({ lastNotifiedDate: dateStr }),
+
+      japaProgress: {},
       incrementJapa: (mantraId, target = 108) => {
         let completedMala = false;
         set((s) => {
-          const nextCount = (s.japaCounts[mantraId] ?? 0) + 1;
+          const prev = s.japaProgress[mantraId] ?? { count: 0, malas: 0, total: 0 };
+          const nextCount = prev.count + 1;
           const hitMala = nextCount >= target;
           completedMala = hitMala;
           return {
+            japaProgress: {
+              ...s.japaProgress,
+              [mantraId]: {
+                count: hitMala ? 0 : nextCount,
+                malas: hitMala ? prev.malas + 1 : prev.malas,
+                total: prev.total + 1,
+              },
+            },
             japaCounts: {
               ...s.japaCounts,
               [mantraId]: hitMala ? 0 : nextCount,
@@ -175,8 +197,31 @@ export const useStore = create<AppStore>()(
         return completedMala;
       },
       resetJapa: (mantraId) =>
+        set((s) => {
+          const prev = s.japaProgress[mantraId] ?? { count: 0, malas: 0, total: 0 };
+          return {
+            japaCounts: { ...s.japaCounts, [mantraId]: 0 },
+            japaProgress: { ...s.japaProgress, [mantraId]: { ...prev, count: 0 } },
+          };
+        }),
+      resetJapaRound: (mantraId) =>
+        set((s) => {
+          const prev = s.japaProgress[mantraId] ?? { count: 0, malas: 0, total: 0 };
+          return {
+            japaCounts: { ...s.japaCounts, [mantraId]: 0 },
+            japaProgress: {
+              ...s.japaProgress,
+              [mantraId]: { ...prev, count: 0 },
+            },
+          };
+        }),
+      resetJapaAll: (mantraId) =>
         set((s) => ({
           japaCounts: { ...s.japaCounts, [mantraId]: 0 },
+          japaProgress: {
+            ...s.japaProgress,
+            [mantraId]: { count: 0, malas: 0, total: 0 },
+          },
         })),
     }),
     {
@@ -194,6 +239,9 @@ export const useStore = create<AppStore>()(
         japaCounts: s.japaCounts,
         japaTotalBeads: s.japaTotalBeads,
         japaTotalMalas: s.japaTotalMalas,
+        notificationsEnabled: s.notificationsEnabled,
+        lastNotifiedDate: s.lastNotifiedDate,
+        japaProgress: s.japaProgress,
       }),
     }
   )

@@ -72,7 +72,7 @@ export default function SacredRiversExplorer() {
             onClick={() => openRiver(river)}
             className="text-left group bg-theme-surface border border-theme-border rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:border-theme-accent transition-all flex flex-col"
           >
-            <div className="relative h-56 w-full overflow-hidden">
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-theme-bg">
               <TempleImage
                 src={river.imageUrl}
                 alt={river.name}

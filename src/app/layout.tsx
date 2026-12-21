@@ -44,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="antialiased bg-theme-bg text-theme-text transition-colors duration-300" suppressHydrationWarning>
         <StoreBootstrap />
         <Navbar />
-        <main className="pt-[88px]">{children}</main>
+        <main className="pt-[100px]">{children}</main>
         <Footer />
         <LanguageBanner />
         <LocationPrompt />
