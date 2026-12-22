@@ -4,7 +4,7 @@ import Link from "next/link";
 import { getPanchangam } from "@/lib/panchangam";
 import { useStore } from "@/store/useStore";
 import { useT } from "@/lib/translations";
-import { translateTerm, translateTithi, translateMasa, translateYoga } from "@/lib/panchangam-translations";
+import { translateTerm, translateTithi, translateMasa, translateYoga, translateSamvatsara, translateLocation, isLocationTranslated } from "@/lib/panchangam-translations";
 import { Sun, Moon, Clock, AlertCircle, MapPin } from "lucide-react";
 
 export default function TodaysPanchangam() {
@@ -64,11 +64,16 @@ export default function TodaysPanchangam() {
               title="Change location for Panchangam, sunrise & sunset"
             >
               <MapPin className="w-3.5 h-3.5 text-theme-accent" />
-              <span>{mounted ? selectedLocation.name : tr("common.loading")}</span>
+              <span
+                translate={language !== "en" && !isLocationTranslated(selectedLocation.name, language) ? "yes" : undefined}
+                className={language !== "en" && !isLocationTranslated(selectedLocation.name, language) ? "translate" : undefined}
+              >
+                {mounted ? translateLocation(selectedLocation.name, language) : tr("common.loading")}
+              </span>
               <span className="text-xs text-theme-accent underline underline-offset-2 ml-1">{tr("location.change")}</span>
             </button>
             <span className="text-theme-accent-secondary text-sm font-medium">
-              · {tr("panchangam.samvatsara")}: {mounted ? panchangam.samvatsara : "—"}
+              · {tr("panchangam.samvatsara")}: {mounted ? translateSamvatsara(panchangam.samvatsara, language) : "—"}
             </span>
           </div>
         </div>
@@ -77,13 +82,19 @@ export default function TodaysPanchangam() {
         {mounted && (panchangam.isEkadashi || panchangam.isPurnima || panchangam.isAmavasya) && (
           <div className="flex flex-wrap justify-center gap-3 mb-8">
             {panchangam.isEkadashi && (
-              <span className="bg-theme-surface border border-theme-accent-secondary text-theme-accent-secondary px-4 py-2 rounded-full text-sm font-semibold">🔵 Ekadashi Today</span>
+              <span className="bg-theme-surface border border-theme-accent-secondary text-theme-accent-secondary px-4 py-2 rounded-full text-sm font-semibold">
+                🔵 {language === "te" ? "నేడు ఏకాదశి" : language === "hi" ? "आज एकादशी" : "Ekadashi Today"}
+              </span>
             )}
             {panchangam.isPurnima && (
-              <span className="bg-theme-surface border border-theme-accent-secondary text-theme-accent-secondary px-4 py-2 rounded-full text-sm font-semibold">🌕 Purnima Today</span>
+              <span className="bg-theme-surface border border-theme-accent-secondary text-theme-accent-secondary px-4 py-2 rounded-full text-sm font-semibold">
+                🌕 {language === "te" ? "నేడు పౌర్ణమి" : language === "hi" ? "आज पूर्णिमा" : "Purnima Today"}
+              </span>
             )}
             {panchangam.isAmavasya && (
-              <span className="bg-theme-surface border border-theme-border text-theme-text px-4 py-2 rounded-full text-sm font-semibold">🌑 Amavasya Today</span>
+              <span className="bg-theme-surface border border-theme-border text-theme-text px-4 py-2 rounded-full text-sm font-semibold">
+                🌑 {language === "te" ? "నేడు అమావాస్య" : language === "hi" ? "आज अमावस्या" : "Amavasya Today"}
+              </span>
             )}
           </div>
         )}
@@ -128,7 +139,7 @@ export default function TodaysPanchangam() {
             </div>
             <div>
               <div className="text-theme-muted text-xs mb-1">{tr("panchangam.samvatsara")}</div>
-              <div className="font-semibold text-theme-text">{mounted ? panchangam.samvatsara : "—"}</div>
+              <div className="font-semibold text-theme-text">{mounted ? translateSamvatsara(panchangam.samvatsara, language) : "—"}</div>
             </div>
           </div>
         </div>

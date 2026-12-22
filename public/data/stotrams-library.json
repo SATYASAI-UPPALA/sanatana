@@ -1,0 +1,2985 @@
+{
+  "version": "1.0.0",
+  "generatedAt": "2026-12-22T17:47:10.991Z",
+  "license": "Public Domain / CC BY-SA (Wikisource & classical Sanskrit/Awadhi traditions)",
+  "items": [
+    {
+      "id": "hanuman-chalisa",
+      "slug": "hanuman-chalisa",
+      "deity": "hanuman",
+      "deityName": {
+        "en": "Hanuman",
+        "te": "హనుమంతుడు",
+        "hi": "हनुमान"
+      },
+      "category": "chalisa",
+      "title": {
+        "en": "Sri Hanuman Chalisa",
+        "te": "శ్రీ హనుమాన్ చాలీసా",
+        "hi": "श्री हनुमान चालीसा"
+      },
+      "subtitle": {
+        "en": "40 Sacred Chaupais & 3 Dohas by Goswami Tulsidas",
+        "te": "గోస్వామి తులసీదాసు విరచిత 40 చౌపాఈలు & 3 దోహాలు",
+        "hi": "गोस्वामी तुलसीदास रचित 40 चौपाइयाँ एवं 3 दोहे"
+      },
+      "composer": {
+        "en": "Goswami Tulsidas (16th century, Awadhi)",
+        "te": "గోస్వామి తులసీదాసు (16వ శతాబ్దం)",
+        "hi": "गोस्वामी तुलसीदास (16वीं शताब्दी, अवधी)"
+      },
+      "source": {
+        "name": "Telugu Wikisource & Public Domain Awadhi Text",
+        "url": "https://te.wikisource.org/wiki/%E0%B0%B9%E0%B0%A8%E0%B1%81%E0%B0%AE%E0%B0%BE%E0%B0%A8%E0%B1%8D_%E0%B0%9A%E0%B0%BE%E0%B0%B2%E0%B1%80%E0%B0%B8%E0%B0%BE",
+        "license": "Public Domain / CC BY-SA"
+      },
+      "recommended_day": [
+        "Tuesday",
+        "Saturday"
+      ],
+      "recommended_day_label": {
+        "en": "Tuesday & Saturday",
+        "te": "మంగళవారం & శనివారం",
+        "hi": "मंगलवार एवं शनिवार"
+      },
+      "estimatedMinutes": 8,
+      "totalCount": 43,
+      "significance": {
+        "en": "Composed by Sant Goswami Tulsidas, the Hanuman Chalisa consists of 40 verses celebrating Lord Hanuman's boundless strength, humility, wisdom, and unwavering devotion to Sri Rama. Regular chanting — especially on Tuesdays and Saturdays — dispels fear, calms anxiety, removes obstacles (Sankat Mochan), and grants inner courage.",
+        "te": "గోస్వామి తులసీదాసు రచించిన హనుమాన్ చాలీసా హనుమంతుని అపార బలం, వినయం, జ్ఞానం మరియు శ్రీరామ భక్తిని కీర్తిస్తుంది. ముఖ్యంగా మంగళవారం, శనివారం పఠించడం వల్ల భయం తొలగి, ధైర్యం, మనశ్శాంతి మరియు సకల కార్యసిద్ధి కలుగుతాయి.",
+        "hi": "गोस्वामी तुलसीदास जी द्वारा रचित श्री हनुमान चालीसा संकटमोचन हनुमान जी के बल, बुद्धि, विद्या और राम-भक्ति की स्तुति है। मंगलवार और शनिवार को इसके पाठ से भय, संकट और नकारात्मकता दूर होकर साहस व शांति मिलती है।"
+      },
+      "verses": [
+        {
+          "index": 1,
+          "label": {
+            "en": "Opening Doha 1",
+            "te": "దోహా 1",
+            "hi": "दोहा 1"
+          },
+          "text": {
+            "hi": "श्रीगुरु चरन सरोज रज, निज मनु मुकुरु सुधारि।\nबरनउँ रघुबर बिमल जसु, जो दायकु फल चारि॥",
+            "sa": "श्रीगुरु चरन सरोज रज, निज मनु मुकुरु सुधारि।\nबरनउँ रघुबर बिमल जसु, जो दायकु फल चारि॥",
+            "te": "శ్రీ గురు చరణ సరోజ రజ నిజమన ముకుర సుధారి |\nవరణౌ రఘువర విమలయశ జో దాయక ఫలచారి ‖",
+            "en": "Śrī guru caraṇa sarōja raja nijamana mukura sudhāri |\nVaraṇau raghuvara vimalayaśa jō dāyaka phalacāri ‖"
+          },
+          "meaning": {
+            "en": "Cleansing the mirror of my mind with the dust of the Guru's lotus feet, I describe the spotless glory of Sri Rama, bestower of the four fruits of life."
+          }
+        },
+        {
+          "index": 2,
+          "label": {
+            "en": "Opening Doha 2",
+            "te": "దోహా 2",
+            "hi": "दोहा 2"
+          },
+          "text": {
+            "hi": "बुद्धिहीन तनु जानिके, सुमिरौं पवन-कुमार।\nबल बुद्धि बिद्या देहु मोहिं, हरहु कलेस विकार॥",
+            "sa": "बुद्धिहीन तनु जानिके, सुमिरौं पवन-कुमार।\nबल बुद्धि बिद्या देहु मोहिं, हरहु कलेस विकार॥",
+            "te": "బుద్ధిహీన తనుజానికే సుమిరౌ పవన కుమార |\nబల బుద్ధి విద్యా దేహు మోహి హరహు కలేశ వికార ‖",
+            "en": "Buddhihīna tanujānikē sumirau pavana kumāra |\nBala buddhi vidyā dēhu mōhi harahu kalēśa vikāra ‖"
+          },
+          "meaning": {
+            "en": "Knowing this body to be devoid of wisdom, I remember you, O Pavanakumar. Grant me strength, wisdom, and knowledge, and remove all afflictions and flaws."
+          }
+        },
+        {
+          "index": 3,
+          "label": {
+            "en": "Chaupai 1",
+            "te": "చౌపాఈ 1",
+            "hi": "चौपाई 1"
+          },
+          "text": {
+            "hi": "जय हनुमान ज्ञान गुन सागर। जय कपीस तिहुँ लोक उजागर॥",
+            "sa": "जय हनुमान ज्ञान गुन सागर। जय कपीस तिहुँ लोक उजागर॥",
+            "te": "జయ హనుమాన జ్ఞాన గుణ సాగర |\nజయ కపీశ తిహు లోక ఉజాగర ‖",
+            "en": "Jaya hanumāna jñāna guṇa sāgara |\nJaya kapīśa tihu lōka ujāgara"
+          },
+          "meaning": {
+            "en": "Victory to Hanuman, ocean of knowledge and virtue! Victory to the Lord of the Vanaras, illuminator of the three worlds!"
+          }
+        },
+        {
+          "index": 4,
+          "label": {
+            "en": "Chaupai 2",
+            "te": "చౌపాఈ 2",
+            "hi": "चौपाई 2"
+          },
+          "text": {
+            "hi": "रामदूत अतुलित बल धामा। अंजनि-पुत्र पवनसुत नामा॥",
+            "sa": "रामदूत अतुलित बल धामा। अंजनि-पुत्र पवनसुत नामा॥",
+            "te": "రామదూత అతులిత బలధామా |\nఅంజని పుత్ర పవనసుత నామా ‖",
+            "en": "Rāmadūta atulita baladhāmā |\nAṁjani putra pavanasuta nāmā"
+          },
+          "meaning": {
+            "en": "Messenger of Sri Rama, abode of immeasurable strength, son of Anjani, known as Pavanaputra."
+          }
+        },
+        {
+          "index": 5,
+          "label": {
+            "en": "Chaupai 3",
+            "te": "చౌపాఈ 3",
+            "hi": "चौपाई 3"
+          },
+          "text": {
+            "hi": "महाबीर बिक्रम बजरंगी। कुमति निवार सुमति के संगी॥",
+            "sa": "महाबीर बिक्रम बजरंगी। कुमति निवार सुमति के संगी॥",
+            "te": "మహావీర విక్రమ బజరంగీ |\nకుమతి నివార సుమతి కే సంగీ ‖",
+            "en": "Mahāvīra vikrama bajaraṁgī |\nKumati nivāra sumati kē saṁgī"
+          },
+          "meaning": {
+            "en": "Great hero, valorous Vajrangi, remover of evil thoughts and companion of pure intellect."
+          }
+        },
+        {
+          "index": 6,
+          "label": {
+            "en": "Chaupai 4",
+            "te": "చౌపాఈ 4",
+            "hi": "चौपाई 4"
+          },
+          "text": {
+            "hi": "कंचन बरन बिराज सुबेसा। कानन कुंडल कुंचित केसा॥",
+            "sa": "कंचन बरन बिराज सुबेसा। कानन कुंडल कुंचित केसा॥",
+            "te": "కంచన వరణ విరాజ సువేశా |\nకానన కుండల కుంచిత కేశా ‖",
+            "en": "Kaṁcana varaṇa virāja suvēśā |\nKānana kuṁḍala kuṁcita kēśā"
+          },
+          "meaning": {
+            "en": "Golden-hued and radiantly attired, wearing earrings and adorned with curly locks."
+          }
+        },
+        {
+          "index": 7,
+          "label": {
+            "en": "Chaupai 5",
+            "te": "చౌపాఈ 5",
+            "hi": "चौपाई 5"
+          },
+          "text": {
+            "hi": "हाथ बज्र औ ध्वजा बिराजै। काँधे मूँज जनेऊ साजै॥",
+            "sa": "हाथ बज्र औ ध्वजा बिराजै। काँधे मूँज जनेऊ साजै॥",
+            "te": "హాథవజ్ర ఔ ధ్వజా విరాజై |\nకాంధే మూంజ జనేవూ సాజై ‖",
+            "en": "Hāthavajra au dhvajā virājai |\nKāṁdhē mūṁja janēvū sājai"
+          },
+          "meaning": {
+            "en": "Holding the thunderbolt mace and sacred flag in your hands, with the sacred munja thread across your shoulder."
+          }
+        },
+        {
+          "index": 8,
+          "label": {
+            "en": "Chaupai 6",
+            "te": "చౌపాఈ 6",
+            "hi": "चौपाई 6"
+          },
+          "text": {
+            "hi": "संकर सुवन केसरीनंदन। तेज प्रताप महा जग बंदन॥",
+            "sa": "संकर सुवन केसरीनंदन। तेज प्रताप महा जग बंदन॥",
+            "te": "శంకర సువన కేసరీ నందన |\nతేజ ప్రతాప మహాజగ వందన ‖",
+            "en": "Śaṁkara suvana kēsarī naṁdana |\nTēja pratāpa mahājaga vaṁdana"
+          },
+          "meaning": {
+            "en": "Incarnation of Shiva and beloved son of Kesari, your radiance and glory are revered across the universe."
+          }
+        },
+        {
+          "index": 9,
+          "label": {
+            "en": "Chaupai 7",
+            "te": "చౌపాఈ 7",
+            "hi": "चौपाई 7"
+          },
+          "text": {
+            "hi": "बिद्यावान गुनी अति चातुर। राम काज करिबे को आतुर॥",
+            "sa": "बिद्यावान गुनी अति चातुर। राम काज करिबे को आतुर॥",
+            "te": "విద్యావాన గుణీ అతి చాతుర |\nరామ కాజ కరివే కో ఆతుర ‖",
+            "en": "Vidyāvāna guṇī ati cātura |\nRāma kāja karivē kō ātura"
+          },
+          "meaning": {
+            "en": "Learned, virtuous, and supremely wise, ever eager to accomplish Sri Rama's noble mission."
+          }
+        },
+        {
+          "index": 10,
+          "label": {
+            "en": "Chaupai 8",
+            "te": "చౌపాఈ 8",
+            "hi": "चौपाई 8"
+          },
+          "text": {
+            "hi": "प्रभु चरित्र सुनिबे को रसिया। राम लखन सीता मन बसिया॥",
+            "sa": "प्रभु चरित्र सुनिबे को रसिया। राम लखन सीता मन बसिया॥",
+            "te": "ప్రభు చరిత్ర సునివే కో రసియా |\nరామలఖన సీతా మన బసియా ‖",
+            "en": "Prabhu caritra sunivē kō rasiyā |\nRāmalakhana sītā mana basiyā"
+          },
+          "meaning": {
+            "en": "Delighting in hearing the sacred stories of Lord Rama; Rama, Lakshmana, and Sita forever dwell in your heart."
+          }
+        },
+        {
+          "index": 11,
+          "label": {
+            "en": "Chaupai 9",
+            "te": "చౌపాఈ 9",
+            "hi": "चौपाई 9"
+          },
+          "text": {
+            "hi": "सूक्ष्म रूप धरि सियहिं दिखावा। बिकट रूप धरि लंक जरावा॥",
+            "sa": "सूक्ष्म रूप धरि सियहिं दिखावा। बिकट रूप धरि लंक जरावा॥",
+            "te": "సూక్ష్మ రూపధరి సియహి దిఖావా |\nవికట రూపధరి లంక జలావా ‖",
+            "en": "Sūkṣma rūpadhari siyahi dikhāvā |\nVikaṭa rūpadhari laṁka jalāvā"
+          },
+          "meaning": {
+            "en": "Assuming a tiny form you appeared before Mother Sita; assuming a formidable form you set Lanka ablaze."
+          }
+        },
+        {
+          "index": 12,
+          "label": {
+            "en": "Chaupai 10",
+            "te": "చౌపాఈ 10",
+            "hi": "चौपाई 10"
+          },
+          "text": {
+            "hi": "भीम रूप धरि असुर सँहारे। रामचंद्र के काज सँवारे॥",
+            "sa": "भीम रूप धरि असुर सँहारे। रामचंद्र के काज सँवारे॥",
+            "te": "భీమ రూపధరి అసుర సంహారే |\nరామచంద్ర కే కాజ సంవారే ‖",
+            "en": "Bhīma rūpadhari asura saṁhārē |\nRāmacaṁdra kē kāja saṁvārē"
+          },
+          "meaning": {
+            "en": "Assuming a mighty form you vanquished demons and fulfilled every task of Lord Ramachandra."
+          }
+        },
+        {
+          "index": 13,
+          "label": {
+            "en": "Chaupai 11",
+            "te": "చౌపాఈ 11",
+            "hi": "चौपाई 11"
+          },
+          "text": {
+            "hi": "लाय सजीवन लखन जियाये। श्रीरघुबीर हरषि उर लाये॥",
+            "sa": "लाय सजीवन लखन जियाये। श्रीरघुबीर हरषि उर लाये॥",
+            "te": "లాయ సంజీవన లఖన జియాయే |\nశ్రీ రఘువీర హరషి ఉరలాయే ‖",
+            "en": "Lāya saṁjīvana lakhana jiyāyē |\nŚrī raghuvīra haraṣi uralāyē"
+          },
+          "meaning": {
+            "en": "Bringing the life-saving Sanjeevani herb, you revived Lakshmana; overwhelmed with joy, Sri Rama embraced you."
+          }
+        },
+        {
+          "index": 14,
+          "label": {
+            "en": "Chaupai 12",
+            "te": "చౌపాఈ 12",
+            "hi": "चौपाई 12"
+          },
+          "text": {
+            "hi": "रघुपति कीन्ही बहुत बड़ाई। तुम मम प्रिय भरतहि सम भाई॥",
+            "sa": "रघुपति कीन्ही बहुत बड़ाई। तुम मम प्रिय भरतहि सम भाई॥",
+            "te": "రఘుపతి కీన్హీ బహుత బడాయీ |\nతుమ మమ ప్రియ భరతహి సమ భాయీ ‖",
+            "en": "Raghupati kīnhī bahuta baḍāyī |\nTuma mama priya bharatahi sama bhāyī"
+          },
+          "meaning": {
+            "en": "Raghupati praised you abundantly, saying: 'You are as dear to Me as My brother Bharata!'"
+          }
+        },
+        {
+          "index": 15,
+          "label": {
+            "en": "Chaupai 13",
+            "te": "చౌపాఈ 13",
+            "hi": "चौपाई 13"
+          },
+          "text": {
+            "hi": "सहस बदन तुम्हरो जस गावैं। अस कहि श्रीपति कंठ लगावैं॥",
+            "sa": "सहस बदन तुम्हरो जस गावैं। अस कहि श्रीपति कंठ लगावैं॥",
+            "te": "సహస్ర వదన తుమ్హరో యశగావై |\nఅస కహి శ్రీపతి కంఠ లగావై ‖",
+            "en": "Sahasra vadana tumharō yaśagāvai |\nAsa kahi śrīpati kaṁṭha lagāvai"
+          },
+          "meaning": {
+            "en": "'May the thousand-headed Shesha sing your glory!' — saying so, Lord Sri Rama held you close to His heart."
+          }
+        },
+        {
+          "index": 16,
+          "label": {
+            "en": "Chaupai 14",
+            "te": "చౌపాఈ 14",
+            "hi": "चौपाई 14"
+          },
+          "text": {
+            "hi": "सनकादिक ब्रह्मादि मुनीसा। नारद सारद सहित अहीसा॥",
+            "sa": "सनकादिक ब्रह्मादि मुनीसा। नारद सारद सहित अहीसा॥",
+            "te": "సనకాదిక బ్రహ్మాది మునీశా |\nనారద శారద సహిత అహీశా ‖",
+            "en": "Sanakādika brahmādi munīśā |\nNārada śārada sahita ahīśā"
+          },
+          "meaning": {
+            "en": "Sanaka and other sages, Brahma, Narada, Saraswati, and Sheshanaga — all glorify you."
+          }
+        },
+        {
+          "index": 17,
+          "label": {
+            "en": "Chaupai 15",
+            "te": "చౌపాఈ 15",
+            "hi": "चौपाई 15"
+          },
+          "text": {
+            "hi": "जम कुबेर दिगपाल जहाँ ते। कबि कोबिद कहि सके कहाँ ते॥",
+            "sa": "जम कुबेर दिगपाल जहाँ ते। कबि कोबिद कहि सके कहाँ ते॥",
+            "te": "యమ కుబేర దిగపాల జహాం తే |\nకవి కోవిద కహి సకే కహాం తే ‖",
+            "en": "Yama kubēra digapāla jahāṁ tē |\nKavi kōvida kahi sakē kahāṁ tē"
+          },
+          "meaning": {
+            "en": "Yama, Kubera, the guardians of the directions, poets, and scholars — none can fully describe your greatness."
+          }
+        },
+        {
+          "index": 18,
+          "label": {
+            "en": "Chaupai 16",
+            "te": "చౌపాఈ 16",
+            "hi": "चौपाई 16"
+          },
+          "text": {
+            "hi": "तुम उपकार सुग्रीवहिं कीन्हा। राम मिलाय राज पद दीन्हा॥",
+            "sa": "तुम उपकार सुग्रीवहिं कीन्हा। राम मिलाय राज पद दीन्हा॥",
+            "te": "తుమ ఉపకార సుగ్రీవహి కీన్హా |\nరామ మిలాయ రాజపద దీన్హా ‖",
+            "en": "Tuma upakāra sugrīvahi kīnhā |\nRāma milāya rājapada dīnhā"
+          },
+          "meaning": {
+            "en": "You rendered immense service to Sugriva, uniting him with Sri Rama and restoring his royal throne."
+          }
+        },
+        {
+          "index": 19,
+          "label": {
+            "en": "Chaupai 17",
+            "te": "చౌపాఈ 17",
+            "hi": "चौपाई 17"
+          },
+          "text": {
+            "hi": "तुम्हरो मंत्र बिभीषन माना। लंकेस्वर भए सब जग जाना॥",
+            "sa": "तुम्हरो मंत्र बिभीषन माना। लंकेस्वर भए सब जग जाना॥",
+            "te": "తుమ్హరో మంత్ర విభీషణ మానా |\nలంకేశ్వర భయే సబ జగ జానా ‖",
+            "en": "Tumharō maṁtra vibhīṣaṇa mānā |\nLaṁkēśvara bhayē saba jaga jānā"
+          },
+          "meaning": {
+            "en": "Vibhishana followed your wise counsel and became the King of Lanka — as the whole world knows."
+          }
+        },
+        {
+          "index": 20,
+          "label": {
+            "en": "Chaupai 18",
+            "te": "చౌపాఈ 18",
+            "hi": "चौपाई 18"
+          },
+          "text": {
+            "hi": "जुग सहस्र जोजन पर भानू। लील्यो ताहि मधुर फल जानू॥",
+            "sa": "जुग सहस्र जोजन पर भानू। लील्यो ताहि मधुर फल जानू॥",
+            "te": "యుగ సహస్ర యోజన పర భానూ |\nలీల్యో తాహి మధుర ఫల జానూ ‖",
+            "en": "Yuga sahasra yōjana para bhānū |\nLīlyō tāhi madhura phala jānū"
+          },
+          "meaning": {
+            "en": "Though the sun is thousands of yojanas away, you leaped to swallow it thinking it a sweet fruit."
+          }
+        },
+        {
+          "index": 21,
+          "label": {
+            "en": "Chaupai 19",
+            "te": "చౌపాఈ 19",
+            "hi": "चौपाई 19"
+          },
+          "text": {
+            "hi": "प्रभु मुद्रिका मेलि मुख माहीं। जलधि लाँघि गये अचरज नाहीं॥",
+            "sa": "प्रभु मुद्रिका मेलि मुख माहीं। जलधि लाँघि गये अचरज नाहीं॥",
+            "te": "ప్రభు ముద్రికా మేలి ముఖ మాహీ |\nజలధి లాంఘి గయే అచరజ నాహీ ‖",
+            "en": "Prabhu mudrikā mēli mukha māhī |\nJaladhi lāṁghi gayē acaraja nāhī"
+          },
+          "meaning": {
+            "en": "Placing the Lord's signet ring in your mouth, you crossed the vast ocean — no wonder for you!"
+          }
+        },
+        {
+          "index": 22,
+          "label": {
+            "en": "Chaupai 20",
+            "te": "చౌపాఈ 20",
+            "hi": "चौपाई 20"
+          },
+          "text": {
+            "hi": "दुर्गम काज जगत के जेते। सुगम अनुग्रह तुम्हरे तेते॥",
+            "sa": "दुर्गम काज जगत के जेते। सुगम अनुग्रह तुम्हरे तेते॥",
+            "te": "దుర్గమ కాజ జగత కే జేతే |\nసుగమ అనుగ్రహ తుమ్హరే తేతే ‖",
+            "en": "Durgama kāja jagata kē jētē |\nSugama anugraha tumharē tētē"
+          },
+          "meaning": {
+            "en": "All difficult tasks in this world become effortless by your divine grace."
+          }
+        },
+        {
+          "index": 23,
+          "label": {
+            "en": "Chaupai 21",
+            "te": "చౌపాఈ 21",
+            "hi": "चौपाई 21"
+          },
+          "text": {
+            "hi": "राम दुआरे तुम रखवारे। होत न आज्ञा बिनु पैसारे॥",
+            "sa": "राम दुआरे तुम रखवारे। होत न आज्ञा बिनु पैसारे॥",
+            "te": "రామ దుఆరే తుమ రఖవారే |\nహోత న ఆజ్ఞా బిను పైసారే ‖",
+            "en": "Rāma duārē tuma rakhavārē |\nHōta na ājñā binu paisārē"
+          },
+          "meaning": {
+            "en": "You are the guardian at Sri Rama's gateway; none can enter without your permission."
+          }
+        },
+        {
+          "index": 24,
+          "label": {
+            "en": "Chaupai 22",
+            "te": "చౌపాఈ 22",
+            "hi": "चौपाई 22"
+          },
+          "text": {
+            "hi": "सब सुख लहै तुम्हारी सरना। तुम रक्षक काहू को डर ना॥",
+            "sa": "सब सुख लहै तुम्हारी सरना। तुम रक्षक काहू को डर ना॥",
+            "te": "సబ సుఖ లహై తుమ్హారీ శరణా |\nతుమ రక్షక కాహూ కో డర నా ‖",
+            "en": "Saba sukha lahai tumhārī śaraṇā |\nTuma rakṣaka kāhū kō ḍara nā"
+          },
+          "meaning": {
+            "en": "All happiness is found in your refuge; when you are the protector, whom should one fear?"
+          }
+        },
+        {
+          "index": 25,
+          "label": {
+            "en": "Chaupai 23",
+            "te": "చౌపాఈ 23",
+            "hi": "चौपाई 23"
+          },
+          "text": {
+            "hi": "आपन तेज सम्हारो आपै। तीनों लोक हाँक तें काँपै॥",
+            "sa": "आपन तेज सम्हारो आपै। तीनों लोक हाँक तें काँपै॥",
+            "te": "ఆపన తేజ సమ్హారో ఆపై |\nతీనోం లోక హాంక తే కాంపై ‖",
+            "en": "Āpana tēja samhārō āpai |\nTīnōṁ lōka hāṁka tē kāṁpai"
+          },
+          "meaning": {
+            "en": "Only you can contain your own radiant might; at your roar, all three worlds tremble."
+          }
+        },
+        {
+          "index": 26,
+          "label": {
+            "en": "Chaupai 24",
+            "te": "చౌపాఈ 24",
+            "hi": "चौपाई 24"
+          },
+          "text": {
+            "hi": "भूत पिसाच निकट नहिं आवै। महाबीर जब नाम सुनावै॥",
+            "sa": "भूत पिसाच निकट नहिं आवै। महाबीर जब नाम सुनावै॥",
+            "te": "భూత పిశాచ నికట నహి ఆవై |\nమహవీర జబ నామ సునావై ‖",
+            "en": "Bhūta piśāca nikaṭa nahi āvai |\nMahavīra jaba nāma sunāvai"
+          },
+          "meaning": {
+            "en": "Negative forces and evil spirits cannot come near when the name of Mahavira is recited."
+          }
+        },
+        {
+          "index": 27,
+          "label": {
+            "en": "Chaupai 25",
+            "te": "చౌపాఈ 25",
+            "hi": "चौपाई 25"
+          },
+          "text": {
+            "hi": "नासै रोग हरै सब पीरा। जपत निरंतर हनुमत बीरा॥",
+            "sa": "नासै रोग हरै सब पीरा। जपत निरंतर हनुमत बीरा॥",
+            "te": "నాసై రోగ హరై సబ పీరా |\nజపత నిరంతర హనుమత వీరా ‖",
+            "en": "Nāsai rōga harai saba pīrā |\nJapata niraṁtara hanumata vīrā"
+          },
+          "meaning": {
+            "en": "All diseases vanish and every pain is cured by constantly chanting the name of brave Hanuman."
+          }
+        },
+        {
+          "index": 28,
+          "label": {
+            "en": "Chaupai 26",
+            "te": "చౌపాఈ 26",
+            "hi": "चौपाई 26"
+          },
+          "text": {
+            "hi": "संकट तें हनुमान छुड़ावै। मन क्रम बचन ध्यान जो लावै॥",
+            "sa": "संकट तें हनुमान छुड़ावै। मन क्रम बचन ध्यान जो लावै॥",
+            "te": "సంకట సే హనుమాన ఛుడావై |\nమన క్రమ వచన ధ్యాన జో లావై ‖",
+            "en": "Saṁkaṭa sē hanumāna chuḍāvai |\nMana krama vacana dhyāna jō lāvai"
+          },
+          "meaning": {
+            "en": "Hanuman frees from every calamity those who meditate on him in thought, word, and deed."
+          }
+        },
+        {
+          "index": 29,
+          "label": {
+            "en": "Chaupai 27",
+            "te": "చౌపాఈ 27",
+            "hi": "चौपाई 27"
+          },
+          "text": {
+            "hi": "सब पर राम तपस्वी राजा। तिन के काज सकल तुम साजा॥",
+            "sa": "सब पर राम तपस्वी राजा। तिन के काज सकल तुम साजा॥",
+            "te": "సబ పర రామ తపస్వీ రాజా |\nతినకే కాజ సకల తుమ సాజా ‖",
+            "en": "Saba para rāma tapasvī rājā |\nTinakē kāja sakala tuma sājā"
+          },
+          "meaning": {
+            "en": "Sri Rama is the supreme ascetic King over all, and you accomplished all His sacred works with ease."
+          }
+        },
+        {
+          "index": 30,
+          "label": {
+            "en": "Chaupai 28",
+            "te": "చౌపాఈ 28",
+            "hi": "चौपाई 28"
+          },
+          "text": {
+            "hi": "और मनोरथ जो कोई लावै। सोइ अमित जीवन फल पावै॥",
+            "sa": "और मनोरथ जो कोई लावै। सोइ अमित जीवन फल पावै॥",
+            "te": "ఔర మనోరథ జో కోయి లావై |\nతాసు అమిత జీవన ఫల పావై ‖",
+            "en": "Aura manōratha jō kōyi lāvai |\nTāsu amita jīvana phala pāvai"
+          },
+          "meaning": {
+            "en": "Whoever brings any earnest desire before you receives the boundless fruits of life."
+          }
+        },
+        {
+          "index": 31,
+          "label": {
+            "en": "Chaupai 29",
+            "te": "చౌపాఈ 29",
+            "hi": "चौपाई 29"
+          },
+          "text": {
+            "hi": "चारों जुग परताप तुम्हारा। है परसिद्ध जगत उजियारा॥",
+            "sa": "चारों जुग परताप तुम्हारा। है परसिद्ध जगत उजियारा॥",
+            "te": "చారో యుగ ప్రతాప తుమ్హారా |\nహై ప్రసిద్ధ జగత ఉజియారా ‖",
+            "en": "Cārō yuga pratāpa tumhārā |\nHai prasiddha jagata ujiyārā"
+          },
+          "meaning": {
+            "en": "Your glory shines across all four Yugas and illuminates the entire universe."
+          }
+        },
+        {
+          "index": 32,
+          "label": {
+            "en": "Chaupai 30",
+            "te": "చౌపాఈ 30",
+            "hi": "चौपाई 30"
+          },
+          "text": {
+            "hi": "साधु संत के तुम रखवारे। असुर निकंदन राम दुलारे॥",
+            "sa": "साधु संत के तुम रखवारे। असुर निकंदन राम दुलारे॥",
+            "te": "సాధు సంత కే తుమ రఖవారే |\nఅసుర నికందన రామ దులారే ‖",
+            "en": "Sādhu saṁta kē tuma rakhavārē |\nAsura nikaṁdana rāma dulārē"
+          },
+          "meaning": {
+            "en": "You are the protector of saints and sages, destroyer of evil, and beloved of Sri Rama."
+          }
+        },
+        {
+          "index": 33,
+          "label": {
+            "en": "Chaupai 31",
+            "te": "చౌపాఈ 31",
+            "hi": "चौपाई 31"
+          },
+          "text": {
+            "hi": "अष्ट सिद्धि नौ निधि के दाता। अस बर दीन जानकी माता॥",
+            "sa": "अष्ट सिद्धि नौ निधि के दाता। अस बर दीन जानकी माता॥",
+            "te": "అష్టసిద్ధి నవ నిధి కే దాతా |\nఅస వర దీన్హ జానకీ మాతా ‖",
+            "en": "Aṣṭasiddhi nava nidhi kē dātā |\nAsa vara dīnha jānakī mātā"
+          },
+          "meaning": {
+            "en": "Bestower of the eight Siddhis and nine Riddhis — such was the boon granted to you by Mother Janaki."
+          }
+        },
+        {
+          "index": 34,
+          "label": {
+            "en": "Chaupai 32",
+            "te": "చౌపాఈ 32",
+            "hi": "चौपाई 32"
+          },
+          "text": {
+            "hi": "राम रसायन तुम्हारे पासा। सदा रहो रघुपति के दासा॥",
+            "sa": "राम रसायन तुम्हारे पासा। सदा रहो रघुपति के दासा॥",
+            "te": "రామ రసాయన తుమ్హారే పాసా |\nసదా రహో రఘుపతి కే దాసా ‖",
+            "en": "Rāma rasāyana tumhārē pāsā |\nSadā rahō raghupati kē dāsā"
+          },
+          "meaning": {
+            "en": "You possess the elixir of Rama-bhakti; may you remain eternally in the service of Raghupati."
+          }
+        },
+        {
+          "index": 35,
+          "label": {
+            "en": "Chaupai 33",
+            "te": "చౌపాఈ 33",
+            "hi": "चौपाई 33"
+          },
+          "text": {
+            "hi": "तुम्हरे भजन राम को पावै। जनम जनम के दुख बिसरावै॥",
+            "sa": "तुम्हरे भजन राम को पावै। जनम जनम के दुख बिसरावै॥",
+            "te": "తుమ్హరే భజన రామకో పావై |\nజన్మ జన్మ కే దుఃఖ బిసరావై ‖",
+            "en": "Tumharē bhajana rāmakō pāvai |\nJanma janma kē duḥkha bisarāvai"
+          },
+          "meaning": {
+            "en": "Through devotion to you, one attains Sri Rama and forgets the sorrows of countless lifetimes."
+          }
+        },
+        {
+          "index": 36,
+          "label": {
+            "en": "Chaupai 34",
+            "te": "చౌపాఈ 34",
+            "hi": "चौपाई 34"
+          },
+          "text": {
+            "hi": "अंत काल रघुबर पुर जाई। जहाँ जन्म हरि-भक्त कहाई॥",
+            "sa": "अंत काल रघुबर पुर जाई। जहाँ जन्म हरि-भक्त कहाई॥",
+            "te": "అంత కాల రఘుపతి పురజాయీ |\nజహాం జన్మ హరిభక్త కహాయీ ‖",
+            "en": "Aṁta kāla raghupati purajāyī |\nJahāṁ janma haribhakta kahāyī"
+          },
+          "meaning": {
+            "en": "At life's end, one reaches Sri Rama's abode and in every birth is known as a devotee of Hari."
+          }
+        },
+        {
+          "index": 37,
+          "label": {
+            "en": "Chaupai 35",
+            "te": "చౌపాఈ 35",
+            "hi": "चौपाई 35"
+          },
+          "text": {
+            "hi": "और देवता चित्त न धरई। हनुमत सेइ सर्ब सुख करई॥",
+            "sa": "और देवता चित्त न धरई। हनुमत सेइ सर्ब सुख करई॥",
+            "te": "ఔర దేవతా చిత్త న ధరయీ |\nహనుమత సేయి సర్వ సుఖ కరయీ ‖",
+            "en": "Aura dēvatā citta na dharayī |\nHanumata sēyi sarva sukha karayī"
+          },
+          "meaning": {
+            "en": "Without needing to fix the mind on any other deity, serving Hanuman alone yields all happiness."
+          }
+        },
+        {
+          "index": 38,
+          "label": {
+            "en": "Chaupai 36",
+            "te": "చౌపాఈ 36",
+            "hi": "चौपाई 36"
+          },
+          "text": {
+            "hi": "संकट कटै मिटै सब पीरा। जो सुमिरै हनुमत बलबीरा॥",
+            "sa": "संकट कटै मिटै सब पीरा। जो सुमिरै हनुमत बलबीरा॥",
+            "te": "సంకట క(హ)టై మిటై సబ పీరా |\nజో సుమిరై హనుమత బల వీరా ‖",
+            "en": "Saṁkaṭa ka(ha)ṭai miṭai saba pīrā |\nJō sumirai hanumata bala vīrā"
+          },
+          "meaning": {
+            "en": "All troubles are cut away and all suffering vanishes for one who remembers mighty Hanuman."
+          }
+        },
+        {
+          "index": 39,
+          "label": {
+            "en": "Chaupai 37",
+            "te": "చౌపాఈ 37",
+            "hi": "चौपाई 37"
+          },
+          "text": {
+            "hi": "जै जै जै हनुमान गोसाईं। कृपा करहु गुरुदेव की नाईं॥",
+            "sa": "जै जै जै हनुमान गोसाईं। कृपा करहु गुरुदेव की नाईं॥",
+            "te": "జై జై జై హనుమాన గోసాయీ |\nకృపా కరహు గురుదేవ కీ నాయీ ‖",
+            "en": "Jai jai jai hanumāna gōsāyī |\nKṛpā karahu gurudēva kī nāyī"
+          },
+          "meaning": {
+            "en": "Victory, victory, victory to Lord Hanuman! Shower your grace upon me like a compassionate Guru."
+          }
+        },
+        {
+          "index": 40,
+          "label": {
+            "en": "Chaupai 38",
+            "te": "చౌపాఈ 38",
+            "hi": "चौपाई 38"
+          },
+          "text": {
+            "hi": "जो सत बार पाठ कर कोई। छूटहि बंदि महा सुख होई॥",
+            "sa": "जो सत बार पाठ कर कोई। छूटहि बंदि महा सुख होई॥",
+            "te": "జో శత వార పాఠ కర కోయీ |\nఛూటహి బంది మహా సుఖ హోయీ ‖",
+            "en": "Jō śata vāra pāṭha kara kōyī |\nChūṭahi baṁdi mahā sukha hōyī"
+          },
+          "meaning": {
+            "en": "Whoever recites this hymn a hundred times is freed from bondage and attains supreme bliss."
+          }
+        },
+        {
+          "index": 41,
+          "label": {
+            "en": "Chaupai 39",
+            "te": "చౌపాఈ 39",
+            "hi": "चौपाई 39"
+          },
+          "text": {
+            "hi": "जो यह पढ़ै हनुमान चालीसा। होय सिद्धि साखी गौरीसा॥",
+            "sa": "जो यह पढ़ै हनुमान चालीसा। होय सिद्धि साखी गौरीसा॥",
+            "te": "జో యహ పడై హనుమాన చాలీసా |\nహోయ సిద్ధి సాఖీ గౌరీశా ‖",
+            "en": "Jō yaha paḍai hanumāna cālīsā |\nHōya siddhi sākhī gaurīśā"
+          },
+          "meaning": {
+            "en": "Whoever reads this Hanuman Chalisa attains spiritual perfection — Lord Shiva Himself is witness!"
+          }
+        },
+        {
+          "index": 42,
+          "label": {
+            "en": "Chaupai 40",
+            "te": "చౌపాఈ 40",
+            "hi": "चौपाई 40"
+          },
+          "text": {
+            "hi": "तुलसीदास सदा हरि चेरा। कीजै नाथ हृदय महँ डेरा॥",
+            "sa": "तुलसीदास सदा हरि चेरा। कीजै नाथ हृदय महँ डेरा॥",
+            "te": "తులసీదాస సదా హరి చేరా |\nకీజై నాథ హృదయ మహ డేరా ‖",
+            "en": "Tulasīdāsa sadā hari cērā |\nKījai nātha hṛdaya maha ḍērā"
+          },
+          "meaning": {
+            "en": "Tulsidas is forever a humble servant of Sri Hari; O Lord, make my heart Your eternal abode."
+          }
+        },
+        {
+          "index": 43,
+          "label": {
+            "en": "Closing Doha",
+            "te": "ముగింపు దోహా",
+            "hi": "समापन दोहा"
+          },
+          "text": {
+            "hi": "पवनतनय संकट हरन, मंगल मूरति रूप।\nराम लखन सीता सहित, हृदय बसहु सुर भूप॥",
+            "sa": "पवनतनय संकट हरन, मंगल मूरति रूप।\nराम लखन सीता सहित, हृदय बसहु सुर भूप॥",
+            "te": "పవన తనయ సంకట హరణ - మంగళ మూరతి రూప్ |\nరామ లఖన సీతా సహిత - హృదయ బసహు సురభూప్ ‖",
+            "en": "Pavana tanaya saṁkaṭa haraṇa - maṁgaḷa mūrati rūp |\nRāma lakhana sītā sahita - hṛdaya basahu surabhūp ‖"
+          },
+          "meaning": {
+            "en": "O son of the Wind, remover of sorrows, embodiment of auspiciousness — dwell in my heart forever along with Sri Rama, Lakshmana, and Sita."
+          }
+        }
+      ],
+      "tags": [
+        "hanuman",
+        "chalisa",
+        "tulsidas",
+        "sankat mochan",
+        "tuesday",
+        "saturday",
+        "rama"
+      ]
+    },
+    {
+      "id": "venkateswara-ashtottara-shatanamavali",
+      "slug": "venkateswara-ashtottara-shatanamavali",
+      "deity": "venkateswara",
+      "deityName": {
+        "en": "Venkateswara",
+        "te": "వేంకటేశ్వరుడు",
+        "hi": "वेंकटेश्वर"
+      },
+      "category": "ashtottaram",
+      "title": {
+        "en": "Sri Venkateswara Ashtottara Shatanamavali",
+        "te": "శ్రీ వేంకటేశ్వర అష్టోత్తర శతనామావళి",
+        "hi": "श्री वेंकटेश्वर अष्टोत्तर शतनामावली"
+      },
+      "subtitle": {
+        "en": "108 Sacred Names recited daily at Tirumala",
+        "te": "తిరుమలలో ప్రతిరోజూ పఠించే 108 పవిత్ర నామాలు",
+        "hi": "तिरुमला में प्रतिदिन जपे जाने वाले 108 पावन नाम"
+      },
+      "composer": {
+        "en": "Brahmanda Purana / TTD Tradition",
+        "te": "బ్రహ్మాండ పురాణం / టీటీడీ సంప్రదాయం",
+        "hi": "ब्रह्माण्ड पुराण / परंपरा"
+      },
+      "source": {
+        "name": "Telugu Wikisource (Public Domain / TTD tradition)",
+        "url": "https://te.wikisource.org/wiki/Venkateswara_swamy_ashtotram",
+        "license": "CC BY-SA / Public Domain"
+      },
+      "recommended_day": [
+        "Saturday",
+        "Wednesday"
+      ],
+      "recommended_day_label": {
+        "en": "Saturday & Wednesday",
+        "te": "శనివారం & బుధవారం",
+        "hi": "शनिवार एवं बुधवार"
+      },
+      "estimatedMinutes": 10,
+      "totalCount": 108,
+      "significance": {
+        "en": "Chanting the 108 sacred names of Lord Sri Venkateswara with Tulasi leaves or flowers invokes inner peace, prosperity, protection from obstacles, and steadiness of mind. Recited daily during Archana at the Tirumala temple, it is especially auspicious on Saturdays (Shanivaram).",
+        "te": "తులసి దళాలు లేదా పుష్పాలతో శ్రీ వేంకటేశ్వర స్వామి 108 పవిత్ర నామాలను జపించడం వల్ల మనశ్శాంతి, ఐశ్వర్యం, విఘ్న నివారణ మరియు శుభ ఫలితాలు కలుగుతాయి. తిరుమలలో ప్రతిరోజూ పఠించే ఈ అష్టోత్తరం శనివారం నాడు విశేష ఫలప్రదం.",
+        "hi": "तुलसी दल या पुष्पों से भगवान श्री वेंकटेश्वर के 108 पावन नामों का जप मानसिक शांति, समृद्धि और विघ्नों से रक्षा प्रदान करता है। शनिवार के दिन इसका पाठ विशेष शुभ माना जाता है।"
+      },
+      "verses": [
+        {
+          "index": 1,
+          "label": {
+            "en": "Name 1",
+            "te": "నామం 1",
+            "hi": "नाम 1"
+          },
+          "text": {
+            "te": "ఓం వేంకటేశాయ నమః",
+            "sa": "ओं वेंकटेशाय नमः",
+            "hi": "ओं वेंकटेशाय नमः",
+            "en": "Ōṁ vēṁkaṭēśāya namaḥ"
+          },
+          "meaning": {
+            "en": "Salutations to Lord Venkateswara, destroyer of all sins.",
+            "te": "సకల పాపాలను హరించే శ్రీ వేంకటేశ్వరునికి నమస్కారాలు."
+          }
+        },
+        {
+          "index": 2,
+          "label": {
+            "en": "Name 2",
+            "te": "నామం 2",
+            "hi": "नाम 2"
+          },
+          "text": {
+            "te": "ఓం శేషాద్రి నిలయాయ నమః",
+            "sa": "ओं शेषाद्रि निलयाय नमः",
+            "hi": "ओं शेषाद्रि निलयाय नमः",
+            "en": "Ōṁ śēṣādri nilayāya namaḥ"
+          },
+          "meaning": {
+            "en": "Salutations to the One who dwells on the sacred Sheshadri hills.",
+            "te": "పవిత్ర శేషాద్రి కొండపై నివసించే స్వామికి నమస్కారాలు."
+          }
+        },
+        {
+          "index": 3,
+          "label": {
+            "en": "Name 3",
+            "te": "నామం 3",
+            "hi": "नाम 3"
+          },
+          "text": {
+            "te": "ఓం వృషదృగ్గోచరాయ నమః",
+            "sa": "ओं वृषदृग्गोचराय नमः",
+            "hi": "ओं वृषदृग्गोचराय नमः",
+            "en": "Ōṁ vṛṣadṛggōcarāya namaḥ"
+          }
+        },
+        {
+          "index": 4,
+          "label": {
+            "en": "Name 4",
+            "te": "నామం 4",
+            "hi": "नाम 4"
+          },
+          "text": {
+            "te": "ఓం విష్ణవే నమః",
+            "sa": "ओं विष्णवे नमः",
+            "hi": "ओं विष्णवे नमः",
+            "en": "Ōṁ viṣṇavē namaḥ"
+          },
+          "meaning": {
+            "en": "Salutations to Lord Vishnu, the all-pervading Supreme.",
+            "te": "సర్వవ్యాపి అయిన శ్రీ మహావిష్ణువునకు నమస్కారాలు."
+          }
+        },
+        {
+          "index": 5,
+          "label": {
+            "en": "Name 5",
+            "te": "నామం 5",
+            "hi": "नाम 5"
+          },
+          "text": {
+            "te": "ఓం సదంజన గిరీశాయ నమః",
+            "sa": "ओं सदंजन गिरीशाय नमः",
+            "hi": "ओं सदंजन गिरीशाय नमः",
+            "en": "Ōṁ sadaṁjana girīśāya namaḥ"
+          }
+        },
+        {
+          "index": 6,
+          "label": {
+            "en": "Name 6",
+            "te": "నామం 6",
+            "hi": "नाम 6"
+          },
+          "text": {
+            "te": "ఓం వృషాద్రిపతయే నమః",
+            "sa": "ओं वृषाद्रिपतये नमः",
+            "hi": "ओं वृषाद्रिपतये नमः",
+            "en": "Ōṁ vṛṣādripatayē namaḥ"
+          }
+        },
+        {
+          "index": 7,
+          "label": {
+            "en": "Name 7",
+            "te": "నామం 7",
+            "hi": "नाम 7"
+          },
+          "text": {
+            "te": "ఓం మేరుపుత్ర గిరీశాయ నమః",
+            "sa": "ओं मेरुपुत्र गिरीशाय नमः",
+            "hi": "ओं मेरुपुत्र गिरीशाय नमः",
+            "en": "Ōṁ mēruputra girīśāya namaḥ"
+          }
+        },
+        {
+          "index": 8,
+          "label": {
+            "en": "Name 8",
+            "te": "నామం 8",
+            "hi": "नाम 8"
+          },
+          "text": {
+            "te": "ఓం సరస్స్వామితటీజుషే నమః",
+            "sa": "ओं सरस्स्वामितटीजुषे नमः",
+            "hi": "ओं सरस्स्वामितटीजुषे नमः",
+            "en": "Ōṁ sarassvāmitaṭījuṣē namaḥ"
+          }
+        },
+        {
+          "index": 9,
+          "label": {
+            "en": "Name 9",
+            "te": "నామం 9",
+            "hi": "नाम 9"
+          },
+          "text": {
+            "te": "ఓం కుమారాకల్పసేవ్యాయ నమః",
+            "sa": "ओं कुमाराकल्पसेव्याय नमः",
+            "hi": "ओं कुमाराकल्पसेव्याय नमः",
+            "en": "Ōṁ kumārākalpasēvyāya namaḥ"
+          }
+        },
+        {
+          "index": 10,
+          "label": {
+            "en": "Name 10",
+            "te": "నామం 10",
+            "hi": "नाम 10"
+          },
+          "text": {
+            "te": "ఓం వజ్రదృగ్విషయాయ నమః",
+            "sa": "ओं वज्रदृग्विषयाय नमः",
+            "hi": "ओं वज्रदृग्विषयाय नमः",
+            "en": "Ōṁ vajradṛgviṣayāya namaḥ"
+          }
+        },
+        {
+          "index": 11,
+          "label": {
+            "en": "Name 11",
+            "te": "నామం 11",
+            "hi": "नाम 11"
+          },
+          "text": {
+            "te": "ఓం సువర్చలాసుతన్యస్తసైనాపత్యభరాయ నమః",
+            "sa": "ओं सुवर्चलासुतन्यस्तसैनापत्यभराय नमः",
+            "hi": "ओं सुवर्चलासुतन्यस्तसैनापत्यभराय नमः",
+            "en": "Ōṁ suvarcalāsutanyastasaināpatyabharāya namaḥ"
+          }
+        },
+        {
+          "index": 12,
+          "label": {
+            "en": "Name 12",
+            "te": "నామం 12",
+            "hi": "नाम 12"
+          },
+          "text": {
+            "te": "ఓం రామాయ నమః",
+            "sa": "ओं रामाय नमः",
+            "hi": "ओं रामाय नमः",
+            "en": "Ōṁ rāmāya namaḥ"
+          },
+          "meaning": {
+            "en": "Salutations to Sri Rama, embodiment of Dharma.",
+            "te": "ధర్మ స్వరూపుడైన శ్రీరామచంద్రునికి నమస్కారాలు."
+          }
+        },
+        {
+          "index": 13,
+          "label": {
+            "en": "Name 13",
+            "te": "నామం 13",
+            "hi": "नाम 13"
+          },
+          "text": {
+            "te": "ఓం పద్మనాభాయ నమః",
+            "sa": "ओं पद्मनाभाय नमः",
+            "hi": "ओं पद्मनाभाय नमः",
+            "en": "Ōṁ padmanābhāya namaḥ"
+          },
+          "meaning": {
+            "en": "Salutations to Padmanabha, from whose navel the cosmic lotus rises.",
+            "te": "నాభియందు పద్మము కలిగిన పద్మనాభునికి నమస్కారాలు."
+          }
+        },
+        {
+          "index": 14,
+          "label": {
+            "en": "Name 14",
+            "te": "నామం 14",
+            "hi": "नाम 14"
+          },
+          "text": {
+            "te": "ఓం సదావాయుస్తుతాయ నమః",
+            "sa": "ओं सदावायुस्तुताय नमः",
+            "hi": "ओं सदावायुस्तुताय नमः",
+            "en": "Ōṁ sadāvāyustutāya namaḥ"
+          }
+        },
+        {
+          "index": 15,
+          "label": {
+            "en": "Name 15",
+            "te": "నామం 15",
+            "hi": "नाम 15"
+          },
+          "text": {
+            "te": "ఓం త్యక్తవైకుంఠలోకాయ నమః",
+            "sa": "ओं त्यक्तवैकुंठलोकाय नमः",
+            "hi": "ओं त्यक्तवैकुंठलोकाय नमः",
+            "en": "Ōṁ tyaktavaikuṁṭhalōkāya namaḥ"
+          }
+        },
+        {
+          "index": 16,
+          "label": {
+            "en": "Name 16",
+            "te": "నామం 16",
+            "hi": "नाम 16"
+          },
+          "text": {
+            "te": "ఓం గిరికుంజవిహారిణే నమః",
+            "sa": "ओं गिरिकुंजविहारिणे नमः",
+            "hi": "ओं गिरिकुंजविहारिणे नमः",
+            "en": "Ōṁ girikuṁjavihāriṇē namaḥ"
+          }
+        },
+        {
+          "index": 17,
+          "label": {
+            "en": "Name 17",
+            "te": "నామం 17",
+            "hi": "नाम 17"
+          },
+          "text": {
+            "te": "ఓం హరిచందనగోత్రేంద్ర స్వామినే నమః",
+            "sa": "ओं हरिचंदनगोत्रेंद्र स्वामिने नमः",
+            "hi": "ओं हरिचंदनगोत्रेंद्र स्वामिने नमः",
+            "en": "Ōṁ haricaṁdanagōtrēṁdra svāminē namaḥ"
+          }
+        },
+        {
+          "index": 18,
+          "label": {
+            "en": "Name 18",
+            "te": "నామం 18",
+            "hi": "नाम 18"
+          },
+          "text": {
+            "te": "ఓం శంఖరాజన్య నేత్రాబ్జవిషయాయ నమః",
+            "sa": "ओं शंखराजन्य नेत्राब्जविषयाय नमः",
+            "hi": "ओं शंखराजन्य नेत्राब्जविषयाय नमः",
+            "en": "Ōṁ śaṁkharājanya nētrābjaviṣayāya namaḥ"
+          }
+        },
+        {
+          "index": 19,
+          "label": {
+            "en": "Name 19",
+            "te": "నామం 19",
+            "hi": "नाम 19"
+          },
+          "text": {
+            "te": "ఓం వనూపరిచరిత్రాత్రే నమః",
+            "sa": "ओं वनूपरिचरित्रात्रे नमः",
+            "hi": "ओं वनूपरिचरित्रात्रे नमः",
+            "en": "Ōṁ vanūparicaritrātrē namaḥ"
+          }
+        },
+        {
+          "index": 20,
+          "label": {
+            "en": "Name 20",
+            "te": "నామం 20",
+            "hi": "नाम 20"
+          },
+          "text": {
+            "te": "ఓం కృష్ణాయ నమః",
+            "sa": "ओं कृष्णाय नमः",
+            "hi": "ओं कृष्णाय नमः",
+            "en": "Ōṁ kṛṣṇāya namaḥ"
+          },
+          "meaning": {
+            "en": "Salutations to Lord Krishna, the Supreme teacher of the Gita.",
+            "te": "గీతాచార్యుడైన శ్రీకృష్ణునికి నమస్కారాలు."
+          }
+        },
+        {
+          "index": 21,
+          "label": {
+            "en": "Name 21",
+            "te": "నామం 21",
+            "hi": "नाम 21"
+          },
+          "text": {
+            "te": "ఓం అబ్ధికన్యాపరిష్వక్తవక్షసే నమః",
+            "sa": "ओं अब्धिकन्यापरिष्वक्तवक्षसे नमः",
+            "hi": "ओं अब्धिकन्यापरिष्वक्तवक्षसे नमः",
+            "en": "Ōṁ abdhikanyāpariṣvaktavakṣasē namaḥ"
+          }
+        },
+        {
+          "index": 22,
+          "label": {
+            "en": "Name 22",
+            "te": "నామం 22",
+            "hi": "नाम 22"
+          },
+          "text": {
+            "te": "ఓం వేంకటాయ నమః",
+            "sa": "ओं वेंकटाय नमः",
+            "hi": "ओं वेंकटाय नमः",
+            "en": "Ōṁ vēṁkaṭāya namaḥ"
+          }
+        },
+        {
+          "index": 23,
+          "label": {
+            "en": "Name 23",
+            "te": "నామం 23",
+            "hi": "नाम 23"
+          },
+          "text": {
+            "te": "ఓం సనకాదిమహాయోగి పూజితాయ నమః",
+            "sa": "ओं सनकादिमहायोगि पूजिताय नमः",
+            "hi": "ओं सनकादिमहायोगि पूजिताय नमः",
+            "en": "Ōṁ sanakādimahāyōgi pūjitāya namaḥ"
+          }
+        },
+        {
+          "index": 24,
+          "label": {
+            "en": "Name 24",
+            "te": "నామం 24",
+            "hi": "नाम 24"
+          },
+          "text": {
+            "te": "ఓం దేవజిత్ ప్రముఖానంతదైత్య సంఘప్రణాశినే నమః",
+            "sa": "ओं देवजित् प्रमुखानंतदैत्य संघप्रणाशिने नमः",
+            "hi": "ओं देवजित् प्रमुखानंतदैत्य संघप्रणाशिने नमः",
+            "en": "Ōṁ dēvajit pramukhānaṁtadaitya saṁghapraṇāśinē namaḥ"
+          }
+        },
+        {
+          "index": 25,
+          "label": {
+            "en": "Name 25",
+            "te": "నామం 25",
+            "hi": "नाम 25"
+          },
+          "text": {
+            "te": "ఓం శ్వేతద్వీపలసన్ముక్తపూజితాంఘ్రియుగాయ నమః",
+            "sa": "ओं श्वेतद्वीपलसन्मुक्तपूजितांघ्रियुगाय नमः",
+            "hi": "ओं श्वेतद्वीपलसन्मुक्तपूजितांघ्रियुगाय नमः",
+            "en": "Ōṁ śvētadvīpalasanmuktapūjitāṁghriyugāya namaḥ"
+          }
+        },
+        {
+          "index": 26,
+          "label": {
+            "en": "Name 26",
+            "te": "నామం 26",
+            "hi": "नाम 26"
+          },
+          "text": {
+            "te": "ఓం శేషపర్వతరూపత్వ ప్రకాశనపరాయ నమః",
+            "sa": "ओं शेषपर्वतरूपत्व प्रकाशनपराय नमः",
+            "hi": "ओं शेषपर्वतरूपत्व प्रकाशनपराय नमः",
+            "en": "Ōṁ śēṣaparvatarūpatva prakāśanaparāya namaḥ"
+          }
+        },
+        {
+          "index": 27,
+          "label": {
+            "en": "Name 27",
+            "te": "నామం 27",
+            "hi": "नाम 27"
+          },
+          "text": {
+            "te": "ఓం సానుస్థాపిత తార్క్ష్యాయ నమః",
+            "sa": "ओं सानुस्थापित तार्क्ष्याय नमः",
+            "hi": "ओं सानुस्थापित तार्क्ष्याय नमः",
+            "en": "Ōṁ sānusthāpita tārkṣyāya namaḥ"
+          }
+        },
+        {
+          "index": 28,
+          "label": {
+            "en": "Name 28",
+            "te": "నామం 28",
+            "hi": "नाम 28"
+          },
+          "text": {
+            "te": "ఓం తార్క్ష్యాచలనివాసినే నమః",
+            "sa": "ओं तार्क्ष्याचलनिवासिने नमः",
+            "hi": "ओं तार्क्ष्याचलनिवासिने नमः",
+            "en": "Ōṁ tārkṣyācalanivāsinē namaḥ"
+          }
+        },
+        {
+          "index": 29,
+          "label": {
+            "en": "Name 29",
+            "te": "నామం 29",
+            "hi": "नाम 29"
+          },
+          "text": {
+            "te": "ఓం మాయాగూఢవిమానాయ నమః",
+            "sa": "ओं मायागूढविमानाय नमः",
+            "hi": "ओं मायागूढविमानाय नमः",
+            "en": "Ōṁ māyāgūḍhavimānāya namaḥ"
+          }
+        },
+        {
+          "index": 30,
+          "label": {
+            "en": "Name 30",
+            "te": "నామం 30",
+            "hi": "नाम 30"
+          },
+          "text": {
+            "te": "ఓం గరుడస్కంధవాసినే నమః",
+            "sa": "ओं गरुडस्कंधवासिने नमः",
+            "hi": "ओं गरुडस्कंधवासिने नमः",
+            "en": "Ōṁ garuḍaskaṁdhavāsinē namaḥ"
+          }
+        },
+        {
+          "index": 31,
+          "label": {
+            "en": "Name 31",
+            "te": "నామం 31",
+            "hi": "नाम 31"
+          },
+          "text": {
+            "te": "ఓం అనంతశిరసే నమః",
+            "sa": "ओं अनंतशिरसे नमः",
+            "hi": "ओं अनंतशिरसे नमः",
+            "en": "Ōṁ anaṁtaśirasē namaḥ"
+          }
+        },
+        {
+          "index": 32,
+          "label": {
+            "en": "Name 32",
+            "te": "నామం 32",
+            "hi": "नाम 32"
+          },
+          "text": {
+            "te": "ఓం అనంతాక్షాయ నమః",
+            "sa": "ओं अनंताक्षाय नमः",
+            "hi": "ओं अनंताक्षाय नमः",
+            "en": "Ōṁ anaṁtākṣāya namaḥ"
+          }
+        },
+        {
+          "index": 33,
+          "label": {
+            "en": "Name 33",
+            "te": "నామం 33",
+            "hi": "नाम 33"
+          },
+          "text": {
+            "te": "ఓం అనంతచరణాయ నమః",
+            "sa": "ओं अनंतचरणाय नमः",
+            "hi": "ओं अनंतचरणाय नमः",
+            "en": "Ōṁ anaṁtacaraṇāya namaḥ"
+          }
+        },
+        {
+          "index": 34,
+          "label": {
+            "en": "Name 34",
+            "te": "నామం 34",
+            "hi": "नाम 34"
+          },
+          "text": {
+            "te": "ఓం శ్రీశైలనిలయాయ నమః",
+            "sa": "ओं श्रीशैलनिलयाय नमः",
+            "hi": "ओं श्रीशैलनिलयाय नमः",
+            "en": "Ōṁ śrīśailanilayāya namaḥ"
+          }
+        },
+        {
+          "index": 35,
+          "label": {
+            "en": "Name 35",
+            "te": "నామం 35",
+            "hi": "नाम 35"
+          },
+          "text": {
+            "te": "ఓం దామోదరాయ నమః",
+            "sa": "ओं दामोदराय नमः",
+            "hi": "ओं दामोदराय नमः",
+            "en": "Ōṁ dāmōdarāya namaḥ"
+          },
+          "meaning": {
+            "en": "Salutations to Damodara, bound by devotion and love.",
+            "te": "భక్తితో కట్టివేయబడిన దామోదరునికి నమస్కారాలు."
+          }
+        },
+        {
+          "index": 36,
+          "label": {
+            "en": "Name 36",
+            "te": "నామం 36",
+            "hi": "नाम 36"
+          },
+          "text": {
+            "te": "ఓం నీలమేఘనిభాయ నమః",
+            "sa": "ओं नीलमेघनिभाय नमः",
+            "hi": "ओं नीलमेघनिभाय नमः",
+            "en": "Ōṁ nīlamēghanibhāya namaḥ"
+          }
+        },
+        {
+          "index": 37,
+          "label": {
+            "en": "Name 37",
+            "te": "నామం 37",
+            "hi": "नाम 37"
+          },
+          "text": {
+            "te": "ఓం బ్రహ్మాదిదేవదుర్దర్శవిశ్వరూపాయ నమః",
+            "sa": "ओं ब्रह्मादिदेवदुर्दर्शविश्वरूपाय नमः",
+            "hi": "ओं ब्रह्मादिदेवदुर्दर्शविश्वरूपाय नमः",
+            "en": "Ōṁ brahmādidēvadurdarśaviśvarūpāya namaḥ"
+          }
+        },
+        {
+          "index": 38,
+          "label": {
+            "en": "Name 38",
+            "te": "నామం 38",
+            "hi": "नाम 38"
+          },
+          "text": {
+            "te": "ఓం వైకుంఠాగత సద్ధేమవిమానాంతర్గతాయ నమః",
+            "sa": "ओं वैकुंठागत सद्धेमविमानांतर्गताय नमः",
+            "hi": "ओं वैकुंठागत सद्धेमविमानांतर्गताय नमः",
+            "en": "Ōṁ vaikuṁṭhāgata saddhēmavimānāṁtargatāya namaḥ"
+          }
+        },
+        {
+          "index": 39,
+          "label": {
+            "en": "Name 39",
+            "te": "నామం 39",
+            "hi": "नाम 39"
+          },
+          "text": {
+            "te": "ఓం అగస్త్యాభ్యర్థితానీతా శేషజనదృగ్గోచరాయ నమః",
+            "sa": "ओं अगस्त्याभ्यर्थितानीता शेषजनदृग्गोचराय नमः",
+            "hi": "ओं अगस्त्याभ्यर्थितानीता शेषजनदृग्गोचराय नमः",
+            "en": "Ōṁ agastyābhyarthitānītā śēṣajanadṛggōcarāya namaḥ"
+          }
+        },
+        {
+          "index": 40,
+          "label": {
+            "en": "Name 40",
+            "te": "నామం 40",
+            "hi": "नाम 40"
+          },
+          "text": {
+            "te": "ఓం వాసుదేవాయ నమః",
+            "sa": "ओं वासुदेवाय नमः",
+            "hi": "ओं वासुदेवाय नमः",
+            "en": "Ōṁ vāsudēvāya namaḥ"
+          },
+          "meaning": {
+            "en": "Salutations to Vasudeva, indweller of all beings.",
+            "te": "సర్వ ప్రాణులలో వసించే వాసుదేవునికి నమస్కారాలు."
+          }
+        },
+        {
+          "index": 41,
+          "label": {
+            "en": "Name 41",
+            "te": "నామం 41",
+            "hi": "नाम 41"
+          },
+          "text": {
+            "te": "ఓం హరయే నమః",
+            "sa": "ओं हरये नमः",
+            "hi": "ओं हरये नमः",
+            "en": "Ōṁ harayē namaḥ"
+          },
+          "meaning": {
+            "en": "Salutations to Hari, who removes ignorance and suffering.",
+            "te": "దుఃఖమును, అజ్ఞానమును హరించే హరికి నమస్కారాలు."
+          }
+        },
+        {
+          "index": 42,
+          "label": {
+            "en": "Name 42",
+            "te": "నామం 42",
+            "hi": "नाम 42"
+          },
+          "text": {
+            "te": "ఓం తీర్థపంచకవాసినే నమః",
+            "sa": "ओं तीर्थपंचकवासिने नमः",
+            "hi": "ओं तीर्थपंचकवासिने नमः",
+            "en": "Ōṁ tīrthapaṁcakavāsinē namaḥ"
+          }
+        },
+        {
+          "index": 43,
+          "label": {
+            "en": "Name 43",
+            "te": "నామం 43",
+            "hi": "नाम 43"
+          },
+          "text": {
+            "te": "ఓం వామదేవప్రియాయ నమః",
+            "sa": "ओं वामदेवप्रियाय नमः",
+            "hi": "ओं वामदेवप्रियाय नमः",
+            "en": "Ōṁ vāmadēvapriyāya namaḥ"
+          }
+        },
+        {
+          "index": 44,
+          "label": {
+            "en": "Name 44",
+            "te": "నామం 44",
+            "hi": "नाम 44"
+          },
+          "text": {
+            "te": "ఓం జనకేష్టప్రదాయ నమః",
+            "sa": "ओं जनकेष्टप्रदाय नमः",
+            "hi": "ओं जनकेष्टप्रदाय नमः",
+            "en": "Ōṁ janakēṣṭapradāya namaḥ"
+          }
+        },
+        {
+          "index": 45,
+          "label": {
+            "en": "Name 45",
+            "te": "నామం 45",
+            "hi": "नाम 45"
+          },
+          "text": {
+            "te": "ఓం మార్కండేయమహాతీర్థజాతపుణ్యప్రదాయ నమః",
+            "sa": "ओं मार्कंडेयमहातीर्थजातपुण्यप्रदाय नमः",
+            "hi": "ओं मार्कंडेयमहातीर्थजातपुण्यप्रदाय नमः",
+            "en": "Ōṁ mārkaṁḍēyamahātīrthajātapuṇyapradāya namaḥ"
+          }
+        },
+        {
+          "index": 46,
+          "label": {
+            "en": "Name 46",
+            "te": "నామం 46",
+            "hi": "नाम 46"
+          },
+          "text": {
+            "te": "ఓం వాక్పతిబ్రహ్మదాత్రే నమః",
+            "sa": "ओं वाक्पतिब्रह्मदात्रे नमः",
+            "hi": "ओं वाक्पतिब्रह्मदात्रे नमः",
+            "en": "Ōṁ vākpatibrahmadātrē namaḥ"
+          }
+        },
+        {
+          "index": 47,
+          "label": {
+            "en": "Name 47",
+            "te": "నామం 47",
+            "hi": "नाम 47"
+          },
+          "text": {
+            "te": "ఓం చంద్రలావణ్యదాయినే నమః",
+            "sa": "ओं चंद्रलावण्यदायिने नमः",
+            "hi": "ओं चंद्रलावण्यदायिने नमः",
+            "en": "Ōṁ caṁdralāvaṇyadāyinē namaḥ"
+          }
+        },
+        {
+          "index": 48,
+          "label": {
+            "en": "Name 48",
+            "te": "నామం 48",
+            "hi": "नाम 48"
+          },
+          "text": {
+            "te": "ఓం నారాయణనగేశాయ నమః",
+            "sa": "ओं नारायणनगेशाय नमः",
+            "hi": "ओं नारायणनगेशाय नमः",
+            "en": "Ōṁ nārāyaṇanagēśāya namaḥ"
+          }
+        },
+        {
+          "index": 49,
+          "label": {
+            "en": "Name 49",
+            "te": "నామం 49",
+            "hi": "नाम 49"
+          },
+          "text": {
+            "te": "ఓం బ్రహ్మక్లుప్తోత్సవాయ నమః",
+            "sa": "ओं ब्रह्मक्लुप्तोत्सवाय नमः",
+            "hi": "ओं ब्रह्मक्लुप्तोत्सवाय नमः",
+            "en": "Ōṁ brahmakluptōtsavāya namaḥ"
+          }
+        },
+        {
+          "index": 50,
+          "label": {
+            "en": "Name 50",
+            "te": "నామం 50",
+            "hi": "नाम 50"
+          },
+          "text": {
+            "te": "ఓం శంఖచక్రవరానమ్రలసత్ కరతలాయ నమః",
+            "sa": "ओं शंखचक्रवरानम्रलसत् करतलाय नमः",
+            "hi": "ओं शंखचक्रवरानम्रलसत् करतलाय नमः",
+            "en": "Ōṁ śaṁkhacakravarānamralasat karatalāya namaḥ"
+          }
+        },
+        {
+          "index": 51,
+          "label": {
+            "en": "Name 51",
+            "te": "నామం 51",
+            "hi": "नाम 51"
+          },
+          "text": {
+            "te": "ఓం ద్రవన్మృగమదాసక్తవిగ్రహాయ నమః",
+            "sa": "ओं द्रवन्मृगमदासक्तविग्रहाय नमः",
+            "hi": "ओं द्रवन्मृगमदासक्तविग्रहाय नमः",
+            "en": "Ōṁ dravanmṛgamadāsaktavigrahāya namaḥ"
+          }
+        },
+        {
+          "index": 52,
+          "label": {
+            "en": "Name 52",
+            "te": "నామం 52",
+            "hi": "नाम 52"
+          },
+          "text": {
+            "te": "ఓం కేశవాయ నమః",
+            "sa": "ओं केशवाय नमः",
+            "hi": "ओं केशवाय नमः",
+            "en": "Ōṁ kēśavāya namaḥ"
+          },
+          "meaning": {
+            "en": "Salutations to Keshava, Lord of Brahma and Shiva.",
+            "te": "బ్రహ్మ, శివులకు అధిపతి అయిన కేశవునికి నమస్కారాలు."
+          }
+        },
+        {
+          "index": 53,
+          "label": {
+            "en": "Name 53",
+            "te": "నామం 53",
+            "hi": "नाम 53"
+          },
+          "text": {
+            "te": "ఓం నిత్యయవ్వనమూర్తయే నమః",
+            "sa": "ओं नित्ययव्वनमूर्तये नमः",
+            "hi": "ओं नित्ययव्वनमूर्तये नमः",
+            "en": "Ōṁ nityayavvanamūrtayē namaḥ"
+          }
+        },
+        {
+          "index": 54,
+          "label": {
+            "en": "Name 54",
+            "te": "నామం 54",
+            "hi": "नाम 54"
+          },
+          "text": {
+            "te": "ఓం అర్థితార్థప్రదాత్రే నమః",
+            "sa": "ओं अर्थितार्थप्रदात्रे नमः",
+            "hi": "ओं अर्थितार्थप्रदात्रे नमः",
+            "en": "Ōṁ arthitārthapradātrē namaḥ"
+          }
+        },
+        {
+          "index": 55,
+          "label": {
+            "en": "Name 55",
+            "te": "నామం 55",
+            "hi": "नाम 55"
+          },
+          "text": {
+            "te": "ఓం విశ్వతీర్థాఘహారిణే నమః",
+            "sa": "ओं विश्वतीर्थाघहारिणे नमः",
+            "hi": "ओं विश्वतीर्थाघहारिणे नमः",
+            "en": "Ōṁ viśvatīrthāghahāriṇē namaḥ"
+          }
+        },
+        {
+          "index": 56,
+          "label": {
+            "en": "Name 56",
+            "te": "నామం 56",
+            "hi": "नाम 56"
+          },
+          "text": {
+            "te": "ఓం తీర్థస్వామి సరస్స్నాత జనాభీష్టప్రదాయినే నమః",
+            "sa": "ओं तीर्थस्वामि सरस्स्नात जनाभीष्टप्रदायिने नमः",
+            "hi": "ओं तीर्थस्वामि सरस्स्नात जनाभीष्टप्रदायिने नमः",
+            "en": "Ōṁ tīrthasvāmi sarassnāta janābhīṣṭapradāyinē namaḥ"
+          }
+        },
+        {
+          "index": 57,
+          "label": {
+            "en": "Name 57",
+            "te": "నామం 57",
+            "hi": "नाम 57"
+          },
+          "text": {
+            "te": "ఓం కుమారధారికావాసస్కందాభీష్టప్రదాయ నమః",
+            "sa": "ओं कुमारधारिकावासस्कंदाभीष्टप्रदाय नमः",
+            "hi": "ओं कुमारधारिकावासस्कंदाभीष्टप्रदाय नमः",
+            "en": "Ōṁ kumāradhārikāvāsaskaṁdābhīṣṭapradāya namaḥ"
+          }
+        },
+        {
+          "index": 58,
+          "label": {
+            "en": "Name 58",
+            "te": "నామం 58",
+            "hi": "नाम 58"
+          },
+          "text": {
+            "te": "ఓం జానుదఘ్నసముద్భూతపోత్రిణే నమః",
+            "sa": "ओं जानुदघ्नसमुद्भूतपोत्रिणे नमः",
+            "hi": "ओं जानुदघ्नसमुद्भूतपोत्रिणे नमः",
+            "en": "Ōṁ jānudaghnasamudbhūtapōtriṇē namaḥ"
+          }
+        },
+        {
+          "index": 59,
+          "label": {
+            "en": "Name 59",
+            "te": "నామం 59",
+            "hi": "नाम 59"
+          },
+          "text": {
+            "te": "ఓం కూర్మమూర్తయే నమః",
+            "sa": "ओं कूर्ममूर्तये नमः",
+            "hi": "ओं कूर्ममूर्तये नमः",
+            "en": "Ōṁ kūrmamūrtayē namaḥ"
+          }
+        },
+        {
+          "index": 60,
+          "label": {
+            "en": "Name 60",
+            "te": "నామం 60",
+            "hi": "नाम 60"
+          },
+          "text": {
+            "te": "ఓం కిన్నరద్వంద్వశాపాంతప్రదాత్రే నమః",
+            "sa": "ओं किन्नरद्वंद्वशापांतप्रदात्रे नमः",
+            "hi": "ओं किन्नरद्वंद्वशापांतप्रदात्रे नमः",
+            "en": "Ōṁ kinnaradvaṁdvaśāpāṁtapradātrē namaḥ"
+          }
+        },
+        {
+          "index": 61,
+          "label": {
+            "en": "Name 61",
+            "te": "నామం 61",
+            "hi": "नाम 61"
+          },
+          "text": {
+            "te": "ఓం విభవే నమః",
+            "sa": "ओं विभवे नमः",
+            "hi": "ओं विभवे नमः",
+            "en": "Ōṁ vibhavē namaḥ"
+          }
+        },
+        {
+          "index": 62,
+          "label": {
+            "en": "Name 62",
+            "te": "నామం 62",
+            "hi": "नाम 62"
+          },
+          "text": {
+            "te": "ఓం వైఖాసనమునిశ్రేష్ఠపూజితాయ నమః",
+            "sa": "ओं वैखासनमुनिश्रेष्ठपूजिताय नमः",
+            "hi": "ओं वैखासनमुनिश्रेष्ठपूजिताय नमः",
+            "en": "Ōṁ vaikhāsanamuniśrēṣṭhapūjitāya namaḥ"
+          }
+        },
+        {
+          "index": 63,
+          "label": {
+            "en": "Name 63",
+            "te": "నామం 63",
+            "hi": "नाम 63"
+          },
+          "text": {
+            "te": "ఓం సింహాచలనివాసాయ నమః",
+            "sa": "ओं सिंहाचलनिवासाय नमः",
+            "hi": "ओं सिंहाचलनिवासाय नमः",
+            "en": "Ōṁ siṁhācalanivāsāya namaḥ"
+          }
+        },
+        {
+          "index": 64,
+          "label": {
+            "en": "Name 64",
+            "te": "నామం 64",
+            "hi": "नाम 64"
+          },
+          "text": {
+            "te": "ఓం శ్రీమన్నారాయణాయ నమః",
+            "sa": "ओं श्रीमन्नारायणाय नमः",
+            "hi": "ओं श्रीमन्नारायणाय नमः",
+            "en": "Ōṁ śrīmannārāyaṇāya namaḥ"
+          },
+          "meaning": {
+            "en": "Salutations to Sriman Narayana, eternal refuge of all souls.",
+            "te": "సకల జీవులకు శరణ్యమైన శ్రీమన్నారాయణునికి నమస్కారాలు."
+          }
+        },
+        {
+          "index": 65,
+          "label": {
+            "en": "Name 65",
+            "te": "నామం 65",
+            "hi": "नाम 65"
+          },
+          "text": {
+            "te": "ఓం సద్భక్తనీలకంఠార్చ్యనృసింహాయ నమః",
+            "sa": "ओं सद्भक्तनीलकंठार्च्यनृसिंहाय नमः",
+            "hi": "ओं सद्भक्तनीलकंठार्च्यनृसिंहाय नमः",
+            "en": "Ōṁ sadbhaktanīlakaṁṭhārcyanṛsiṁhāya namaḥ"
+          }
+        },
+        {
+          "index": 66,
+          "label": {
+            "en": "Name 66",
+            "te": "నామం 66",
+            "hi": "नाम 66"
+          },
+          "text": {
+            "te": "ఓం కుముదాక్షగణ శ్రేష్ఠసైనాపత్యప్రదాయ నమః",
+            "sa": "ओं कुमुदाक्षगण श्रेष्ठसैनापत्यप्रदाय नमः",
+            "hi": "ओं कुमुदाक्षगण श्रेष्ठसैनापत्यप्रदाय नमः",
+            "en": "Ōṁ kumudākṣagaṇa śrēṣṭhasaināpatyapradāya namaḥ"
+          }
+        },
+        {
+          "index": 67,
+          "label": {
+            "en": "Name 67",
+            "te": "నామం 67",
+            "hi": "नाम 67"
+          },
+          "text": {
+            "te": "ఓం దుర్మేధఃప్రాణహర్త్రే నమః",
+            "sa": "ओं दुर्मेधःप्राणहर्त्रे नमः",
+            "hi": "ओं दुर्मेधःप्राणहर्त्रे नमः",
+            "en": "Ōṁ durmēdhaḥprāṇahartrē namaḥ"
+          }
+        },
+        {
+          "index": 68,
+          "label": {
+            "en": "Name 68",
+            "te": "నామం 68",
+            "hi": "नाम 68"
+          },
+          "text": {
+            "te": "ఓం శ్రీధరాయ నమః",
+            "sa": "ओं श्रीधराय नमः",
+            "hi": "ओं श्रीधराय नमः",
+            "en": "Ōṁ śrīdharāya namaḥ"
+          },
+          "meaning": {
+            "en": "Salutations to Sridhara, bearer of Goddess Sri Lakshmi.",
+            "te": "శ్రీ లక్ష్మీదేవిని వక్షస్థలంపై ధరించిన శ్రీధరునికి నమస్కారాలు."
+          }
+        },
+        {
+          "index": 69,
+          "label": {
+            "en": "Name 69",
+            "te": "నామం 69",
+            "hi": "नाम 69"
+          },
+          "text": {
+            "te": "ఓం క్షత్రియాంతకరామాయ నమః",
+            "sa": "ओं क्षत्रियांतकरामाय नमः",
+            "hi": "ओं क्षत्रियांतकरामाय नमः",
+            "en": "Ōṁ kṣatriyāṁtakarāmāya namaḥ"
+          }
+        },
+        {
+          "index": 70,
+          "label": {
+            "en": "Name 70",
+            "te": "నామం 70",
+            "hi": "नाम 70"
+          },
+          "text": {
+            "te": "ఓం మత్స్యరూపాయ నమః",
+            "sa": "ओं मत्स्यरूपाय नमः",
+            "hi": "ओं मत्स्यरूपाय नमः",
+            "en": "Ōṁ matsyarūpāya namaḥ"
+          }
+        },
+        {
+          "index": 71,
+          "label": {
+            "en": "Name 71",
+            "te": "నామం 71",
+            "hi": "नाम 71"
+          },
+          "text": {
+            "te": "ఓం పాండవారిప్రహర్త్రే నమః",
+            "sa": "ओं पांडवारिप्रहर्त्रे नमः",
+            "hi": "ओं पांडवारिप्रहर्त्रे नमः",
+            "en": "Ōṁ pāṁḍavāriprahartrē namaḥ"
+          }
+        },
+        {
+          "index": 72,
+          "label": {
+            "en": "Name 72",
+            "te": "నామం 72",
+            "hi": "नाम 72"
+          },
+          "text": {
+            "te": "ఓం శ్రీకరాయ నమః",
+            "sa": "ओं श्रीकराय नमः",
+            "hi": "ओं श्रीकराय नमः",
+            "en": "Ōṁ śrīkarāya namaḥ"
+          }
+        },
+        {
+          "index": 73,
+          "label": {
+            "en": "Name 73",
+            "te": "నామం 73",
+            "hi": "नाम 73"
+          },
+          "text": {
+            "te": "ఓం ఉపత్యకాప్రదేశస్థశంకరధ్యాతమూర్తయే నమః",
+            "sa": "ओं उपत्यकाप्रदेशस्थशंकरध्यातमूर्तये नमः",
+            "hi": "ओं उपत्यकाप्रदेशस्थशंकरध्यातमूर्तये नमः",
+            "en": "Ōṁ upatyakāpradēśasthaśaṁkaradhyātamūrtayē namaḥ"
+          }
+        },
+        {
+          "index": 74,
+          "label": {
+            "en": "Name 74",
+            "te": "నామం 74",
+            "hi": "नाम 74"
+          },
+          "text": {
+            "te": "ఓం రుక్మాబ్జసరసీకూల లక్ష్మీకృత తపస్వినే నమః",
+            "sa": "ओं रुक्माब्जसरसीकूल लक्ष्मीकृत तपस्विने नमः",
+            "hi": "ओं रुक्माब्जसरसीकूल लक्ष्मीकृत तपस्विने नमः",
+            "en": "Ōṁ rukmābjasarasīkūla lakṣmīkṛta tapasvinē namaḥ"
+          }
+        },
+        {
+          "index": 75,
+          "label": {
+            "en": "Name 75",
+            "te": "నామం 75",
+            "hi": "नाम 75"
+          },
+          "text": {
+            "te": "ఓం లసల్లక్ష్మీకరాంభోజదత్తకల్హారకప్రియాయ నమః",
+            "sa": "ओं लसल्लक्ष्मीकरांभोजदत्तकल्हारकप्रियाय नमः",
+            "hi": "ओं लसल्लक्ष्मीकरांभोजदत्तकल्हारकप्रियाय नमः",
+            "en": "Ōṁ lasallakṣmīkarāṁbhōjadattakalhārakapriyāya namaḥ"
+          }
+        },
+        {
+          "index": 76,
+          "label": {
+            "en": "Name 76",
+            "te": "నామం 76",
+            "hi": "नाम 76"
+          },
+          "text": {
+            "te": "ఓం సాలగ్రామనివాసాయ నమః",
+            "sa": "ओं सालग्रामनिवासाय नमः",
+            "hi": "ओं सालग्रामनिवासाय नमः",
+            "en": "Ōṁ sālagrāmanivāsāya namaḥ"
+          }
+        },
+        {
+          "index": 77,
+          "label": {
+            "en": "Name 77",
+            "te": "నామం 77",
+            "hi": "नाम 77"
+          },
+          "text": {
+            "te": "ఓం శుకదృగ్గోచరాయ నమః",
+            "sa": "ओं शुकदृग्गोचराय नमः",
+            "hi": "ओं शुकदृग्गोचराय नमः",
+            "en": "Ōṁ śukadṛggōcarāya namaḥ"
+          }
+        },
+        {
+          "index": 78,
+          "label": {
+            "en": "Name 78",
+            "te": "నామం 78",
+            "hi": "नाम 78"
+          },
+          "text": {
+            "te": "ఓం నారాయణార్థితాశేషజనదృగ్విషయాయ నమః",
+            "sa": "ओं नारायणार्थिताशेषजनदृग्विषयाय नमः",
+            "hi": "ओं नारायणार्थिताशेषजनदृग्विषयाय नमः",
+            "en": "Ōṁ nārāyaṇārthitāśēṣajanadṛgviṣayāya namaḥ"
+          }
+        },
+        {
+          "index": 79,
+          "label": {
+            "en": "Name 79",
+            "te": "నామం 79",
+            "hi": "नाम 79"
+          },
+          "text": {
+            "te": "ఓం మృగయారసికాయ నమః",
+            "sa": "ओं मृगयारसिकाय नमः",
+            "hi": "ओं मृगयारसिकाय नमः",
+            "en": "Ōṁ mṛgayārasikāya namaḥ"
+          }
+        },
+        {
+          "index": 80,
+          "label": {
+            "en": "Name 80",
+            "te": "నామం 80",
+            "hi": "नाम 80"
+          },
+          "text": {
+            "te": "ఓం వృషభాసురహారిణే నమః",
+            "sa": "ओं वृषभासुरहारिणे नमः",
+            "hi": "ओं वृषभासुरहारिणे नमः",
+            "en": "Ōṁ vṛṣabhāsurahāriṇē namaḥ"
+          }
+        },
+        {
+          "index": 81,
+          "label": {
+            "en": "Name 81",
+            "te": "నామం 81",
+            "hi": "नाम 81"
+          },
+          "text": {
+            "te": "ఓం అంజనాగోత్రపతయే నమః",
+            "sa": "ओं अंजनागोत्रपतये नमः",
+            "hi": "ओं अंजनागोत्रपतये नमः",
+            "en": "Ōṁ aṁjanāgōtrapatayē namaḥ"
+          }
+        },
+        {
+          "index": 82,
+          "label": {
+            "en": "Name 82",
+            "te": "నామం 82",
+            "hi": "नाम 82"
+          },
+          "text": {
+            "te": "ఓం వృషభాచలవాసినే నమః",
+            "sa": "ओं वृषभाचलवासिने नमः",
+            "hi": "ओं वृषभाचलवासिने नमः",
+            "en": "Ōṁ vṛṣabhācalavāsinē namaḥ"
+          }
+        },
+        {
+          "index": 83,
+          "label": {
+            "en": "Name 83",
+            "te": "నామం 83",
+            "hi": "नाम 83"
+          },
+          "text": {
+            "te": "ఓం అంజనాసుతదాత్రే నమః",
+            "sa": "ओं अंजनासुतदात्रे नमः",
+            "hi": "ओं अंजनासुतदात्रे नमः",
+            "en": "Ōṁ aṁjanāsutadātrē namaḥ"
+          }
+        },
+        {
+          "index": 84,
+          "label": {
+            "en": "Name 84",
+            "te": "నామం 84",
+            "hi": "नाम 84"
+          },
+          "text": {
+            "te": "ఓం మాధవీయాఘహారిణే నమః",
+            "sa": "ओं माधवीयाघहारिणे नमः",
+            "hi": "ओं माधवीयाघहारिणे नमः",
+            "en": "Ōṁ mādhavīyāghahāriṇē namaḥ"
+          }
+        },
+        {
+          "index": 85,
+          "label": {
+            "en": "Name 85",
+            "te": "నామం 85",
+            "hi": "नाम 85"
+          },
+          "text": {
+            "te": "ఓం ప్రియంగుప్రియభక్షాయ నమః",
+            "sa": "ओं प्रियंगुप्रियभक्षाय नमः",
+            "hi": "ओं प्रियंगुप्रियभक्षाय नमः",
+            "en": "Ōṁ priyaṁgupriyabhakṣāya namaḥ"
+          }
+        },
+        {
+          "index": 86,
+          "label": {
+            "en": "Name 86",
+            "te": "నామం 86",
+            "hi": "नाम 86"
+          },
+          "text": {
+            "te": "ఓం శ్వేతకోలవరాయ నమః",
+            "sa": "ओं श्वेतकोलवराय नमः",
+            "hi": "ओं श्वेतकोलवराय नमः",
+            "en": "Ōṁ śvētakōlavarāya namaḥ"
+          }
+        },
+        {
+          "index": 87,
+          "label": {
+            "en": "Name 87",
+            "te": "నామం 87",
+            "hi": "नाम 87"
+          },
+          "text": {
+            "te": "ఓం నీలధేనుపయోధారాసేకదేహోద్భవాయ నమః",
+            "sa": "ओं नीलधेनुपयोधारासेकदेहोद्भवाय नमः",
+            "hi": "ओं नीलधेनुपयोधारासेकदेहोद्भवाय नमः",
+            "en": "Ōṁ nīladhēnupayōdhārāsēkadēhōdbhavāya namaḥ"
+          }
+        },
+        {
+          "index": 88,
+          "label": {
+            "en": "Name 88",
+            "te": "నామం 88",
+            "hi": "नाम 88"
+          },
+          "text": {
+            "te": "ఓం శంకరప్రియ మిత్రాయ నమః",
+            "sa": "ओं शंकरप्रिय मित्राय नमः",
+            "hi": "ओं शंकरप्रिय मित्राय नमः",
+            "en": "Ōṁ śaṁkarapriya mitrāya namaḥ"
+          }
+        },
+        {
+          "index": 89,
+          "label": {
+            "en": "Name 89",
+            "te": "నామం 89",
+            "hi": "नाम 89"
+          },
+          "text": {
+            "te": "ఓం చోళపుత్రప్రియాయ నమః",
+            "sa": "ओं चोळपुत्रप्रियाय नमः",
+            "hi": "ओं चोळपुत्रप्रियाय नमः",
+            "en": "Ōṁ cōḷaputrapriyāya namaḥ"
+          }
+        },
+        {
+          "index": 90,
+          "label": {
+            "en": "Name 90",
+            "te": "నామం 90",
+            "hi": "नाम 90"
+          },
+          "text": {
+            "te": "ఓం సుధర్మిణీసుచైతన్యప్రదాత్రే నమః",
+            "sa": "ओं सुधर्मिणीसुचैतन्यप्रदात्रे नमः",
+            "hi": "ओं सुधर्मिणीसुचैतन्यप्रदात्रे नमः",
+            "en": "Ōṁ sudharmiṇīsucaitanyapradātrē namaḥ"
+          }
+        },
+        {
+          "index": 91,
+          "label": {
+            "en": "Name 91",
+            "te": "నామం 91",
+            "hi": "नाम 91"
+          },
+          "text": {
+            "te": "ఓం మధుఘాతినే నమః",
+            "sa": "ओं मधुघातिने नमः",
+            "hi": "ओं मधुघातिने नमः",
+            "en": "Ōṁ madhughātinē namaḥ"
+          }
+        },
+        {
+          "index": 92,
+          "label": {
+            "en": "Name 92",
+            "te": "నామం 92",
+            "hi": "नाम 92"
+          },
+          "text": {
+            "te": "ఓం కృష్ణాఖ్యవిప్రవేదాంతదేశికత్వప్రదాయ నమః",
+            "sa": "ओं कृष्णाख्यविप्रवेदांतदेशिकत्वप्रदाय नमः",
+            "hi": "ओं कृष्णाख्यविप्रवेदांतदेशिकत्वप्रदाय नमः",
+            "en": "Ōṁ kṛṣṇākhyavipravēdāṁtadēśikatvapradāya namaḥ"
+          }
+        },
+        {
+          "index": 93,
+          "label": {
+            "en": "Name 93",
+            "te": "నామం 93",
+            "hi": "नाम 93"
+          },
+          "text": {
+            "te": "ఓం వరహాచలనాథాయ నమః",
+            "sa": "ओं वरहाचलनाथाय नमः",
+            "hi": "ओं वरहाचलनाथाय नमः",
+            "en": "Ōṁ varahācalanāthāya namaḥ"
+          }
+        },
+        {
+          "index": 94,
+          "label": {
+            "en": "Name 94",
+            "te": "నామం 94",
+            "hi": "नाम 94"
+          },
+          "text": {
+            "te": "ఓం బలభద్రాయ నమః",
+            "sa": "ओं बलभद्राय नमः",
+            "hi": "ओं बलभद्राय नमः",
+            "en": "Ōṁ balabhadrāya namaḥ"
+          }
+        },
+        {
+          "index": 95,
+          "label": {
+            "en": "Name 95",
+            "te": "నామం 95",
+            "hi": "नाम 95"
+          },
+          "text": {
+            "te": "ఓం త్రివిక్రమాయ నమః",
+            "sa": "ओं त्रिविक्रमाय नमः",
+            "hi": "ओं त्रिविक्रमाय नमः",
+            "en": "Ōṁ trivikramāya namaḥ"
+          },
+          "meaning": {
+            "en": "Salutations to Trivikrama, who measured the three worlds.",
+            "te": "మూడు లోకాలను కొలిచిన త్రివిక్రమునికి నమస్కారాలు."
+          }
+        },
+        {
+          "index": 96,
+          "label": {
+            "en": "Name 96",
+            "te": "నామం 96",
+            "hi": "नाम 96"
+          },
+          "text": {
+            "te": "ఓం మహతే నమః",
+            "sa": "ओं महते नमः",
+            "hi": "ओं महते नमः",
+            "en": "Ōṁ mahatē namaḥ"
+          }
+        },
+        {
+          "index": 97,
+          "label": {
+            "en": "Name 97",
+            "te": "నామం 97",
+            "hi": "नाम 97"
+          },
+          "text": {
+            "te": "ఓం హృషీకేశాయ నమః",
+            "sa": "ओं हृषीकेशाय नमः",
+            "hi": "ओं हृषीकेशाय नमः",
+            "en": "Ōṁ hṛṣīkēśāya namaḥ"
+          },
+          "meaning": {
+            "en": "Salutations to Hrishikesha, master of the senses.",
+            "te": "ఇంద్రియాలకు అధిపతి అయిన హృషీకేశునికి నమస్కారాలు."
+          }
+        },
+        {
+          "index": 98,
+          "label": {
+            "en": "Name 98",
+            "te": "నామం 98",
+            "hi": "नाम 98"
+          },
+          "text": {
+            "te": "ఓం అచ్యుతాయ నమః",
+            "sa": "ओं अच्युताय नमः",
+            "hi": "ओं अच्युताय नमः",
+            "en": "Ōṁ acyutāya namaḥ"
+          },
+          "meaning": {
+            "en": "Salutations to Achyuta, the imperishable and infallible.",
+            "te": "నాశనము లేని అచ్యుతునికి నమస్కారాలు."
+          }
+        },
+        {
+          "index": 99,
+          "label": {
+            "en": "Name 99",
+            "te": "నామం 99",
+            "hi": "नाम 99"
+          },
+          "text": {
+            "te": "ఓం నీలాద్రినిలయాయ నమః",
+            "sa": "ओं नीलाद्रिनिलयाय नमः",
+            "hi": "ओं नीलाद्रिनिलयाय नमः",
+            "en": "Ōṁ nīlādrinilayāya namaḥ"
+          }
+        },
+        {
+          "index": 100,
+          "label": {
+            "en": "Name 100",
+            "te": "నామం 100",
+            "hi": "नाम 100"
+          },
+          "text": {
+            "te": "ఓం క్షీరాబ్ధినాధాయ నమః",
+            "sa": "ओं क्षीराब्धिनाधाय नमः",
+            "hi": "ओं क्षीराब्धिनाधाय नमः",
+            "en": "Ōṁ kṣīrābdhinādhāya namaḥ"
+          }
+        },
+        {
+          "index": 101,
+          "label": {
+            "en": "Name 101",
+            "te": "నామం 101",
+            "hi": "नाम 101"
+          },
+          "text": {
+            "te": "ఓం వైకుంఠాచలవాసినే నమః",
+            "sa": "ओं वैकुंठाचलवासिने नमः",
+            "hi": "ओं वैकुंठाचलवासिने नमः",
+            "en": "Ōṁ vaikuṁṭhācalavāsinē namaḥ"
+          }
+        },
+        {
+          "index": 102,
+          "label": {
+            "en": "Name 102",
+            "te": "నామం 102",
+            "hi": "नाम 102"
+          },
+          "text": {
+            "te": "ఓం ముకుందాయ నమః",
+            "sa": "ओं मुकुंदाय नमः",
+            "hi": "ओं मुकुंदाय नमः",
+            "en": "Ōṁ mukuṁdāya namaḥ"
+          },
+          "meaning": {
+            "en": "Salutations to Mukunda, granter of liberation (Moksha).",
+            "te": "మోక్షమును ప్రసాదించే ముకుందునికి నమస్కారాలు."
+          }
+        },
+        {
+          "index": 103,
+          "label": {
+            "en": "Name 103",
+            "te": "నామం 103",
+            "hi": "नाम 103"
+          },
+          "text": {
+            "te": "ఓం అనంతాయ నమః",
+            "sa": "ओं अनंताय नमः",
+            "hi": "ओं अनंताय नमः",
+            "en": "Ōṁ anaṁtāya namaḥ"
+          },
+          "meaning": {
+            "en": "Salutations to Ananta, the infinite and boundless.",
+            "te": "అనంత స్వరూపుడైన ఆ స్వామికి నమస్కారాలు."
+          }
+        },
+        {
+          "index": 104,
+          "label": {
+            "en": "Name 104",
+            "te": "నామం 104",
+            "hi": "नाम 104"
+          },
+          "text": {
+            "te": "ఓం విరించాభ్యర్థితానీత సౌమ్యరూపాయ నమః",
+            "sa": "ओं विरिंचाभ्यर्थितानीत सौम्यरूपाय नमः",
+            "hi": "ओं विरिंचाभ्यर्थितानीत सौम्यरूपाय नमः",
+            "en": "Ōṁ viriṁcābhyarthitānīta saumyarūpāya namaḥ"
+          }
+        },
+        {
+          "index": 105,
+          "label": {
+            "en": "Name 105",
+            "te": "నామం 105",
+            "hi": "नाम 105"
+          },
+          "text": {
+            "te": "ఓం సువర్ణముఖరీస్నాతమనుజాభీష్టదాయినే నమః",
+            "sa": "ओं सुवर्णमुखरीस्नातमनुजाभीष्टदायिने नमः",
+            "hi": "ओं सुवर्णमुखरीस्नातमनुजाभीष्टदायिने नमः",
+            "en": "Ōṁ suvarṇamukharīsnātamanujābhīṣṭadāyinē namaḥ"
+          }
+        },
+        {
+          "index": 106,
+          "label": {
+            "en": "Name 106",
+            "te": "నామం 106",
+            "hi": "नाम 106"
+          },
+          "text": {
+            "te": "ఓం హలాయుధ జగత్తీర్థ సమస్తఫలదాయినే నమః",
+            "sa": "ओं हलायुध जगत्तीर्थ समस्तफलदायिने नमः",
+            "hi": "ओं हलायुध जगत्तीर्थ समस्तफलदायिने नमः",
+            "en": "Ōṁ halāyudha jagattīrtha samastaphaladāyinē namaḥ"
+          }
+        },
+        {
+          "index": 107,
+          "label": {
+            "en": "Name 107",
+            "te": "నామం 107",
+            "hi": "नाम 107"
+          },
+          "text": {
+            "te": "ఓం గోవిందాయ నమః",
+            "sa": "ओं गोविंदाय नमः",
+            "hi": "ओं गोविंदाय नमः",
+            "en": "Ōṁ gōviṁdāya namaḥ"
+          },
+          "meaning": {
+            "en": "Salutations to Govinda, protector of cows, earth, and the Vedas.",
+            "te": "గోవులను, వేదాలను, భూమిని రక్షించే గోవిందునికి నమస్కారాలు."
+          }
+        },
+        {
+          "index": 108,
+          "label": {
+            "en": "Name 108",
+            "te": "నామం 108",
+            "hi": "नाम 108"
+          },
+          "text": {
+            "te": "ఓం శ్రీనివాసాయ నమః",
+            "sa": "ओं श्रीनिवासाय नमः",
+            "hi": "ओं श्रीनिवासाय नमः",
+            "en": "Ōṁ śrīnivāsāya namaḥ"
+          },
+          "meaning": {
+            "en": "Salutations to Srinivasa, the divine abode of Goddess Lakshmi.",
+            "te": "శ్రీ మహాలక్ష్మి నివాసమైన శ్రీనివాసునికి నమస్కారాలు."
+          }
+        }
+      ],
+      "tags": [
+        "venkateswara",
+        "balaji",
+        "tirumala",
+        "ashtottaram",
+        "108 names",
+        "saturday",
+        "vishnu"
+      ]
+    },
+    {
+      "id": "shiva-panchakshara-stotram",
+      "slug": "shiva-panchakshara-stotram",
+      "deity": "shiva",
+      "deityName": {
+        "en": "Shiva",
+        "te": "శివుడు",
+        "hi": "शिव"
+      },
+      "category": "stotram",
+      "title": {
+        "en": "Shiva Panchakshara Stotram",
+        "te": "శివ పంచాక్షరీ స్తోత్రము",
+        "hi": "शिव पञ्चाक्षर स्तोत्रम्"
+      },
+      "subtitle": {
+        "en": "Hymn to the Five Sacred Syllables — Na-Ma-Shi-Va-Ya",
+        "te": "న-మ-శి-వా-య పవిత్ర పంచాక్షర మంత్ర స్తోత్రం",
+        "hi": "न-म-शि-वा-य के पाँच पावन अक्षरों की स्तुति"
+      },
+      "composer": {
+        "en": "Jagadguru Adi Shankaracharya",
+        "te": "జగద్గురు ఆది శంకరాచార్యులు",
+        "hi": "जगद्गुरु आदि शंकराचार्य"
+      },
+      "source": {
+        "name": "Telugu & Sanskrit Wikisource (Public Domain)",
+        "url": "https://te.wikisource.org/wiki/%E0%B0%B6%E0%B0%BF%E0%B0%B5_%E0%B0%AA%E0%B0%82%E0%B0%9A%E0%B0%BE%E0%B0%95%E0%B1%8D%E0%B0%B7%E0%B0%B0%E0%B5%80_%E0%B0%B8%E0%B1%8D%E0%B0%A4%E0%B1%8B%E0%B0%A4%E0%B1%8D%E0%B0%B0%E0%B0%AE%E0%B1%81",
+        "license": "Public Domain / CC BY-SA"
+      },
+      "recommended_day": [
+        "Monday"
+      ],
+      "recommended_day_label": {
+        "en": "Monday (Somavaram)",
+        "te": "సోమవారం",
+        "hi": "सोमवार"
+      },
+      "estimatedMinutes": 3,
+      "totalCount": 6,
+      "significance": {
+        "en": "Composed by Adi Shankaracharya, each of the five stanzas celebrates one sacred syllable of the Maha Mantra 'Namah Shivaya' (representing Earth, Water, Fire, Air, and Ether). Reciting it brings deep mental calm, fearlessness, purification of inner negativities, and spiritual awakening — especially powerful on Mondays and Pradosham.",
+        "te": "ఆది శంకరాచార్యులు రచించిన ఈ స్తోత్రం పంచభూతాలకు ప్రతీకలైన 'న-మ-శి-వ-య' అనే ఐదు పవిత్ర అక్షరాలను కీర్తిస్తుంది. సోమవారం మరియు ప్రదోష వేళలో పఠించడం వల్ల మానసిక ప్రశాంతత, భయనివారణ, ఆత్మశుద్ధి మరియు శివానుగ్రహం కలుగుతాయి.",
+        "hi": "आदि शंकराचार्य विरचित यह स्तोत्र पञ्चतत्त्व के प्रतीक 'न-म-शि-व-य' के पाँच पावन अक्षरों की महिमा गाता है। सोमवार और प्रदोष काल में पाठ से शांति, निर्भयता और शिव कृपा प्राप्त होती है।"
+      },
+      "verses": [
+        {
+          "index": 1,
+          "label": {
+            "en": "Verse 1 — Na (न)",
+            "te": "శ్లోకం 1 — నకారాయ",
+            "hi": "श्लोक 1 — नकाराय"
+          },
+          "text": {
+            "sa": "नागेन्द्रहाराय त्रिलोचनाय भस्माङ्गरागाय महेश्वराय।\nनित्याय शुद्धाय दिगम्बराय तस्मै नकाराय नमः शिवाय॥",
+            "te": "నాగేంద్రహారాయ త్రిలోచనాయ భస్మాంగరాగాయ మహేశ్వరాయ |\nనిత్యాయ శుద్ధాయ దిగంబరాయ తస్మై నకారాయ నమశ్శివాయ ‖",
+            "hi": "नागेन्द्रहाराय त्रिलोचनाय भस्माङ्गरागाय महेश्वराय।\nनित्याय शुद्धाय दिगम्बराय तस्मै नकाराय नमः शिवाय॥",
+            "en": "Nāgendrahārāya trilocanāya bhasmāṅgarāgāya maheśvarāya,\nNityāya śuddhāya digambarāya tasmai 'na'-kārāya namaḥ śivāya."
+          },
+          "meaning": {
+            "en": "Salutations to Shiva embodied in the syllable 'Na' — who wears the king of serpents as a garland, has three eyes, smears sacred ash, and is eternal, pure, and clad in the infinite sky.",
+            "te": "నాగేంద్రుని హారంగా ధరించి, త్రినేత్రుడు, భస్మాంగరాగుడు, నిత్యుడు, శుద్ధుడు, దిగంబరుడైన 'న'కార స్వరూప శివునికి నమస్కారాలు.",
+            "hi": "नागराज की माला धारण करने वाले, त्रिनेत्र, भस्म लेपित, नित्य, शुद्ध एवं दिगम्बर 'न'कार स्वरूप शिव को नमस्कार है।"
+          }
+        },
+        {
+          "index": 2,
+          "label": {
+            "en": "Verse 2 — Ma (म)",
+            "te": "శ్లోకం 2 — మకారాయ",
+            "hi": "श्लोक 2 — मकाराय"
+          },
+          "text": {
+            "sa": "मन्दाकिनीसलिलचन्दनचर्चिताय नन्दीश्वरप्रमथनाथमहेश्वराय।\nमन्दारपुष्पबहुपुष्पसुपूजिताय तस्मै मकाराय नमः शिवाय॥",
+            "te": "మందాకినీ సలిల చందన చర్చితాయ నందీశ్వర ప్రమథ నాథ మహేశ్వరాయ |\nమందార పుష్ప బహు పుష్ప సుపూజితాయ తస్మై మకారాయ నమశ్శివాయ ‖",
+            "hi": "मन्दाकिनीसलिलचन्दनचर्चिताय नन्दीश्वरप्रमथनाथमहेश्वराय।\nमन्दारपुष्पबहुपुष्पसुपूजिताय तस्मै मकाराय नमः शिवाय॥",
+            "en": "Mandākinī-salila-candana-carcitāya nandīśvara-pramathanātha-maheśvarāya,\nMandāra-puṣpa-bahu-puṣpa-supūjitāya tasmai 'ma'-kārāya namaḥ śivāya."
+          },
+          "meaning": {
+            "en": "Salutations to Shiva embodied in 'Ma' — bathed in the celestial Ganga waters and sandal paste, Lord of Nandi and the Ganas, worshipped with fragrant Mandara and countless flowers.",
+            "te": "గంగాజలంతో, చందనంతో అర్చించబడినవాడు, నందీశ్వర ప్రమథగణ నాథుడు, మందారాది అనేక పుష్పాలతో పూజింపబడే 'మ'కార స్వరూప శివునికి నమస్కారాలు.",
+            "hi": "मंदाकिनी जल व चंदन से चर्चित, नन्दीश्वर व प्रमथगणों के स्वामी, मंदार आदि पुष्पों से पूजित 'म'कार स्वरूप शिव को नमस्कार है।"
+          }
+        },
+        {
+          "index": 3,
+          "label": {
+            "en": "Verse 3 — Shi (शि)",
+            "te": "శ్లోకం 3 — శికారాయ",
+            "hi": "श्लोक 3 — शिकाराय"
+          },
+          "text": {
+            "sa": "शिवाय गौरीवदनाब्जवृन्दसूर्याय दक्षाध्वरनाशकाय।\nश्रीनीलकण्ठाय वृषध्वजाय तस्मै शिकाराय नमः शिवाय॥",
+            "te": "శివాయ గౌరీ వదనారవింద-సూర్యాయ దక్షాధ్వర నాశకాయ |\nశ్రీ నీల కంఠాయ వృషధ్వజాయ తస్మై శికారాయ నమశ్శివాయ ‖",
+            "hi": "शिवाय गौरीवदनाब्जवृन्दसूर्याय दक्षाध्वरनाशकाय।\nश्रीनीलकण्ठाय वृषध्वजाय तस्मै शिकाराय नमः शिवाय॥",
+            "en": "Śivāya gaurī-vadanābja-vṛnda-sūryāya dakṣādhvara-nāśakāya,\nŚrī-nīlakaṇṭhāya vṛṣadhvajāya tasmai 'śi'-kārāya namaḥ śivāya."
+          },
+          "meaning": {
+            "en": "Salutations to Shiva embodied in 'Shi' — the auspicious One, the sun who makes Mother Gauri's lotus face bloom, destroyer of Daksha's arrogant sacrifice, blue-throated, with the bull emblem.",
+            "te": "గౌరీదేవి ముఖపద్మానికి సూర్యునివంటివాడు, దక్షయజ్ఞ నాశకుడు, నీలకంఠుడు, వృషభధ్వజుడైన 'శి'కార స్వరూప శివునికి నమస్కారాలు.",
+            "hi": "माँ गौरी के मुखकमल के सूर्य, दक्ष यज्ञ के नाशक, नीलकंठ और वृषभध्वज 'शि'कार स्वरूप शिव को नमस्कार है।"
+          }
+        },
+        {
+          "index": 4,
+          "label": {
+            "en": "Verse 4 — Va (व)",
+            "te": "శ్లోకం 4 — వకారాయ",
+            "hi": "श्लोक 4 — वकाराय"
+          },
+          "text": {
+            "sa": "वसिष्ठकुम्भोद्भवगौतमार्यमुनीन्द्रदेवार्चितशेखराय।\nचन्द्रार्कवैश्वानरलोचनाय तस्मै वकाराय नमः शिवाय॥",
+            "te": "వశిష్ఠ కుంభోద్భవ గౌతమాది మునీంద్ర దేవార్చిత శేఖరాయ |\nచంద్రార్క వైశ్వానర-లోచనాయ తస్మై వకారాయ నమశ్శివాయ ‖",
+            "hi": "वसिष्ठकुम्भोद्भवगौतमार्यमुनीन्द्रदेवार्चितशेखराय।\nचन्द्रार्कवैश्वानरलोचनाय तस्मै वकाराय नमः शिवाय॥",
+            "en": "Vasiṣṭha-kumbhodbhava-gautamārya-munīndra-devārcita-śekharāya,\nCandrārka-vaiśvānara-locanāya tasmai 'va'-kārāya namaḥ śivāya."
+          },
+          "meaning": {
+            "en": "Salutations to Shiva embodied in 'Va' — revered by great sages Vasishta, Agastya, and Gautama and all gods, whose three eyes are the Moon, the Sun, and sacred Fire.",
+            "te": "వశిష్ఠుడు, అగస్త్యుడు, గౌతమాది మునీంద్రులు మరియు దేవతలచే పూజింపబడేవాడు, చంద్రుడు, సూర్యుడు, అగ్ని నేత్రాలుగా గల 'వ'కార స్వరూప శివునికి నమస్కారాలు.",
+            "hi": "वसिष्ठ, अगस्त्य, गौतम आदि मुनियों व देवों से पूजित, चन्द्र, सूर्य और अग्नि नेत्र वाले 'व'कार स्वरूप शिव को नमस्कार है।"
+          }
+        },
+        {
+          "index": 5,
+          "label": {
+            "en": "Verse 5 — Ya (य)",
+            "te": "శ్లోకం 5 — యకారాయ",
+            "hi": "श्लोक 5 — यकाराय"
+          },
+          "text": {
+            "sa": "यज्ञस्वरूपाय जटाधराय पिनाकहस्ताय सनातनाय।\nदिव्याय देवाय दिगम्बराय तस्मै यकाराय नमः शिवाय॥",
+            "te": "యజ్ఞ స్వరూపాయ జటాధరాయ పినాక హస్తాయ సనాతనాయ |\nదివ్యాయ దేవాయ దిగంబరాయ తస్మై యకారాయ నమశ్శివాయ ‖",
+            "hi": "यज्ञस्वरूपाय जटाधराय पिनाकहस्ताय सनातनाय।\nदिव्याय देवाय दिगम्बराय तस्मै यकाराय नमः शिवाय॥",
+            "en": "Yajña-svarūpāya jaṭādharāya pināka-hastāya sanātanāya,\nDivyāya devāya digambarāya tasmai 'ya'-kārāya namaḥ śivāya."
+          },
+          "meaning": {
+            "en": "Salutations to Shiva embodied in 'Ya' — the very essence of sacred sacrifice (Yajna), bearer of matted locks and the Pinaka bow, eternal, radiant, divine Lord.",
+            "te": "యజ్ఞ స్వరూపుడు, జటాధరుడు, పినాక ధనుర్ధారి, సనాతనుడు, దివ్యుడు, దిగంబరుడైన 'య'కార స్వరూప శివునికి నమస్కారాలు.",
+            "hi": "यज्ञस्वरूप, जटाधारी, पिनाक धनुर्धारी, सनातन, दिव्य और दिगम्बर 'य'कार स्वरूप शिव को नमस्कार है।"
+          }
+        },
+        {
+          "index": 6,
+          "label": {
+            "en": "Phala Sruti",
+            "te": "ఫలశృతి",
+            "hi": "फलश्रुति"
+          },
+          "text": {
+            "sa": "पञ्चाक्षरमिदं पुण्यं यः पठेच्छिवसंनिधौ।\nशिवलोकमवाप्नोति शिवेन सह मोदते॥",
+            "te": "పంచాక్షరమిదం పుణ్యం యః పఠేత్ శివ సన్నిధౌ |\nశివలోకమవాప్నోతి శివేన సహ మోదతే ‖",
+            "hi": "पञ्चाक्षरमिदं पुण्यं यः पठेच्छिवसंनिधौ।\nशिवलोकमवाप्नोति शिवेन सह मोदते॥",
+            "en": "Pañcākṣaram idaṁ puṇyaṁ yaḥ paṭhec chiva-saṁnidhau,\nŚivalokam avāpnoti śivena saha modate."
+          },
+          "meaning": {
+            "en": "Whoever recites this sacred five-syllable hymn (Na-Ma-Shi-Va-Ya) in the presence of Lord Shiva attains Shivaloka and rejoices in eternal union with Shiva.",
+            "te": "పవిత్రమైన ఈ పంచాక్షర స్తోత్రాన్ని శివ సన్నిధిలో భక్తితో పఠించేవారు శివలోకాన్ని పొంది, శివునితో సదా ఆనందిస్తారు.",
+            "hi": "जो भक्त शिव सान्निध्य में इस पुण्य पंचाक्षर स्तोत्र का पाठ करता है, वह शिवलोक को प्राप्त कर शिवजी के साथ आनंदित होता है।"
+          }
+        }
+      ],
+      "tags": [
+        "shiva",
+        "panchakshara",
+        "stotram",
+        "shankaracharya",
+        "monday",
+        "pradosham",
+        "namah shivaya"
+      ]
+    },
+    {
+      "id": "ganesha-pancharatnam",
+      "slug": "ganesha-pancharatnam",
+      "deity": "ganesha",
+      "deityName": {
+        "en": "Ganesha",
+        "te": "గణేశుడు",
+        "hi": "गणेश"
+      },
+      "category": "stotram",
+      "title": {
+        "en": "Ganesha Pancharatnam",
+        "te": "శ్రీ గణేశ పంచరత్న స్తోత్రం",
+        "hi": "गणेश पञ्चरत्न स्तोत्रम्"
+      },
+      "subtitle": {
+        "en": "Five Jewels Hymn by Adi Shankaracharya",
+        "te": "ఆది శంకరాచార్య విరచిత ఐదు రత్నాల గణేశ స్తోత్రం",
+        "hi": "आदि शंकराचार्य विरचित पाँच रत्न स्तुति"
+      },
+      "composer": {
+        "en": "Adi Shankaracharya",
+        "te": "ఆది శంకరాచార్యులు",
+        "hi": "आदि शंकराचार्य"
+      },
+      "source": {
+        "name": "Public Domain Classical Sanskrit Tradition",
+        "url": "https://sa.wikisource.org/",
+        "license": "Public Domain"
+      },
+      "recommended_day": [
+        "Wednesday",
+        "Tuesday"
+      ],
+      "recommended_day_label": {
+        "en": "Wednesday & Chaturthi",
+        "te": "బుధవారం & చవితి",
+        "hi": "बुधवार एवं चतुर्थी"
+      },
+      "estimatedMinutes": 3,
+      "totalCount": 6,
+      "significance": {
+        "en": "A luminous morning hymn composed by Adi Shankaracharya invoking Lord Ganesha to dissolve obstacles, bless new beginnings, and grant health, clarity, and wisdom.",
+        "te": "ఆది శంకరాచార్యుల ఈ ప్రాతఃకాల స్తోత్రాన్ని పఠించడం వల్ల విఘ్నాలు తొలగి, ఆరోగ్యం, జ్ఞానం, వాక్శుద్ధి మరియు శుభారంభాలు కలుగుతాయి.",
+        "hi": "आदि शंकराचार्य रचित यह प्रातःकालीन स्तोत्र विघ्न निवारण, उत्तम स्वास्थ्य, विद्या और शुभ आरम्भ हेतु अत्यंत फलदायी है।"
+      },
+      "verses": [
+        {
+          "index": 1,
+          "label": {
+            "en": "Verse 1",
+            "te": "శ్లోకం 1",
+            "hi": "श्लोक 1"
+          },
+          "text": {
+            "sa": "मुदाकरात्तमोदकं सदा विमुक्तिसाधकं कलाधरावतंसकं विलासिलोकरक्षकम्।\nअनायकैकनायकं विनाशितेभदैत्यकं नताशुभाशुनाशकं नमामि तं विनायकम्॥",
+            "te": "ముదాకరాత్తమోదకం సదా విముక్తిసాధకం కళాధరావతంసకం విలాసిలోకరక్షకమ్ |\nఅనాయకైకనాయకం వినాశితేభదైత్యకం నతాశుభాశునాశకం నమామి తం వినాయకమ్ ‖",
+            "hi": "मुदाकरात्तमोदकं सदा विमुक्तिसाधकं कलाधरावतंसकं विलासिलोकरक्षकम्।\nअनायकैकनायकं विनाशितेभदैत्यकं नताशुभाशुनाशकं नमामि तं विनायकम्॥",
+            "en": "Mudā-karātta-modakaṁ sadā vimukti-sādhakaṁ kalādharāvataṁsakaṁ vilāsi-loka-rakṣakam,\nAnāyakaika-nāyakaṁ vināśitebha-daityakaṁ natāśubhāśu-nāśakaṁ namāmi taṁ vināyakam."
+          },
+          "meaning": {
+            "en": "I bow to Lord Vinayaka who joyfully holds a modaka, grants eternal liberation, wears the crescent moon, protects the worlds, and swiftly removes all misfortunes of those who bow to Him."
+          }
+        },
+        {
+          "index": 2,
+          "label": {
+            "en": "Verse 2",
+            "te": "శ్లోకం 2",
+            "hi": "श्लोक 2"
+          },
+          "text": {
+            "sa": "नतेतरातिभीकरं नवोदितार्कभास्वरं नमत्सुरारिनिर्जरं नताधिकापदुद्धरम्।\nसुरेश्वरं निधीश्वरं गजेश्वरं गणेश्वरं महेश्वरं तमाश्रये परात्परं निरन्तरम्॥",
+            "te": "నతేతరాతిభీకరం నవోదితార్కభాస్వరం నమత్సురారినిర్జరం నతాధికాపదుద్ధరమ్ |\nసురేశ్వరం నిధీశ్వరం గజేశ్వరం గణేశ్వరం మహేశ్వరం తమాశ్రయే పరాత్పరం నిరంతరమ్ ‖",
+            "hi": "नतेतरातिभीकरं नवोदितार्कभास्वरं नमत्सुरारिनिर्जरं नताधिकापदुद्धरम्।\nसुरेश्वरं निधीश्वरं गजेश्वरं गणेश्वरं महेश्वरं तमाश्रये परात्परं निरन्तरम्॥",
+            "en": "Natetarātibhīkaraṁ navoditārka-bhāsvaraṁ namatsurāri-nirjaraṁ natādhikāpaduddharam,\nSureśvaraṁ nidhīśvaraṁ gajeśvaraṁ gaṇeśvaraṁ maheśvaraṁ tam āśraye parātparaṁ nirantaram."
+          },
+          "meaning": {
+            "en": "Shining like the newly risen sun, Lord Ganesha lifts His devotees out of severe distress and stands as the Supreme Master beyond all dualities."
+          }
+        },
+        {
+          "index": 3,
+          "label": {
+            "en": "Verse 3",
+            "te": "శ్లోకం 3",
+            "hi": "श्लोक 3"
+          },
+          "text": {
+            "sa": "समस्तलोकशङ्करं निरस्तदैत्यकुञ्जरं दरेतरोदरं वरं वरेभवक्त्रमक्षरम्।\nकृपाकरं क्षमाकरं मुदाकरं यशस्करं मनस्करं नमस्कृतां नमस्करोमि भास्वरम्॥",
+            "te": "సమస్తలోకశంకరం నిరస్తదైత్యకుంజరం దరేతరోదరం వరం వరేభవక్త్రమక్షరమ్ |\nకృపాకరం క్షమాకరం ముదాకరం యశస్కరం మనస్కరం నమస్కృతాం నమస్కరోమి భాస్వరమ్ ‖",
+            "hi": "समस्तलोकशङ्करं निरस्तदैत्यकुञ्जरं दरेतरोदरं वरं वरेभवक्त्रमक्षरम्।\nकृपाकरं क्षमाकरं मुदाकरं यशस्करं मनस्करं नमस्कृतां नमस्करोमि भास्वरम्॥",
+            "en": "Samasta-loka-śaṅkaraṁ nirasta-daitya-kuñjaraṁ daretarodaraṁ varaṁ varebhavaktram akṣaram,\nKṛpākaraṁ kṣamākaraṁ mudākaraṁ yaśaskaraṁ manaskaraṁ namaskṛtāṁ namaskaromi bhāsvaram."
+          },
+          "meaning": {
+            "en": "Bestower of grace, forgiveness, happiness, and clarity of mind, Lord Ganesha is the imperishable auspicious One."
+          }
+        },
+        {
+          "index": 4,
+          "label": {
+            "en": "Verse 4",
+            "te": "శ్లోకం 4",
+            "hi": "श्लोक 4"
+          },
+          "text": {
+            "sa": "अकिञ्चनार्तिमार्जनं चिरन्तनोक्तिभाजनं पुरारिपूर्वनन्दनं सुरारिगर्वचर्वणम्।\nप्रपञ्चनाशभीषणं धनञ्जयादिभूषणं कपोलदानवारणं भजे पुराणवारणम्॥",
+            "te": "అకించనార్తిమార్జనం చిరంతనోక్తిభాజనం పురారిపూర్వనందనం సురారిగర్వచర్వణమ్ |\nప్రపంచనాశభీషణం ధనంజయాదిభూషణం కపోలదానవారణం భజే పురాణవారణమ్ ‖",
+            "hi": "अकिञ्चनार्तिमार्जनं चिरन्तनोक्तिभाजनं पुरारिपूर्वनन्दनं सुरारिगर्वचर्वणम्।\nप्रपञ्चनाशभीषणं धनञ्जयादिभूषणं कपोलदानवारणं भजे पुराणवारणम्॥",
+            "en": "Akiñcanārtimārjanaṁ cirantanokti-bhājanaṁ purāri-pūrvanandanaṁ surāri-garva-carvaṇam,\nPrapañca-nāśa-bhīṣaṇaṁ dhanañjayādi-bhūṣaṇaṁ kapola-dānavāraṇaṁ bhaje purāṇa-vāraṇam."
+          },
+          "meaning": {
+            "en": "Ganesha removes the suffering of the helpless and humbles arrogance while remaining eternally celebrated in the Vedas."
+          }
+        },
+        {
+          "index": 5,
+          "label": {
+            "en": "Verse 5",
+            "te": "శ్లోకం 5",
+            "hi": "श्लोक 5"
+          },
+          "text": {
+            "sa": "नितान्तकान्तदन्तकान्तिमन्तकान्तकात्मजम् अचिन्त्यरूपमन्तहीनमन्तरायकृन्तनम्।\nहृदन्तरे निरन्तरं वसन्तमेव योगिनां तमेकदन्तमेव तं विचिन्तयामि सन्ततम्॥",
+            "te": "నితాంతకాంతదంతకాంతిమంతకాంతకాత్మజమ్ అచింత్యరూపమంతహీనమంతరాయకృంతనమ్ |\nహృదంతరే నిరంతరం వసంతమేవ యోగినాం తమేకదంతమేవ తం విచింతయామి సంతతమ్ ‖",
+            "hi": "नितान्तकान्तदन्तकान्तिमन्तकान्तकात्मजम् अचिन्त्यरूपमन्तहीनमन्तरायकृन्तनम्।\nहृदन्तरे निरन्तरं वसन्तमेव योगिनां तमेकदन्तमेव तं विचिन्तयामि सन्ततम्॥",
+            "en": "Nitānta-kānta-danta-kāntim antakāntakātmajam acintya-rūpam antahīnam antarāya-kṛntanam,\nHṛdantare nirantaraṁ vasantam eva yogināṁ tam ekadantam eva taṁ vicintayāmi santatam."
+          },
+          "meaning": {
+            "en": "Infinite and beyond thought, Lord Ganesha cuts away all inner and outer obstacles and dwells perpetually in the meditative heart."
+          }
+        },
+        {
+          "index": 6,
+          "label": {
+            "en": "Phala Sruti",
+            "te": "ఫలశృతి",
+            "hi": "फलश्रुति"
+          },
+          "text": {
+            "sa": "महागणेशपञ्चरत्नमादरेण योऽन्वहं प्रजपति प्रभातके हृदि स्मरन् गणेश्वरम्।\nअरोगतामदोषतां सुसाहितीं सुपुत्रतां समाहितायुरष्टभूतिमभ्युपैति सोऽचिरात्॥",
+            "te": "మహాగణేశపంచరత్నమాదరేణ యోఽన్వహం ప్రజపతి ప్రభాతకే హృది స్మరన్ గణేశ్వరమ్ |\nఅరోగతామదోషతాం సుసాహితీం సుపుత్రతాం సమాహితాయురష్టభూతిమభ్యుపైతి సోఽచిరాత్ ‖",
+            "hi": "महागणेशपञ्चरत्नमादरेण योऽन्वहं प्रजपति प्रभातके हृदि स्मरन् गणेश्वरम्।\nअरोगतामदोषतां सुसाहितीं सुपुत्रतां समाहितायुरष्टभूतिमभ्युपैति सोऽचिरात्॥",
+            "en": "Mahāgaṇeśa-pañcaratnam ādareṇa yo'nvahaṁ prajapati prabhātake hṛdi smaran gaṇeśvaram,\nArogatām adoṣatāṁ susāhitīṁ suputratāṁ samāhitāyur aṣṭa-bhūtim abhyupaiti so'cirāt."
+          },
+          "meaning": {
+            "en": "Daily morning recitation brings health, faultless character, eloquence, noble family, long life, and eightfold prosperity."
+          }
+        }
+      ],
+      "tags": [
+        "ganesha",
+        "vinayaka",
+        "pancharatnam",
+        "stotram",
+        "shankaracharya",
+        "wednesday",
+        "chaturthi"
+      ]
+    },
+    {
+      "id": "navagraha-stotram",
+      "slug": "navagraha-stotram",
+      "deity": "navagraha",
+      "deityName": {
+        "en": "Navagraha",
+        "te": "నవగ్రహాలు",
+        "hi": "नवग्रह"
+      },
+      "category": "stotram",
+      "title": {
+        "en": "Navagraha Stotram (Vyasa Virachitam)",
+        "te": "నవగ్రహ స్తోత్రం (వ్యాస విరచితం)",
+        "hi": "नवग्रह स्तोत्रम् (व्यास विरचितम्)"
+      },
+      "subtitle": {
+        "en": "Nine Planetary Invocations by Maharshi Veda Vyasa",
+        "te": "మహర్షి వేదవ్యాస విరచిత నవగ్రహ శ్లోకాలు",
+        "hi": "महर्षि वेदव्यास रचित नौ ग्रहों की स्तुति"
+      },
+      "composer": {
+        "en": "Maharshi Veda Vyasa",
+        "te": "మహర్షి వేదవ్యాసుడు",
+        "hi": "महर्षि वेदव्यास"
+      },
+      "source": {
+        "name": "Public Domain Classical Sanskrit Tradition",
+        "url": "https://sa.wikisource.org/",
+        "license": "Public Domain"
+      },
+      "recommended_day": [
+        "Sunday",
+        "Saturday"
+      ],
+      "recommended_day_label": {
+        "en": "Daily / Sunday & Saturday",
+        "te": "ప్రతిరోజూ / ఆది, శనివారాలు",
+        "hi": "प्रतिदिन / रवि एवं शनिवार"
+      },
+      "estimatedMinutes": 4,
+      "totalCount": 9,
+      "significance": {
+        "en": "Highly recommended alongside your Janma Rashi & Nakshatra reading, chanting the Navagraha Stotram harmonizes planetary influences (Dosha Shanti), fosters resilience, and supports health, clarity, and timely progress.",
+        "te": "మీ జన్మ రాశి, నక్షత్ర ఫలితాలతో పాటు నవగ్రహ స్తోత్రాన్ని పఠించడం వల్ల గ్రహ దోషాలు శాంతించి, ఆరోగ్యం, మనశ్శాంతి మరియు శుభ ఫలితాలు కలుగుతాయి.",
+        "hi": "जन्म राशि और नक्षत्र के साथ नवग्रह स्तोत्र का पाठ ग्रह दोष शांति, स्वास्थ्य, संतुलन और शुभ परिणामों के लिए अत्यंत उपयोगी माना जाता है।"
+      },
+      "verses": [
+        {
+          "index": 1,
+          "label": {
+            "en": "Surya (Sun)",
+            "te": "సూర్యుడు",
+            "hi": "सूर्य"
+          },
+          "text": {
+            "sa": "जपाकुसुमसंकाशं काश्यपेयं महाद्युतिम्। तमोऽरिं सर्वपापघ्नं प्रणतोऽस्मि दिवाकरम्॥",
+            "te": "జపాకుసుమసంకాశం కాశ్యపేయం మహాద్యుతిమ్ | తమోఽరిం సర్వపాపఘ్నం ప్రణతోఽస్మి దివాకరమ్ ‖",
+            "hi": "जपाकुसुमसंकाशं काश्यपेयं महाद्युतिम्। तमोऽरिं सर्वपापघ्नं प्रणतोऽस्मि दिवाकरम्॥",
+            "en": "Japākusuma-saṁkāśaṁ kāśyapeyaṁ mahādyutim, Tamo'riṁ sarva-pāpaghnaṁ praṇato'smi divākaram."
+          },
+          "meaning": {
+            "en": "I bow to Surya, radiant like the hibiscus flower, enemy of darkness and remover of all sins."
+          }
+        },
+        {
+          "index": 2,
+          "label": {
+            "en": "Chandra (Moon)",
+            "te": "చంద్రుడు",
+            "hi": "चन्द्र"
+          },
+          "text": {
+            "sa": "दधिशङ्खतुषाराभं क्षीरोदार्णवसम्भवम्। नमामि शशिनं सोमं शम्भोर्मुकुटभूषणम्॥",
+            "te": "దధిశంఖతుషారాభం క్షీరోదార్ణవసంభవమ్ | నమామి శశినం సోమం శంభోర్ముకుటభూషణమ్ ‖",
+            "hi": "दधिशङ्खतुषाराभं क्षीरोदार्णवसम्भवम्। नमामि शशिनं सोमं शम्भोर्मुकुटभूषणम्॥",
+            "en": "Dadhi-śaṅkha-tuṣārābhaṁ kṣīrodārṇava-sambhavam, Namāmi śaśinaṁ somaṁ śambhor mukuṭa-bhūṣaṇam."
+          },
+          "meaning": {
+            "en": "I bow to Soma (Moon), pure as curd, conch, and snow, born of the milky ocean, ornament on Shiva's crown."
+          }
+        },
+        {
+          "index": 3,
+          "label": {
+            "en": "Mangala (Mars)",
+            "te": "కుజుడు",
+            "hi": "मंगल"
+          },
+          "text": {
+            "sa": "धरणीगर्भसम्भूतं विद्युत्कान्तिसमप्रभम्। कुमारं शक्तिहस्तं तं मङ्गलं प्रणमाम्यहम्॥",
+            "te": "ధరణీగర్భసంభూతం విద్యుత్కాంతిసమప్రభమ్ | కుమారం శక్తిహస్తం తం మంగళం ప్రణమామ్యహమ్ ‖",
+            "hi": "धरणीगर्भसम्भूतं विद्युत्कान्तिसमप्रभम्। कुमारं शक्तिहस्तं तं मङ्गलं प्रणमाम्यहम्॥",
+            "en": "Dharaṇī-garbha-sambhūtaṁ vidyut-kānti-samaprabham, Kumāraṁ śakti-hastaṁ taṁ maṅgalaṁ praṇamāmyaham."
+          },
+          "meaning": {
+            "en": "I bow to Mangala (Mars), born of Mother Earth, radiant like lightning, holding a spear."
+          }
+        },
+        {
+          "index": 4,
+          "label": {
+            "en": "Budha (Mercury)",
+            "te": "బుధుడు",
+            "hi": "बुध"
+          },
+          "text": {
+            "sa": "प्रियङ्गुकलिकाश्यामं रूपेणाप्रतिमं बुधम्। सौम्यं सौम्यगुणोपेतं तं बुधं प्रणमाम्यहम्॥",
+            "te": "ప్రియంగుకళికాశ్యామం రూపేణాప్రతిమం బుధమ్ | సౌమ్యం సౌమ్యగుణోపేతం తం బుధం ప్రణమామ్యహమ్ ‖",
+            "hi": "प्रियङ्गुकलिकाश्यामं रूपेणाप्रतिमं बुधम्। सौम्यं सौम्यगुणोपेतं तं बुधं प्रणमाम्यहम्॥",
+            "en": "Priyaṅgu-kalikā-śyāmaṁ rūpeṇāpratimaṁ budham, Saumyaṁ saumya-guṇopetaṁ taṁ budhaṁ praṇamāmyaham."
+          },
+          "meaning": {
+            "en": "I bow to Budha (Mercury), gentle and endowed with supreme intelligence and grace."
+          }
+        },
+        {
+          "index": 5,
+          "label": {
+            "en": "Guru (Jupiter)",
+            "te": "గురుడు",
+            "hi": "बृहस्पति"
+          },
+          "text": {
+            "sa": "देवानां च ऋषीणां च गुरुं काञ्चनसन्निभम्। बुद्धिभूतं त्रिलोकेशं तं नमामि बृहस्पतिम्॥",
+            "te": "దేవానాం చ ఋషీణాం చ గురుం కాంచనసన్నిభమ్ | బుద్ధిభూతం త్రిలోకేశం తం నమామి బృహస్పతిమ్ ‖",
+            "hi": "देवानां च ऋषीणां च गुरुं काञ्चनसन्निभम्। बुद्धिभूतं त्रिलोकेशं तं नमामि बृहस्पतिम्॥",
+            "en": "Devānāṁ ca ṛṣīṇāṁ ca guruṁ kāñcana-sannibham, Buddhi-bhūtaṁ trilokeśaṁ taṁ namāmi bṛhaspatim."
+          },
+          "meaning": {
+            "en": "I bow to Brihaspati (Jupiter), golden-hued preceptor of gods and sages, embodiment of wisdom."
+          }
+        },
+        {
+          "index": 6,
+          "label": {
+            "en": "Shukra (Venus)",
+            "te": "శుక్రుడు",
+            "hi": "शुक्र"
+          },
+          "text": {
+            "sa": "हिमकुन्दमृणालाभं दैत्यानां परमं गुरुम्। सर्वशास्त्रप्रवक्तारं भार्गवं प्रणमाम्यहम्॥",
+            "te": "హిమకుందమృణాలాభం దైత్యానాం పరమం గురుమ్ | సర్వశాస్త్రప్రవక్తారం భార్గవం ప్రణమామ్యహమ్ ‖",
+            "hi": "हिमकुन्दमृणालाभं दैत्यानां परमं गुरुम्। सर्वशास्त्रप्रवक्तारं भार्गवं प्रणमाम्यहम्॥",
+            "en": "Hima-kunda-mṛṇālābhaṁ daityānāṁ paramaṁ gurum, Sarva-śāstra-pravaktāraṁ bhārgavaṁ praṇamāmyaham."
+          },
+          "meaning": {
+            "en": "I bow to Shukracharya (Venus), lustrous as jasmine and snow, master of all sacred sciences."
+          }
+        },
+        {
+          "index": 7,
+          "label": {
+            "en": "Shani (Saturn)",
+            "te": "శనీశ్వరుడు",
+            "hi": "शनि"
+          },
+          "text": {
+            "sa": "नीलाञ्जनसमाभासं रविपुत्रं यमाग्रजम्। छायामार्तण्डसम्भूतं तं नमामि शनैश्चरम्॥",
+            "te": "నీలాంజనసమాభాసం రవిపుత్రం యమాగ్రజమ్ | ఛాయామార్తండసంభూతం తం నమామి శనైశ్చరమ్ ‖",
+            "hi": "नीलाञ्जनसमाभासं रविपुत्रं यमाग्रजम्। छायामार्तण्डसम्भूतं तं नमामि शनैश्चरम्॥",
+            "en": "Nīlāñjana-samābhāsaṁ raviputraṁ yamāgrajam, Chāyā-mārtaṇḍa-sambhūtaṁ taṁ namāmi śanaiścaram."
+          },
+          "meaning": {
+            "en": "I bow to Shanaischara (Saturn), dark sapphire-hued son of Surya and Chhaya, elder brother of Yama."
+          }
+        },
+        {
+          "index": 8,
+          "label": {
+            "en": "Rahu",
+            "te": "రాహువు",
+            "hi": "राहु"
+          },
+          "text": {
+            "sa": "अर्धकायं महावीर्यं चन्द्रादित्यविमर्दनम्। सिंहिकागर्भसम्भूतं तं राहुं प्रणमाम्यहम्॥",
+            "te": "అర్ధకాయం మహావీర్యం చంద్రాదిత్యవిమర్దనమ్ | సింహికాగర్భసంభూతం తం రాహుం ప్రణమామ్యహమ్ ‖",
+            "hi": "अर्धकायं महावीर्यं चन्द्रादित्यविमर्दनम्। सिंहिकागर्भसम्भूतं तं राहुं प्रणमाम्यहम्॥",
+            "en": "Ardha-kāyaṁ mahā-vīryaṁ candrāditya-vimardanam, Siṁhikā-garbha-sambhūtaṁ taṁ rāhuṁ praṇamāmyaham."
+          },
+          "meaning": {
+            "en": "I bow to Rahu, mighty half-bodied celestial force born of Simhika."
+          }
+        },
+        {
+          "index": 9,
+          "label": {
+            "en": "Ketu",
+            "te": "కేతువు",
+            "hi": "केतु"
+          },
+          "text": {
+            "sa": "पलाशपुष्पसंकाशं तारकाग्रहमस्तकम्। रौद्रं रौद्रात्मकं घोरं तं केतुं प्रणमाम्यहम्॥",
+            "te": "పలాశపుష్పసంకాశం తారకాగ్రహమస్తకమ్ | రౌద్రం రౌద్రాత్మకం ఘోరం తం కేతుం ప్రణమామ్యహమ్ ‖",
+            "hi": "पलाशपुष्पसंकाशं तारकाग्रहमस्तकम्। रौद्रं रौद्रात्मकं घोरं तं केतुं प्रणमाम्यहम्॥",
+            "en": "Palāśa-puṣpa-saṁkāśaṁ tārakā-graha-mastakam, Raudraṁ raudrātmakaṁ ghoraṁ taṁ ketuṁ praṇamāmyaham."
+          },
+          "meaning": {
+            "en": "I bow to Ketu, glowing like the Palasha flower, crown of the stars and planets."
+          }
+        }
+      ],
+      "tags": [
+        "navagraha",
+        "planets",
+        "shani",
+        "surya",
+        "guru",
+        "rashi",
+        "nakshatra",
+        "dosha shanti"
+      ]
+    }
+  ]
+}

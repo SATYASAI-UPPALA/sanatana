@@ -1,10 +1,11 @@
 "use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { User, BookOpen, Heart, Bell, BellOff, Moon, Sun, Globe, Trash2, Sparkles } from "lucide-react";
+import { User, BookOpen, Heart, Bell, BellOff, Moon, Sun, Globe, Trash2, Sparkles, LogIn, UserPlus, LogOut, Mail, Phone } from "lucide-react";
 import { useStore, parseBookmarkKey } from "@/store/useStore";
 import { LANGUAGE_OPTIONS } from "@/lib/languages";
 import { useT } from "@/lib/translations";
+import { translateLocation } from "@/lib/panchangam-translations";
 import { LOCATIONS } from "@/lib/panchangam";
 import { getDailySpecialReport, buildNotificationPayload } from "@/lib/daily-specials";
 
@@ -26,6 +27,29 @@ export default function ProfilePage() {
   const [mounted, setMounted] = useState(false);
   const [permState, setPermState] = useState<NotificationPermission | "unsupported">("default");
   const [notifMsg, setNotifMsg] = useState<string | null>(null);
+  const [accountUser, setAccountUser] = useState<{
+    id: string;
+    name: string;
+    age: number;
+    email: string;
+    phone: string;
+  } | null>(null);
+  const [authLoaded, setAuthLoaded] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/auth/me")
+      .then((r) => r.json())
+      .then((d: { user?: { id: string; name: string; age: number; email: string; phone: string } | null }) => {
+        setAccountUser(d.user ?? null);
+      })
+      .catch(() => {})
+      .finally(() => setAuthLoaded(true));
+  }, []);
+
+  const handleLogout = async () => {
+    await fetch("/api/auth/logout", { method: "POST" });
+    setAccountUser(null);
+  };
 
   useEffect(() => {
     setMounted(true);
@@ -95,12 +119,73 @@ export default function ProfilePage() {
           <div className="w-20 h-20 rounded-full bg-white bg-opacity-20 flex items-center justify-center mx-auto mb-4 border-2 border-amber-400 border-opacity-50">
             <User className="w-10 h-10 text-white" />
           </div>
-          <h1 className="text-2xl font-bold text-white mb-1">{tr("profile.title")}</h1>
-          <p className="text-amber-200 text-sm">📍 {selectedLocation.name} · 🌐 {LANGUAGE_OPTIONS.find(l => l.code === language)?.nativeName}</p>
+          <h1 className="text-2xl font-bold text-white mb-1">
+            {accountUser ? accountUser.name : tr("profile.title")}
+          </h1>
+          <p className="text-amber-200 text-sm">📍 {translateLocation(selectedLocation.name, language)} · 🌐 {LANGUAGE_OPTIONS.find(l => l.code === language)?.nativeName}</p>
         </div>
       </div>
 
       <div className="max-w-2xl mx-auto px-4 py-8">
+        {/* Account Card (Logged In Details OR Login / Sign Up CTAs) */}
+        {authLoaded && (
+          <div className="bg-white border border-amber-200 rounded-2xl p-5 mb-6 shadow-sm">
+            {accountUser ? (
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-bold uppercase tracking-wider text-orange-700 bg-orange-50 border border-orange-200 px-2.5 py-0.5 rounded-full">
+                      Signed In
+                    </span>
+                    <span className="text-xs text-gray-500">Age: {accountUser.age}</span>
+                  </div>
+                  <div className="text-lg font-bold text-gray-900">{accountUser.name}</div>
+                  <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-600">
+                    <span className="inline-flex items-center gap-1">
+                      <Mail className="w-3.5 h-3.5 text-orange-600" /> {accountUser.email}
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <Phone className="w-3.5 h-3.5 text-orange-600" /> {accountUser.phone}
+                    </span>
+                  </div>
+                </div>
+                <button
+                  onClick={handleLogout}
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-red-200 bg-red-50 text-red-700 text-xs font-bold hover:bg-red-100 shrink-0"
+                >
+                  <LogOut className="w-3.5 h-3.5" /> Log Out
+                </button>
+              </div>
+            ) : (
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <h2 className="font-bold text-gray-900 text-sm">
+                    {language === "te" ? "ఖాతాలో లాగిన్ అవ్వండి" : "Sign In to Your Sanatana Account"}
+                  </h2>
+                  <p className="text-xs text-gray-500 mt-0.5">
+                    {language === "te"
+                      ? "కొత్త యూజర్లు ముందుగా సైన్ అప్ చేయాలి (పేరు, వయస్సు, ఇమెయిల్, ఫోన్)."
+                      : "New users must sign up first (Name, Age, Email & Phone) before logging in."}
+                  </p>
+                </div>
+                <div className="flex gap-2 shrink-0">
+                  <Link
+                    href="/login"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-orange-700 text-white text-xs font-bold hover:opacity-90"
+                  >
+                    <LogIn className="w-3.5 h-3.5" /> Log In
+                  </Link>
+                  <Link
+                    href="/signup"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold hover:bg-amber-100"
+                  >
+                    <UserPlus className="w-3.5 h-3.5" /> Sign Up
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
         {/* Stats */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
           <StatCard icon={<Heart className="w-5 h-5 text-red-500" />} label="Bookmarks" count={mounted ? bookmarks.length : 0} onClick={() => setActiveTab("bookmarks")} />

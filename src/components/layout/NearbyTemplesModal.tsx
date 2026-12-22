@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useStore } from "@/store/useStore";
 import { getDailySpecialReport, pickText } from "@/lib/daily-specials";
+import { translateLocation } from "@/lib/panchangam-translations";
 import { fetchNearbyHinduTemples, type NearbyTemple } from "@/lib/nearby-temples";
 import type { Language } from "@/types";
 
@@ -200,7 +201,7 @@ export default function NearbyTemplesModal({
           <div className="min-w-0">
             <div className="flex items-center gap-2 text-xs uppercase tracking-wider font-bold opacity-90 mb-0.5">
               <span>🛕</span>
-              <span>{selectedLocation.name}</span>
+              <span>{translateLocation(selectedLocation.name, language)}</span>
               {report && (
                 <span className="bg-black/20 px-2 py-0.5 rounded-full text-[10px]">
                   {L.todayBadge}: {report.tithiLabel}
@@ -276,7 +277,7 @@ export default function NearbyTemplesModal({
             <div className="flex items-center justify-between px-3.5 py-2 bg-theme-surface border-b border-theme-border text-[11px]">
               <span className="font-semibold text-theme-text flex items-center gap-1.5 truncate">
                 <MapPin className="w-3.5 h-3.5 text-theme-accent shrink-0" />
-                {focusCoords ? focusCoords.name : `${selectedLocation.name} (${selectedLocation.lat.toFixed(3)}, ${selectedLocation.lng.toFixed(3)})`}
+                {focusCoords ? focusCoords.name : `${translateLocation(selectedLocation.name, language)} (${selectedLocation.lat.toFixed(3)}, ${selectedLocation.lng.toFixed(3)})`}
               </span>
               <a
                 href={googleSearchAllUrl}

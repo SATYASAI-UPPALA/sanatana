@@ -3,7 +3,7 @@ import { useState, useMemo, useCallback, useEffect } from "react";
 import { getPanchangam, generateObservancesIcs } from "@/lib/panchangam";
 import { useStore } from "@/store/useStore";
 import { useT } from "@/lib/translations";
-import { translateTerm, translateTithi, translateMasa, translateYoga } from "@/lib/panchangam-translations";
+import { translateTerm, translateTithi, translateMasa, translateYoga, translateSamvatsara, translateLocation } from "@/lib/panchangam-translations";
 import { MapPin, Navigation, Download } from "lucide-react";
 import VoiceNarrationBar from "@/components/audio/VoiceNarrationBar";
 
@@ -80,7 +80,7 @@ export default function PanchangamPage() {
     { label: tr("panchangam.masa"), value: translateMasa(panchangam.masa, language), icon: "📆", description: tr("panchangam.hindu_month") },
     { label: tr("panchangam.ritu"), value: translateTerm(panchangam.ritu, language), icon: "🌿", description: tr("panchangam.season") },
     { label: tr("panchangam.ayana"), value: translateTerm(panchangam.ayana, language), icon: "🌞", description: tr("panchangam.solar_half") },
-    { label: tr("panchangam.samvatsara"), value: panchangam.samvatsara, icon: "🕰️", description: tr("panchangam.hindu_year") },
+    { label: tr("panchangam.samvatsara"), value: translateSamvatsara(panchangam.samvatsara, language), icon: "🕰️", description: tr("panchangam.hindu_year") },
   ];
 
   const timings = [
@@ -140,7 +140,7 @@ export default function PanchangamPage() {
               <span className="flex items-center gap-2 min-w-0">
                 <MapPin className="w-4 h-4 text-orange-500 shrink-0" />
                 <span className="truncate font-medium">
-                  {mounted ? selectedLocation.name : tr("common.loading")}
+                  {mounted ? translateLocation(selectedLocation.name, language) : tr("common.loading")}
                 </span>
               </span>
               <span className="inline-flex items-center gap-1 text-xs font-semibold text-orange-600 shrink-0">
@@ -175,7 +175,7 @@ export default function PanchangamPage() {
         {/* Main Panchangam Grid */}
         <div className="max-w-4xl mx-auto">
           <VoiceNarrationBar
-            title={`Panchangam for ${selectedLocation.name}`}
+            title={`Panchangam for ${translateLocation(selectedLocation.name, language)}`}
             headingLabel="Listen to Daily Panchangam Briefing"
             compact
             sections={[
@@ -185,7 +185,7 @@ export default function PanchangamPage() {
               },
               {
                 label: "Panchangam Elements",
-                text: `Tithi is ${translateTithi(panchangam.tithi, language)}. Vara is ${translateTerm(panchangam.vara, language)}. Nakshatra is ${translateTerm(panchangam.nakshatra, language)}. Yoga is ${translateYoga(panchangam.yoga, language)}. Karana is ${translateTerm(panchangam.karana, language)}. Paksha is ${translateTerm(panchangam.paksha, language)}. Masa is ${translateMasa(panchangam.masa, language)}. Ritu is ${translateTerm(panchangam.ritu, language)}. Ayana is ${translateTerm(panchangam.ayana, language)}. Samvatsara is ${panchangam.samvatsara}.`,
+                text: `Tithi is ${translateTithi(panchangam.tithi, language)}. Vara is ${translateTerm(panchangam.vara, language)}. Nakshatra is ${translateTerm(panchangam.nakshatra, language)}. Yoga is ${translateYoga(panchangam.yoga, language)}. Karana is ${translateTerm(panchangam.karana, language)}. Paksha is ${translateTerm(panchangam.paksha, language)}. Masa is ${translateMasa(panchangam.masa, language)}. Ritu is ${translateTerm(panchangam.ritu, language)}. Ayana is ${translateTerm(panchangam.ayana, language)}. Samvatsara is ${translateSamvatsara(panchangam.samvatsara, language)}.`,
               },
               {
                 label: "Key Timings",
@@ -200,7 +200,7 @@ export default function PanchangamPage() {
               : "..."}
           </h2>
           <p className="text-center text-amber-700 text-sm mb-8">
-            📍 {mounted ? selectedLocation.name : "—"}
+            📍 {mounted ? translateLocation(selectedLocation.name, language) : "—"}
             {mounted && selectedLocation.region ? `, ${selectedLocation.region}` : ""}
             {mounted ? ` (${selectedLocation.lat.toFixed(2)}°, ${selectedLocation.lng.toFixed(2)}° · ${panchangam.timezone})` : ""}
           </p>

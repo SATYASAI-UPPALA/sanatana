@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, useMemo } from "react";
 import { MapPin, Navigation, Search, X, Loader2, Sun, Moon, AlertCircle, CheckCircle2 } from "lucide-react";
 import { useStore } from "@/store/useStore";
 import { useT } from "@/lib/translations";
+import { translateLocation } from "@/lib/panchangam-translations";
 import { translateTithi } from "@/lib/panchangam-translations";
 import { LOCATIONS, PanchangLocation, getPanchangam } from "@/lib/panchangam";
 import { requestBrowserLocation, searchCities } from "@/lib/location";
@@ -330,7 +331,7 @@ export default function LocationPrompt() {
                               : "bg-amber-50 text-gray-700 border-amber-200 hover:bg-orange-50 hover:text-orange-700 hover:border-orange-300"
                           }`}
                         >
-                          {loc.name}
+                          {translateLocation(loc.name, language)}
                         </button>
                       );
                     })}
@@ -344,7 +345,7 @@ export default function LocationPrompt() {
                   onClick={handleDismiss}
                   className="text-xs text-gray-500 hover:text-orange-600 transition-colors underline underline-offset-2"
                 >
-                  {tr("location.continue_with")} {selectedLocation.name}
+                  {tr("location.continue_with")} {translateLocation(selectedLocation.name, language)}
                 </button>
               </div>
             </div>

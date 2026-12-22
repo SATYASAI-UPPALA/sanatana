@@ -4,7 +4,6 @@ import TodaysPanchangam from "@/components/home/TodaysPanchangam";
 import InteractiveFeaturesHub from "@/components/home/InteractiveFeaturesHub";
 import SacredHeritageSections from "@/components/home/SacredHeritageSections";
 import WisdomAndGallerySections from "@/components/home/WisdomAndGallerySections";
-import ExploreCategories from "@/components/home/ExploreCategories";
 import FeaturedSection from "@/components/home/FeaturedSection";
 import OmDivider from "@/components/ui/OmDivider";
 
@@ -23,10 +22,9 @@ export default function HomePage() {
       <OmDivider />
       <SacredHeritageSections />
       <OmDivider />
-      <WisdomAndGallerySections />
-      <OmDivider />
-      <ExploreCategories />
       <FeaturedSection />
+      <OmDivider />
+      <WisdomAndGallerySections />
     </>
   );
 }

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { getPanchangam, generateObservancesIcs } from "@/lib/panchangam";
 import { useStore } from "@/store/useStore";
 import { useT } from "@/lib/translations";
-import { translateTerm, translateTithi } from "@/lib/panchangam-translations";
+import { translateTerm, translateTithi, translateLocation } from "@/lib/panchangam-translations";
 import { ChevronLeft, ChevronRight, MapPin, Download } from "lucide-react";
 
 function toLocalDateStr(d: Date): string {
@@ -87,7 +87,7 @@ export default function CalendarPage() {
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-amber-200 bg-white hover:bg-orange-50 text-gray-700 focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm font-medium transition-colors shadow-sm"
           >
             <MapPin className="w-4 h-4 text-orange-500" />
-            <span>{mounted ? selectedLocation.name : tr("common.loading")}</span>
+            <span>{mounted ? translateLocation(selectedLocation.name, language) : tr("common.loading")}</span>
             <span className="text-xs text-orange-600 ml-1">{tr("location.change")}</span>
           </button>
           <button

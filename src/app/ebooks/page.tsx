@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import { BookOpen, Download, Mail, CheckCircle2, Lock } from "lucide-react";
+import Link from "next/link";
+import { BookOpen, Download, Mail, CheckCircle2, Lock, Sparkles, ArrowRight } from "lucide-react";
 
 const EBOOKS = [
   {
@@ -154,6 +155,41 @@ export default function EbooksPage() {
 
         {/* E-Books Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          {/* FIRST CARD: Stotram, Chalisa & Ashtottaram Library */}
+          <Link
+            href="/stotrams"
+            className="md:col-span-2 group bg-theme-surface border-2 border-theme-accent rounded-3xl p-6 md:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-md hover:shadow-lg transition-all"
+          >
+            <div className="space-y-3 flex-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-theme-accent text-theme-accent-text text-[11px] font-bold uppercase tracking-wider">
+                  <Sparkles className="w-3 h-3" /> New Interactive Library
+                </span>
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-theme-bg border border-theme-border text-[11px] font-semibold text-theme-accent-secondary">
+                  Telugu • Devanagari • IAST
+                </span>
+              </div>
+              <div className="flex items-start gap-3">
+                <span className="text-5xl shrink-0">📿</span>
+                <div>
+                  <h3 className="text-2xl font-bold text-theme-text group-hover:text-theme-accent transition-colors leading-[1.35]">
+                    Stotram, Chalisa &amp; Ashtottaram Library
+                  </h3>
+                  <div className="text-xs font-semibold text-theme-accent-secondary mt-0.5">
+                    Hanuman Chalisa (43) • Sri Venkateswara Ashtottaram (108 Names) • Shiva Panchakshara • Ganesha • Navagraha
+                  </div>
+                </div>
+              </div>
+              <p className="text-sm text-theme-muted leading-relaxed">
+                Organized by deity with instant search, A-/A+ font sizing, tap-to-advance 108-name chanting tracker, Screen Wake Lock, WhatsApp share, and clean Print / PDF reader mode. No email needed — open instantly!
+              </p>
+            </div>
+            <div className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-theme-accent text-theme-accent-text font-bold text-sm shadow-sm group-hover:opacity-95 shrink-0 w-full md:w-auto">
+              Open Stotram Library
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </div>
+          </Link>
+
           {EBOOKS.map((book) => (
             <div
               key={book.id}

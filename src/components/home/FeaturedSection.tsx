@@ -1,11 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { DEITIES } from "@/lib/deities-data";
-import { FESTIVALS } from "@/lib/festivals-data";
 import { STORIES } from "@/lib/stories-data";
 import { BHAGAVAD_GITA_CHAPTERS } from "@/lib/scriptures-data";
-import { BookOpen, Calendar, ArrowRight, Copy, Check } from "lucide-react";
+import { BookOpen, ArrowRight, Copy, Check } from "lucide-react";
 import { useStore } from "@/store/useStore";
 import { useT } from "@/lib/translations";
 
@@ -27,17 +25,13 @@ export default function FeaturedSection() {
   const { language } = useStore();
   const tr = useT(language);
   const [daySeed, setDaySeed] = useState(0);
-  const [monthSeed, setMonthSeed] = useState(0);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     const now = new Date();
     setDaySeed(getDaySeed(now));
-    setMonthSeed(now.getMonth());
   }, []);
 
-  const deityOfWeek = DEITIES[Math.floor(daySeed / 7) % DEITIES.length];
-  const festivalOfMonth = FESTIVALS[monthSeed % FESTIVALS.length];
   const storyOfDay = STORIES[daySeed % STORIES.length];
   const shlokaOfDay = ALL_SHLOKAS[daySeed % ALL_SHLOKAS.length];
 
@@ -65,62 +59,7 @@ export default function FeaturedSection() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {/* Deity of the Week */}
-          <div className="bg-theme-surface border border-theme-border rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all group">
-            <div className="bg-gradient-to-br from-blue-600 to-indigo-700 p-8 text-center relative overflow-hidden">
-              <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.3) 1px, transparent 1px)", backgroundSize: "20px 20px" }} />
-              <span className="text-7xl block mb-3">{deityOfWeek.iconEmoji}</span>
-              <div className="text-xs text-blue-200 uppercase tracking-wider mb-1">Deity of the Week</div>
-              <h3 className="text-2xl font-bold text-white">{deityOfWeek.name}</h3>
-              <div className="text-blue-200 text-sm mt-1">{deityOfWeek.nameTelugu} · {deityOfWeek.nameHindi}</div>
-            </div>
-            <div className="p-6">
-              <p className="text-theme-muted text-sm leading-relaxed mb-4 line-clamp-3">
-                {deityOfWeek.description}
-              </p>
-              <div className="flex flex-wrap gap-2 mb-4">
-                {deityOfWeek.tags?.slice(0, 3).map((tag) => (
-                  <span key={tag} className="text-xs bg-theme-bg border border-theme-border text-theme-accent-secondary px-2 py-1 rounded-full">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <Link
-                href={`/gods/${deityOfWeek.id}`}
-                className="inline-flex items-center gap-2 text-theme-accent font-semibold text-sm hover:opacity-80 group-hover:translate-x-1 transition-all"
-              >
-                Learn About {deityOfWeek.name.split(" ").pop()} <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-
-          {/* Festival of the Month */}
-          <div className="bg-theme-surface border border-theme-border rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all group">
-            <div className="bg-gradient-to-br from-orange-500 to-amber-600 p-8 text-center relative overflow-hidden">
-              <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.3) 1px, transparent 1px)", backgroundSize: "20px 20px" }} />
-              <span className="text-7xl block mb-3">{festivalOfMonth.iconEmoji}</span>
-              <div className="text-xs text-orange-100 uppercase tracking-wider mb-1">Festival of the Month</div>
-              <h3 className="text-2xl font-bold text-white">{festivalOfMonth.name}</h3>
-              <div className="text-orange-100 text-sm mt-1">{festivalOfMonth.nameTelugu} · {festivalOfMonth.nameHindi}</div>
-            </div>
-            <div className="p-6">
-              <p className="text-theme-muted text-sm leading-relaxed mb-4 line-clamp-3">
-                {festivalOfMonth.description}
-              </p>
-              <div className="flex items-center gap-2 mb-4">
-                <Calendar className="w-4 h-4 text-theme-accent" />
-                <span className="text-xs text-theme-muted">{festivalOfMonth.tithiInfo}</span>
-              </div>
-              <Link
-                href={`/festivals/${festivalOfMonth.id}`}
-                className="inline-flex items-center gap-2 text-theme-accent font-semibold text-sm hover:opacity-80 group-hover:translate-x-1 transition-all"
-              >
-                Full Festival Guide <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-
+        <div className="max-w-xl mx-auto">
           {/* Story of the Day */}
           <div className="bg-theme-surface border border-theme-border rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all group">
             <div className="bg-gradient-to-br from-emerald-500 to-teal-600 p-8 text-center relative overflow-hidden">

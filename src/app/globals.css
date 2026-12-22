@@ -196,3 +196,30 @@ body {
   background-color: transparent !important;
   box-shadow: none !important;
 }
+
+@media print {
+  header,
+  footer,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  body,
+  html {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  main {
+    padding-top: 0 !important;
+  }
+
+  .stotram-verse-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 1px solid #dddddd !important;
+    box-shadow: none !important;
+  }
+}

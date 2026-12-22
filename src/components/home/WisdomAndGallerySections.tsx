@@ -1,7 +1,7 @@
 "use client";
 import { useState, useMemo } from "react";
 import Link from "next/link";
-import { ArrowRight, Search, BookOpen, Flame, Sparkles, Camera } from "lucide-react";
+import { ArrowRight, Search, BookOpen, Flame, Sparkles, Camera, ExternalLink, PlayCircle, Globe } from "lucide-react";
 import TempleImage from "@/components/ui/TempleImage";
 
 const DAILY_PRACTICES = [
@@ -9,6 +9,8 @@ const DAILY_PRACTICES = [
     emoji: "🪔",
     title: "Daily Puja Vidhanam",
     href: "/puja-guides/daily-puja",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Indian_Arati_diya.jpg/960px-Indian_Arati_diya.jpg",
+    imagePos: "center" as const,
     description: "Simple morning & evening home worship routine: lighting a lamp, achamanam, offering flowers, incense, naivedyam, and aarti.",
     accent: "15–30 mins daily",
   },
@@ -16,6 +18,8 @@ const DAILY_PRACTICES = [
     emoji: "🕉️",
     title: "Mantras & Shlokas (Telugu + English)",
     href: "/culture/daily-wisdom",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/108%2B1_five_mukhi_Rudraksha_mala.jpg/960px-108%2B1_five_mukhi_Rudraksha_mala.jpg",
+    imagePos: "center" as const,
     telugu: "శుక్లాంబరధరం విష్ణుం శశివర్ణం చతుర్భుజమ్ | ప్రసన్నవదనం ధ్యాయేత్ సర్వ విఘ్నోపశాంతయే ||",
     english: "Shuklambaradharam Vishnum Shashivarnam Chaturbhujam | Prasanna Vadanam Dhyayet Sarva Vighnopashantaye",
     meaning: "We meditate upon the all-pervading Lord dressed in white, radiant as the moon with a serene face, to remove all obstacles.",
@@ -25,6 +29,8 @@ const DAILY_PRACTICES = [
     emoji: "🧘",
     title: "Dhyana & Meditation",
     href: "/culture/yoga-paths",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Dhyana_Tapasya_Meditating_at_Dawn.jpg/960px-Dhyana_Tapasya_Meditating_at_Dawn.jpg",
+    imagePos: "upper" as const,
     description: "Quiet breath awareness (Pranayama), Om chanting, and mindful stillness during Brahma Muhurtam to cultivate clarity and calm.",
     accent: "Mind & Breath",
   },
@@ -32,6 +38,8 @@ const DAILY_PRACTICES = [
     emoji: "🌙",
     title: "Vratam & Fasting Rules",
     href: "/festivals?category=vaishnava",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Navratri_Kalash_Puja.jpg/960px-Navratri_Kalash_Puja.jpg",
+    imagePos: "center" as const,
     description: "Ekadashi, Pradosham, and festival fasting guidelines — light sattvic meals, hydration, prayer, kindness, and breaking fast cleanly.",
     accent: "Self-Discipline",
   },
@@ -41,71 +49,82 @@ const PHILOSOPHY_CONCEPTS = [
   {
     term: "Karma",
     sanskrit: "कर्म",
+    subtitle: "Action, Cause & Effect",
     href: "/culture/philosophy",
-    summary: "The universal law of action and consequence. Every intentional thought, word, and deed plants a seed that shapes our future growth and character.",
+    summary:
+      "Derived from the Sanskrit root 'kri' (to act), Karma is the universal law of action and consequence — not fatalism or blind punishment. Every intentional thought, word, and deed leaves an imprint (samskara) that shapes our habits, inner peace, and future path.",
+    deepNote:
+      "The Bhagavad Gita (2.47) teaches Nishkama Karma: give your finest effort to duty while releasing anxious attachment to outcomes.",
+    articleUrl: "https://en.wikipedia.org/wiki/Karma_in_Hinduism",
+    articleLabel: "Wikipedia: Karma",
+    blogUrl: "https://www.britannica.com/topic/karma",
+    blogLabel: "Britannica Guide",
+    youtubeUrl: "https://www.youtube.com/results?search_query=Karma+Yoga+Bhagavad+Gita+Hindu+philosophy+explained",
+    youtubeLabel: "YouTube Lectures",
   },
   {
     term: "Dharma",
     sanskrit: "धर्म",
+    subtitle: "Righteous Duty & Cosmic Order",
     href: "/culture/philosophy",
-    summary: "Righteous living, ethical responsibility, and harmony with the cosmos. Practicing truth, fairness, and compassion according to one's stage in life.",
+    summary:
+      "From 'dhr' (to uphold or sustain), Dharma means the moral, ethical, and cosmic harmony that holds life and society together. It guides us to live with truth (satya), compassion (daya), fairness, and responsibility according to our stage in life (Swadharma).",
+    deepNote:
+      "Sri Rama exemplifies Dharma in relationships (Ramayana), Yudhishthira wrestles with subtle dilemmas (Mahabharata), and Krishna unites Dharma with inner wisdom (Gita).",
+    articleUrl: "https://en.wikipedia.org/wiki/Dharma",
+    articleLabel: "Wikipedia: Dharma",
+    blogUrl: "https://www.britannica.com/topic/dharma-religious-concept",
+    blogLabel: "Britannica Guide",
+    youtubeUrl: "https://www.youtube.com/results?search_query=Dharma+meaning+in+Hinduism+Bhagavad+Gita+explained",
+    youtubeLabel: "YouTube Lectures",
   },
   {
     term: "Moksha",
     sanskrit: "मोक्ष",
+    subtitle: "Ultimate Spiritual Liberation",
     href: "/culture/philosophy",
-    summary: "Spiritual liberation from ignorance and the cycle of rebirth — realizing one's true infinite, peaceful nature in unity with the Divine.",
+    summary:
+      "Moksha (also called Mukti) is the highest aim among the four Purusharthas (Dharma, Artha, Kama, Moksha). It is liberation from ignorance, fear, greed, and the repetitive cycle of birth and rebirth — realizing lasting inner freedom and union with the Divine.",
+    deepNote:
+      "Traditions recognize multiple paths to Moksha: Karma Yoga (selfless service), Bhakti Yoga (loving devotion), Jnana Yoga (wisdom), and Raja Yoga (meditation).",
+    articleUrl: "https://en.wikipedia.org/wiki/Moksha",
+    articleLabel: "Wikipedia: Moksha",
+    blogUrl: "https://www.britannica.com/topic/moksha-Indian-religion",
+    blogLabel: "Britannica Guide",
+    youtubeUrl: "https://www.youtube.com/results?search_query=Moksha+in+Hindu+philosophy+Swami+Sarvapriyananda+explained",
+    youtubeLabel: "YouTube Lectures",
   },
   {
     term: "Samsara",
     sanskrit: "संसार",
+    subtitle: "Cycle of Rebirth & Growth",
     href: "/culture/hinduism-basics",
-    summary: "The continuous cycle of birth, growth, death, and rebirth through which the soul evolves, learns lessons, and matures toward liberation.",
+    summary:
+      "Literally 'flowing together' or 'wandering on', Samsara describes the continuous cycle of birth, growth, decay, death, and rebirth driven by Karma and unfulfilled desires. Rather than hopelessness, Hinduism views it as a compassionate classroom where the soul gradually matures.",
+    deepNote:
+      "As Krishna illustrates in Bhagavad Gita 2.22, the soul transitions through bodies just as a person changes worn-out garments for new ones.",
+    articleUrl: "https://en.wikipedia.org/wiki/Sa%E1%B9%83s%C4%81ra",
+    articleLabel: "Wikipedia: Samsara",
+    blogUrl: "https://www.britannica.com/topic/samsara",
+    blogLabel: "Britannica Guide",
+    youtubeUrl: "https://www.youtube.com/results?search_query=Samsara+and+reincarnation+Hindu+philosophy+explained",
+    youtubeLabel: "YouTube Lectures",
   },
   {
     term: "Atma (Atman)",
     sanskrit: "आत्मन्",
+    subtitle: "The Eternal Inner Self",
     href: "/scriptures?category=upanishad",
-    summary: "The eternal, indestructible inner Self beyond body and mind — pure witnessing consciousness identical in essence with Brahman.",
-  },
-];
-
-const TRADITIONS = [
-  {
-    emoji: "🔴",
-    title: "Why We Apply Tilak",
-    href: "/culture/symbols",
-    explanation: "Placed at the Ajna Chakra (center between the eyebrows) to focus awareness, cool the mind, protect vital energy, and remind us of the Divine.",
-  },
-  {
-    emoji: "🙏",
-    title: "Why We Do Namaskar",
-    href: "/culture",
-    explanation: "Joining both palms unites left and right hemispheres and honours the sacred Atman residing within the other person — 'The Divine in me bows to the Divine in you.'",
-  },
-  {
-    emoji: "🔥",
-    title: "Why We Perform Aarti",
-    href: "/puja-guides",
-    explanation: "Circling a camphor or ghee flame removes darkness (ignorance) before the deity; warming our palms over the flame reminds us to carry divine light into daily life.",
-  },
-  {
-    emoji: "🍚",
-    title: "Why We Share Prasadam",
-    href: "/puja-guides",
-    explanation: "Food first offered to God with gratitude transforms into sanctified 'grace' (Prasadam) — cultivating humility, thankfulness, and shared community warmth.",
-  },
-  {
-    emoji: "🪔",
-    title: "Why We Light a Diya",
-    href: "/culture/symbols",
-    explanation: "The lamp symbolizes wisdom dispelling darkness. Lighting a diya at dawn and dusk invokes auspiciousness, peace, and steady awareness at home.",
-  },
-  {
-    emoji: "🪷",
-    title: "Why We Offer Flowers & Touch Feet",
-    href: "/culture",
-    explanation: "Flowers reflect impermanence and blossoming devotion; touching elders' feet expresses humility, gratitude, and openness to their earned wisdom and blessings.",
+    summary:
+      "Atman is the unchanging, luminous awareness within every living being — distinct from the temporary body, thoughts, emotions, and ego. The Upanishads declare it to be unborn, imperishable, and free from suffering, shining as the true witness behind all experiences.",
+    deepNote:
+      "Advaita Vedanta summarizes the grand realization as 'Tat Tvam Asi' (That Thou Art) — Atman is one in essence with Brahman, the supreme reality.",
+    articleUrl: "https://en.wikipedia.org/wiki/%C4%80tman_(Hinduism)",
+    articleLabel: "Wikipedia: Atman",
+    blogUrl: "https://www.britannica.com/topic/atman",
+    blogLabel: "Britannica Guide",
+    youtubeUrl: "https://www.youtube.com/results?search_query=Atman+and+Brahman+Upanishads+Vedanta+explained",
+    youtubeLabel: "YouTube Lectures",
   },
 ];
 
@@ -270,38 +289,48 @@ export default function WisdomAndGallerySections() {
               <Link
                 key={dp.title}
                 href={dp.href}
-                className="group bg-theme-surface border border-theme-border rounded-2xl p-6 hover:border-theme-accent hover:shadow-lg transition-all flex flex-col"
+                className="group bg-theme-surface border border-theme-border rounded-2xl overflow-hidden hover:border-theme-accent hover:shadow-xl transition-all flex flex-col"
               >
-                <div className="flex items-start justify-between gap-3 mb-3">
-                  <div className="flex items-center gap-3">
-                    <span className="text-3xl">{dp.emoji}</span>
-                    <h3 className="font-bold text-theme-text text-lg group-hover:text-theme-accent transition-colors">
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-theme-bg">
+                  <TempleImage
+                    src={dp.imageUrl}
+                    alt={dp.title}
+                    emoji={dp.emoji}
+                    position={dp.imagePos}
+                    className="w-full h-full group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+                  <span className="absolute top-3 right-3 text-[10px] font-semibold uppercase tracking-wide bg-black/60 backdrop-blur-sm border border-amber-200/30 text-amber-200 px-2.5 py-1 rounded-full">
+                    {dp.accent}
+                  </span>
+                  <div className="absolute bottom-3 left-4 right-4 flex items-center gap-2.5">
+                    <span className="text-2xl drop-shadow">{dp.emoji}</span>
+                    <h3 className="font-bold text-white text-xl leading-snug drop-shadow">
                       {dp.title}
                     </h3>
                   </div>
-                  <span className="text-[10px] uppercase tracking-wide bg-theme-bg border border-theme-border text-theme-accent-secondary px-2.5 py-1 rounded-full shrink-0">
-                    {dp.accent}
-                  </span>
                 </div>
 
-                {dp.telugu ? (
-                  <div className="space-y-2 text-xs bg-theme-bg border border-theme-border rounded-xl p-4">
-                    <p className="text-theme-text font-semibold leading-relaxed notranslate" translate="no">
-                      {dp.telugu}
-                    </p>
-                    <p className="text-theme-accent-secondary italic leading-relaxed notranslate" translate="no">
-                      {dp.english}
-                    </p>
-                    <p className="text-theme-muted leading-relaxed">
-                      <strong className="text-theme-text">Meaning:</strong> {dp.meaning}
-                    </p>
-                  </div>
-                ) : (
-                  <p className="text-sm text-theme-muted leading-relaxed">{dp.description}</p>
-                )}
+                <div className="p-6 flex-1 flex flex-col">
+                  {dp.telugu ? (
+                    <div className="space-y-2 text-xs bg-theme-bg border border-theme-border rounded-xl p-4">
+                      <p className="text-theme-text font-semibold leading-relaxed notranslate" translate="no">
+                        {dp.telugu}
+                      </p>
+                      <p className="text-theme-accent-secondary italic leading-relaxed notranslate" translate="no">
+                        {dp.english}
+                      </p>
+                      <p className="text-theme-muted leading-relaxed">
+                        <strong className="text-theme-text">Meaning:</strong> {dp.meaning}
+                      </p>
+                    </div>
+                  ) : (
+                    <p className="text-sm text-theme-muted leading-relaxed">{dp.description}</p>
+                  )}
 
-                <div className="pt-4 mt-auto text-xs font-semibold text-theme-accent inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                  Explore practice <ArrowRight className="w-3.5 h-3.5" />
+                  <div className="pt-4 mt-auto text-xs font-semibold text-theme-accent inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                    Explore practice <ArrowRight className="w-3.5 h-3.5" />
+                  </div>
                 </div>
               </Link>
             ))}
@@ -332,66 +361,79 @@ export default function WisdomAndGallerySections() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {PHILOSOPHY_CONCEPTS.map((c) => (
-              <Link
+              <div
                 key={c.term}
-                href={c.href}
-                className="group bg-theme-surface border border-theme-border rounded-2xl p-5 hover:border-theme-accent hover:shadow-lg transition-all flex flex-col"
+                className="bg-theme-surface border border-theme-border rounded-2xl p-6 hover:border-theme-accent hover:shadow-lg transition-all flex flex-col gap-3"
               >
-                <div className="text-2xl text-theme-accent-secondary font-serif mb-1 notranslate" translate="no">
-                  {c.sanskrit}
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <div className="text-3xl text-theme-accent-secondary font-serif leading-tight notranslate" translate="no">
+                      {c.sanskrit}
+                    </div>
+                    <h3 className="font-bold text-theme-text text-xl mt-1">
+                      {c.term}
+                    </h3>
+                    <div className="text-xs font-semibold text-theme-accent">
+                      {c.subtitle}
+                    </div>
+                  </div>
+                  <Link
+                    href={c.href}
+                    className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-theme-bg border border-theme-border text-theme-text hover:border-theme-accent hover:text-theme-accent shrink-0"
+                  >
+                    Read Guide →
+                  </Link>
                 </div>
-                <h3 className="font-bold text-theme-text text-lg mb-2 group-hover:text-theme-accent transition-colors">
-                  {c.term}
-                </h3>
-                <p className="text-xs text-theme-muted leading-relaxed flex-1">
+
+                <p className="text-sm text-theme-muted leading-relaxed">
                   {c.summary}
                 </p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* 7. Culture & Traditions */}
-      <section className="py-16 border-t border-theme-border/60">
-        <div className="max-w-screen-xl mx-auto px-4">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <div>
-              <span className="inline-block bg-theme-surface border border-theme-border text-theme-accent text-xs font-semibold px-3 py-1 rounded-full mb-3">
-                🏺 Living Customs
-              </span>
-              <h2 className="text-3xl md:text-4xl font-bold text-theme-text">
-                Culture &amp; Traditions
-              </h2>
-              <p className="text-theme-muted text-sm md:text-base mt-1.5">
-                Discover the timeless meaning behind Tilak, Namaskar, Aarti, Prasadam, and daily Hindu customs.
-              </p>
-            </div>
-            <Link
-              href="/culture"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-theme-accent hover:underline whitespace-nowrap"
-            >
-              Explore Culture <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+                <div className="bg-theme-bg border-l-4 border-theme-accent-secondary rounded-r-xl px-3.5 py-2.5 text-xs text-theme-text leading-relaxed">
+                  {c.deepNote}
+                </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {TRADITIONS.map((tr) => (
-              <Link
-                key={tr.title}
-                href={tr.href}
-                className="group bg-theme-surface border border-theme-border rounded-2xl p-6 hover:border-theme-accent hover:shadow-lg transition-all"
-              >
-                <div className="text-3xl mb-3">{tr.emoji}</div>
-                <h3 className="font-bold text-theme-text text-base mb-2 group-hover:text-theme-accent transition-colors">
-                  {tr.title}
-                </h3>
-                <p className="text-xs text-theme-muted leading-relaxed">
-                  {tr.explanation}
-                </p>
-              </Link>
+                {/* External Reference Articles & YouTube Videos */}
+                <div className="pt-3 mt-auto border-t border-theme-border/60 space-y-2">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-theme-muted">
+                    Learn Further (Articles &amp; Videos)
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <a
+                      href={c.articleUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-theme-bg border border-theme-border text-[11px] font-semibold text-theme-text hover:border-theme-accent hover:text-theme-accent transition-colors"
+                    >
+                      <Globe className="w-3 h-3 text-theme-accent-secondary" />
+                      {c.articleLabel}
+                      <ExternalLink className="w-2.5 h-2.5 opacity-70" />
+                    </a>
+                    <a
+                      href={c.blogUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-theme-bg border border-theme-border text-[11px] font-semibold text-theme-text hover:border-theme-accent hover:text-theme-accent transition-colors"
+                    >
+                      <BookOpen className="w-3 h-3 text-theme-accent" />
+                      {c.blogLabel}
+                      <ExternalLink className="w-2.5 h-2.5 opacity-70" />
+                    </a>
+                    <a
+                      href={c.youtubeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-red-600/10 border border-red-500/30 text-[11px] font-semibold text-red-700 dark:text-red-300 hover:bg-red-600/20 transition-colors"
+                    >
+                      <PlayCircle className="w-3.5 h-3.5" />
+                      {c.youtubeLabel}
+                      <ExternalLink className="w-2.5 h-2.5 opacity-70" />
+                    </a>
+                  </div>
+                </div>
+              </div>
             ))}
           </div>
         </div>

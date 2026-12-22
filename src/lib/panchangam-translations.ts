@@ -237,3 +237,261 @@ export function translateYoga(yoga: string, lang: Language): string {
   }
   return TERM_MAPS[lang]?.[yoga] ?? yoga;
 }
+
+/* -------------------------------------------------------------------------- */
+/* 60 Samvatsara Names                                                        */
+/* -------------------------------------------------------------------------- */
+
+const SAMVATSARA_MAPS: Partial<Record<Language, Record<string, string>>> = {
+  te: {
+    Prabhava: "ప్రభవ", Vibhava: "విభవ", Shukla: "శుక్ల", Pramodoota: "ప్రమోదూత", Prajotpatti: "ప్రజోత్పత్తి",
+    Angirasa: "ఆంగీరస", Shrimukha: "శ్రీముఖ", Bhava: "భావ", Yuva: "యువ", Dhaatu: "ధాతు",
+    Ishvara: "ఈశ్వర", Bahudhanya: "బహుధాన్య", Pramathi: "ప్రమాధి", Vikrama: "విక్రమ", Vrusha: "వృష",
+    Chitrabhanu: "చిత్రభాను", Svabhanu: "స్వభాను", Tarana: "తారణ", Parthiva: "పార్థివ", Vyaya: "వ్యయ",
+    Sarvajeeth: "సర్వజిత్", Sarvadharin: "సర్వధారి", Virodhin: "విరోధి", Vikruth: "వికృతి", Khara: "ఖర",
+    Nandana: "నందన", Vijaya: "విజయ", Jaya: "జయ", Manmatha: "మన్మథ", Durmukhi: "దుర్ముఖి",
+    Hevilambi: "హేవిళంబి", Vilambi: "విళంబి", Vikari: "వికారి", Sharvari: "శార్వరి", Plava: "ప్లవ",
+    Shubhakruth: "శుభకృత్", Shobhakruth: "శోభకృత్", Krodhi: "క్రోధి", Vishwavasu: "విశ్వావసు", Parabhava: "పరాభవ",
+    Plavanga: "ప్లవంగ", Keelaka: "కీలక", Saumya: "సౌమ్య", Sadharana: "సాధారణ", Virodhikruth: "విరోధికృత్",
+    Paridhavi: "పరీధావి", Pramadeecha: "ప్రమాదీచ", Ananda: "ఆనంద", Rakshasa: "రాక్షస", Nala: "నల",
+    Pingala: "పింగళ", Kalayukthi: "కాళయుక్తి", Siddharthi: "సిద్ధార్థి", Roudra: "రౌద్రి", Durmathi: "దుర్మతి",
+    Dundubhi: "దుందుభి", Rudhirodgari: "రుధిరోద్గారి", Raktakshi: "రక్తాక్షి", Krodhana: "క్రోధన", Akshaya: "అక్షయ",
+  },
+  hi: {
+    Prabhava: "प्रभव", Vibhava: "विभव", Shukla: "शुक्ल", Pramodoota: "प्रमोदूत", Prajotpatti: "प्रजोत्पत्ति",
+    Angirasa: "अंगिरा", Shrimukha: "श्रीमुख", Bhava: "भाव", Yuva: "युवा", Dhaatu: "धाता",
+    Ishvara: "ईश्वर", Bahudhanya: "बहुधान्य", Pramathi: "प्रमाथी", Vikrama: "विक्रम", Vrusha: "वृष",
+    Chitrabhanu: "चित्रभानु", Svabhanu: "स्वभानु", Tarana: "तारण", Parthiva: "पार्थिव", Vyaya: "व्यय",
+    Sarvajeeth: "सर्वजीत", Sarvadharin: "सर्वधारी", Virodhin: "विरोधी", Vikruth: "विकृति", Khara: "खर",
+    Nandana: "नंदन", Vijaya: "विजय", Jaya: "जय", Manmatha: "मन्मथ", Durmukhi: "दुर्मुखी",
+    Hevilambi: "हेविलंबी", Vilambi: "विलंबी", Vikari: "विकारी", Sharvari: "शार्वरी", Plava: "प्लव",
+    Shubhakruth: "शुभकृत", Shobhakruth: "शोभकृत", Krodhi: "क्रोधी", Vishwavasu: "विश्वावसु", Parabhava: "पराभव",
+    Plavanga: "प्लवंग", Keelaka: "कीलक", Saumya: "सौम्य", Sadharana: "साधारण", Virodhikruth: "विरोधिकृत",
+    Paridhavi: "परिधावी", Pramadeecha: "प्रमादी", Ananda: "आनंद", Rakshasa: "राक्षस", Nala: "नल",
+    Pingala: "पिंगल", Kalayukthi: "कालयुक्त", Siddharthi: "सिद्धार्थी", Roudra: "रौद्र", Durmathi: "दुर्मति",
+    Dundubhi: "दुंदुभि", Rudhirodgari: "रुधिरोद्गारी", Raktakshi: "रक्ताक्षी", Krodhana: "क्रोधन", Akshaya: "अक्षय",
+  },
+  ta: {
+    Vijaya: "விஜய", Vishwavasu: "விஸ்வாவசு", Parabhava: "பராபவ", Krodhi: "குரோதி", Shobhakruth: "சோபகிருது",
+    Shubhakruth: "சுபகிருது", Akshaya: "அக்ஷய", Prabhava: "பிரபவ", Jaya: "ஜய", Nandana: "நந்தன",
+    Plavanga: "பிலவங்க", Keelaka: "கீலக", Saumya: "சௌம்ய", Sadharana: "சாதாரண", Ananda: "ஆனந்த",
+  },
+  kn: {
+    Vijaya: "ವಿಜಯ", Vishwavasu: "ವಿಶ್ವಾವಸು", Parabhava: "ಪರಾಭವ", Krodhi: "ಕ್ರೋಧಿ", Shobhakruth: "ಶೋಭಕೃತ್",
+    Shubhakruth: "ಶುಭಕೃತ್", Akshaya: "ಅಕ್ಷಯ", Prabhava: "ಪ್ರಭವ", Jaya: "ಜಯ", Nandana: "ನಂದನ",
+    Plavanga: "ಪ್ಲವಂಗ", Keelaka: "ಕೀಲಕ", Saumya: "ಸೌಮ್ಯ", Sadharana: "ಸಾಧಾರಣ", Ananda: "ಆನಂದ",
+  },
+  ml: {
+    Vijaya: "വിജയ", Vishwavasu: "വിശ്വാവസു", Parabhava: "പരാഭവ", Krodhi: "ക്രോധി", Akshaya: "അക്ഷയ",
+  },
+  mr: {
+    Vijaya: "विजय", Vishwavasu: "विश्वावसु", Parabhava: "पराभव", Krodhi: "क्रोधी", Akshaya: "अक्षय",
+  },
+  gu: {
+    Vijaya: "વિજય", Vishwavasu: "વિશ્વાવસુ", Parabhava: "પરાભવ", Krodhi: "ક્રોધી", Akshaya: "અક્ષય",
+  },
+  bn: {
+    Vijaya: "বিজয়", Vishwavasu: "বিশ্বাবসু", Parabhava: "পরাভব", Krodhi: "ক্রোধী", Akshaya: "অক্ষয়",
+  },
+  sa: {
+    Vijaya: "विजयः", Vishwavasu: "विश्वावसुः", Parabhava: "पराभवः", Krodhi: "क्रोधी", Akshaya: "अक्षयः",
+    Prabhava: "प्रभवः", Jaya: "जयः", Nandana: "नन्दनः", Ananda: "आनन्दः",
+  },
+};
+
+export function translateSamvatsara(name: string, lang: Language): string {
+  if (!name || lang === "en") return name;
+  return SAMVATSARA_MAPS[lang]?.[name] ?? name;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Common Indian Cities & Pilgrimage Location Names                           */
+/* -------------------------------------------------------------------------- */
+
+const CITY_MAPS: Partial<Record<Language, Record<string, string>>> = {
+  te: {
+    vijayawada: "విజయవాడ",
+    hyderabad: "హైదరాబాద్",
+    secunderabad: "సికింద్రాబాద్",
+    visakhapatnam: "విశాఖపట్నం",
+    vizag: "వైజాగ్",
+    tirupati: "తిరుపతి",
+    tirumala: "తిరుమల",
+    guntur: "గుంటూరు",
+    amaravati: "అమరావతి",
+    warangal: "వరంగల్",
+    nellore: "నెల్లూరు",
+    kurnool: "కర్నూలు",
+    rajahmundry: "రాజమండ్రి",
+    rajamahendravaram: "రాజమహేంద్రవరం",
+    kakinada: "కాకినాడ",
+    kadapa: "కడప",
+    anantapur: "అనంతపురం",
+    chittoor: "చిత్తూరు",
+    eluru: "ఏలూరు",
+    ongole: "ఒంగోలు",
+    tenali: "తెనాలి",
+    nandyal: "నంద్యాల",
+    machilipatnam: "మచిలీపట్నం",
+    srikakulam: "శ్రీకాకుళం",
+    vizianagaram: "విజయనగరం",
+    bhimavaram: "భీమవరం",
+    nizamabad: "నిజామాబాద్",
+    karimnagar: "కరీంనగర్",
+    khammam: "ఖమ్మం",
+    nalgonda: "నల్గొండ",
+    mahbubnagar: "మహబూబ్‌నగర్",
+    srisailam: "శ్రీశైలం",
+    bhadrachalam: "భద్రాచలం",
+    yadadri: "యాదాద్రి",
+    annavaram: "అన్నవరం",
+    simhachalam: "సింహాచలం",
+    chennai: "చెన్నై",
+    bangalore: "బెంగళూరు",
+    bengaluru: "బెంగళూరు",
+    mumbai: "ముంబై",
+    delhi: "ఢిల్లీ",
+    "new delhi": "న్యూఢిల్లీ",
+    kolkata: "కోల్‌కతా",
+    pune: "పుణె",
+    ahmedabad: "అహ్మదాబాద్",
+    varanasi: "వారణాసి",
+    kashi: "కాశీ",
+    prayagraj: "ప్రయాగ్‌రాజ్",
+    mathura: "మధుర",
+    vrindavan: "బృందావనం",
+    ayodhya: "అయోధ్య",
+    madurai: "మధురై",
+    coimbatore: "కోయంబత్తూర్",
+    kochi: "కొచ్చి",
+    mysore: "మైసూరు",
+    mysuru: "మైసూరు",
+    jaipur: "జైపూర్",
+    lucknow: "లక్నో",
+    bhopal: "భోపాల్",
+    patna: "పాట్నా",
+    bhubaneswar: "భువనేశ్వర్",
+    puri: "పూరి",
+    ujjain: "ఉజ్జయిని",
+    dwarka: "ద్వారక",
+    badrinath: "బదరీనాథ్",
+    kedarnath: "కేదార్‌నాథ్",
+    haridwar: "హరిద్వార్",
+    rishikesh: "రిషికేశ్",
+    shirdi: "షిర్డీ",
+    kanchipuram: "కాంచీపురం",
+    rameswaram: "రామేశ్వరం",
+    "my location": "నా స్థలం",
+  },
+  hi: {
+    vijayawada: "विजयवाड़ा",
+    hyderabad: "हैदराबाद",
+    secunderabad: "सिकंदराबाद",
+    visakhapatnam: "विशाखापट्टनम",
+    tirupati: "तिरुपति",
+    tirumala: "तिरुमला",
+    guntur: "गुंटूर",
+    amaravati: "अमरावती",
+    warangal: "वारंगल",
+    nellore: "नेल्लोर",
+    kurnool: "कर्नूल",
+    rajahmundry: "राजमुंदरी",
+    kakinada: "काकीनाडा",
+    chennai: "चेन्नई",
+    bangalore: "बेंगलुरु",
+    bengaluru: "बेंगलुरु",
+    mumbai: "मुंबई",
+    delhi: "दिल्ली",
+    "new delhi": "नई दिल्ली",
+    kolkata: "कोलकाता",
+    pune: "पुणे",
+    ahmedabad: "अहमदाबाद",
+    varanasi: "वाराणसी",
+    kashi: "काशी",
+    prayagraj: "प्रयागराज",
+    mathura: "मथुरा",
+    vrindavan: "वृंदावन",
+    ayodhya: "अयोध्या",
+    madurai: "मदुरै",
+    coimbatore: "कोयंबटूर",
+    kochi: "कोच्चि",
+    mysore: "मैसूर",
+    mysuru: "मैसूरु",
+    jaipur: "जयपुर",
+    lucknow: "लखनऊ",
+    puri: "पुरी",
+    ujjain: "उज्जैन",
+    dwarka: "द्वारका",
+    badrinath: "बद्रीनाथ",
+    kedarnath: "केदारनाथ",
+    haridwar: "हरिद्वार",
+    rishikesh: "ऋषिकेश",
+    shirdi: "शिरडी",
+    rameswaram: "रामेश्वरम",
+    srisailam: "श्रीशैलम",
+    "my location": "मेरा स्थान",
+  },
+  ta: {
+    vijayawada: "விஜயவாடா", hyderabad: "ஹைதராபாத்", tirupati: "திருப்பதி",
+    chennai: "சென்னை", bangalore: "பெங்களூரு", bengaluru: "பெங்களூரு",
+    mumbai: "மும்பை", delhi: "டெல்லி", kolkata: "கொல்கத்தா", pune: "புனே",
+    varanasi: "வாரணாசி", ayodhya: "அயோத்தி", madurai: "மதுரை",
+    kanchipuram: "காஞ்சிபுரம்", rameswaram: "ராமேஸ்வரம்",
+  },
+  kn: {
+    vijayawada: "ವಿಜಯವಾಡ", hyderabad: "ಹೈದರಾಬಾದ್", tirupati: "ತಿರುಪತಿ",
+    chennai: "ಚೆನ್ನೈ", bangalore: "ಬೆಂಗಳೂರು", bengaluru: "ಬೆಂಗಳೂರು",
+    mumbai: "ಮುಂಬೈ", delhi: "ದೆಹಲಿ", kolkata: "ಕೋಲ್ಕತ್ತಾ", mysuru: "ಮೈಸೂರು",
+    varanasi: "ವಾರಣಾಸಿ", ayodhya: "ಅಯೋಧ್ಯೆ",
+  },
+  ml: {
+    vijayawada: "വിജയവാഡ", hyderabad: "ഹൈദരാബാദ്", tirupati: "തിരുപ്പതി",
+    chennai: "ചെന്നൈ", bangalore: "ബെംഗളൂരു", bengaluru: "ബെംഗളൂരു",
+    mumbai: "മുംബൈ", delhi: "ഡൽഹി", kochi: "കൊച്ചി",
+  },
+  mr: {
+    vijayawada: "विजयवाडा", hyderabad: "हैदराबाद", tirupati: "तिरुपती",
+    chennai: "चेन्नई", bangalore: "बेंगळुरू", bengaluru: "बेंगळुरू",
+    mumbai: "मुंबई", delhi: "दिल्ली", pune: "पुणे", shirdi: "शिर्डी",
+  },
+  gu: {
+    vijayawada: "વિજયવાડા", hyderabad: "હૈદરાબાદ", tirupati: "તિરુપતિ",
+    chennai: "ચેન્નઈ", bangalore: "બેંગલુરુ", mumbai: "મુંબઈ",
+    delhi: "દિલ્હી", ahmedabad: "અમદાવાદ", dwarka: "દ્વારકા",
+  },
+  bn: {
+    vijayawada: "বিজয়ওয়াড়া", hyderabad: "হায়দ্রাবাদ", tirupati: "তিরুপতি",
+    chennai: "চেন্নাই", bangalore: "বেঙ্গালুরু", mumbai: "মুম্বাই",
+    delhi: "দিল্লি", kolkata: "কলকাতা", puri: "পুরী",
+  },
+  sa: {
+    vijayawada: "विजयवाडः", hyderabad: "भाग्यनगरम्", tirupati: "तिरुपतिः",
+    chennai: "चेन्नई", bangalore: "बेङ्गलूरुः", mumbai: "मुम्बई",
+    delhi: "देहली", varanasi: "वाराणसी", ayodhya: "अयोध्या",
+  },
+};
+
+export function translateLocation(name: string, lang: Language): string {
+  if (!name || lang === "en") return name;
+  const key = name.trim().toLowerCase();
+  const map = CITY_MAPS[lang];
+  if (map && map[key]) return map[key];
+  // Check partial comma-separated city name (e.g., "Vijayawada, Andhra Pradesh")
+  if (name.includes(",")) {
+    const first = name.split(",")[0].trim().toLowerCase();
+    if (map && map[first]) return map[first];
+  }
+  return name;
+}
+
+export function isLocationTranslated(name: string, lang: Language): boolean {
+  if (!name || lang === "en") return true;
+  const key = name.trim().toLowerCase();
+  const map = CITY_MAPS[lang];
+  if (map && map[key]) return true;
+  if (name.includes(",")) {
+    const first = name.split(",")[0].trim().toLowerCase();
+    if (map && map[first]) return true;
+  }
+  return false;
+}

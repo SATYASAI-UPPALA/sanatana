@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useStore } from "@/store/useStore";
 import { getDailySpecialReport, pickText, buildNotificationPayload } from "@/lib/daily-specials";
+import { translateLocation } from "@/lib/panchangam-translations";
 import type { Language } from "@/types";
 
 function getLabels(lang: Language) {
@@ -257,8 +258,9 @@ export default function DailySpecialTicker() {
   const marqueeItems = useMemo(() => {
     if (!report) return [];
     const items: string[] = [];
+    const cityLabel = translateLocation(selectedLocation.name, language);
     items.push(
-      `📅 ${report.formattedDate} · ${selectedLocation.name} · ${report.masaLabel} ${report.tithiLabel} (${report.varaLabel}) · ${report.nakshatraLabel}`
+      `📅 ${report.formattedDate} · ${cityLabel} · ${report.masaLabel} ${report.tithiLabel} (${report.varaLabel}) · ${report.nakshatraLabel}`
     );
     for (const s of report.specials) {
       items.push(
@@ -407,7 +409,7 @@ export default function DailySpecialTicker() {
                     <Calendar className="w-3.5 h-3.5" /> {report.formattedDate}
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5" /> {selectedLocation.name}
+                    <MapPin className="w-3.5 h-3.5" /> {translateLocation(selectedLocation.name, language)}
                   </span>
                 </div>
               </div>

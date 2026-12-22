@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local auth data & secrets (never commit)
+/data/
+/scripts/.cache/

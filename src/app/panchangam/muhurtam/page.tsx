@@ -3,6 +3,7 @@ import { useMemo, useState, useEffect } from "react";
 import { getPanchangam } from "@/lib/panchangam";
 import { useStore } from "@/store/useStore";
 import { useT } from "@/lib/translations";
+import { translateLocation } from "@/lib/panchangam-translations";
 import Link from "next/link";
 import { MapPin } from "lucide-react";
 
@@ -103,7 +104,7 @@ export default function MuhurtamPage() {
               className="inline-flex items-center gap-1.5 text-sm font-medium text-amber-800 bg-amber-50 hover:bg-orange-50 border border-amber-200 px-3 py-1.5 rounded-full transition-colors"
             >
               <MapPin className="w-3.5 h-3.5 text-orange-500" />
-              <span>{mounted ? selectedLocation.name : tr("common.loading")}</span>
+              <span>{mounted ? translateLocation(selectedLocation.name, language) : tr("common.loading")}</span>
               <span className="text-xs text-orange-600 ml-1">{tr("location.change")}</span>
             </button>
           </div>

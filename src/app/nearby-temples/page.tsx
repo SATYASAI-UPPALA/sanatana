@@ -3,9 +3,10 @@ import { useState } from "react";
 import NearbyTemplesModal from "@/components/layout/NearbyTemplesModal";
 import { MapPin, Navigation, Sparkles } from "lucide-react";
 import { useStore } from "@/store/useStore";
+import { translateLocation } from "@/lib/panchangam-translations";
 
 export default function NearbyTemplesPage() {
-  const { selectedLocation, setLocationPromptOpen } = useStore();
+  const { selectedLocation, language, setLocationPromptOpen } = useStore();
   const [open, setOpen] = useState(true);
 
   return (
@@ -16,7 +17,7 @@ export default function NearbyTemplesPage() {
           Temples Near Me &amp; Special Pujas
         </h1>
         <p className="text-theme-muted text-base md:text-lg leading-relaxed">
-          Discover real nearby Hindu temples around <strong className="text-theme-accent">{selectedLocation.name}</strong> with distance, live map preview, directions, timings, and today&apos;s special pujas based on Tithi &amp; Vara.
+          Discover real nearby Hindu temples around <strong className="text-theme-accent">{translateLocation(selectedLocation.name, language)}</strong> with distance, live map preview, directions, timings, and today&apos;s special pujas based on Tithi &amp; Vara.
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           <button

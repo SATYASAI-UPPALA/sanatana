@@ -7,6 +7,7 @@ import { useStore } from "@/store/useStore";
 import { LANGUAGE_OPTIONS } from "@/lib/languages";
 import { THEME_OPTIONS, getThemeOption } from "@/lib/themes";
 import { useT } from "@/lib/translations";
+import { translateLocation } from "@/lib/panchangam-translations";
 import DailySpecialTicker from "@/components/layout/DailySpecialTicker";
 import NearbyTemplesModal from "@/components/layout/NearbyTemplesModal";
 import type { Language } from "@/types";
@@ -30,6 +31,7 @@ export default function Navbar() {
   }, []);
 
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [expandedMobileKey, setExpandedMobileKey] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [langOpen, setLangOpen] = useState(false);
@@ -48,7 +50,10 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", fn);
   }, []);
 
-  useEffect(() => { setMobileOpen(false); }, [pathname]);
+  useEffect(() => {
+    setMobileOpen(false);
+    setExpandedMobileKey(null);
+  }, [pathname]);
 
   useEffect(() => {
     const fn = (e: MouseEvent) => {
@@ -105,6 +110,7 @@ export default function Navbar() {
     {
       label: tr("nav.scriptures"), href: "/scriptures",
       children: [
+        { label: "📚 All Scriptures", href: "/scriptures" },
         { label: "📖 Bhagavad Gita", href: "/scriptures/bhagavad-gita" },
         { label: "🕉️ Vedas", href: "/scriptures?category=veda" },
         { label: "💡 Upanishads", href: "/scriptures?category=upanishad" },
@@ -130,6 +136,7 @@ export default function Navbar() {
         { label: "📿 Digital Japa Mala (WAV)", href: "/japa-mala" },
         { label: "🗣️ Voice Japa Counter", href: "/japa" },
         { label: "🧘‍♂️ AI Guru Chatbot", href: "/ai-guru" },
+        { label: "📜 Stotram, Chalisa & 108 Library", href: "/stotrams" },
         { label: "📖 Free E-Books (PDF)", href: "/ebooks" },
       ],
     },
@@ -269,6 +276,7 @@ export default function Navbar() {
                     { label: "🏆 Dharma Quiz", href: "/dharma-quiz" },
                     { label: "🎧 Story Audio Podcast", href: "/story-podcast" },
                     { label: "🤝 Devotee Stories", href: "/community" },
+                    { label: "📜 Stotram & 108 Library", href: "/stotrams" },
                     { label: "📚 Free E-Books (PDF)", href: "/ebooks" },
                   ].map((c) => (
                     <Link key={c.href} href={c.href}
@@ -320,7 +328,15 @@ export default function Navbar() {
                 >
                   {[
                     ...NAV_ITEMS.slice(5).map((c) => ({ label: c.label, href: c.href })),
+                    { label: "🧘‍♂️ AI Guru Chatbot", href: "/ai-guru" },
+                    { label: "🌟 Nakshatra Finder", href: "/nakshatra-finder" },
+                    { label: "🪔 Virtual Pooja Altar", href: "/virtual-pooja" },
                     { label: "📿 Digital Japa Mala", href: "/japa-mala" },
+                    { label: "🏆 Dharma Quiz", href: "/dharma-quiz" },
+                    { label: "🎧 Story Audio Podcast", href: "/story-podcast" },
+                    { label: "🤝 Devotee Stories", href: "/community" },
+                    { label: "📜 Stotram & 108 Library", href: "/stotrams" },
+                    { label: "📚 Free E-Books (PDF)", href: "/ebooks" },
                   ].map((c) => (
                     <Link key={c.href} href={c.href}
                       className="flex items-center gap-2 px-4 py-2.5 text-sm text-theme-text hover:text-theme-accent hover:bg-theme-bg transition-colors"
@@ -359,7 +375,7 @@ export default function Navbar() {
             >
               <MapPin className="w-4 h-4 text-theme-accent shrink-0" />
               <span className="hidden min-[1680px]:inline text-xs font-medium truncate">
-                {mounted ? selectedLocation.name : "Location"}
+                {mounted ? translateLocation(selectedLocation.name, language) : "Location"}
               </span>
             </button>
 
@@ -543,38 +559,94 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile menu */}
+      {/* Mobile menu — single clean row per section, expands into subcategories on click */}
       {mobileOpen && (
         <div className="lg:hidden bg-theme-surface border-b border-theme-border shadow-lg max-h-[80vh] overflow-y-auto">
-          <div className="px-4 py-3 space-y-0.5">
-            {NAV_ITEMS.map((item) => (
-              <div key={item.href}>
-                <Link href={item.href} onClick={() => setMobileOpen(false)}
-                  className={`flex items-center justify-between px-4 py-3 rounded-xl font-medium text-sm transition-colors ${
-                    isActive(item.href)
-                      ? "text-theme-accent bg-theme-bg"
-                      : "text-theme-text hover:text-theme-accent hover:bg-theme-bg"
-                  }`}
-                >
-                  <span>{item.label}</span>
-                  {item.children && <ChevronDown className="w-4 h-4 opacity-40" />}
-                </Link>
-                {item.children && (
-                  <div className="ml-4 pl-3 border-l-2 border-theme-border mt-0.5 mb-1 space-y-0.5">
-                    {item.children.map((c) => (
-                      <Link key={c.href} href={c.href} onClick={() => setMobileOpen(false)}
-                        className="block px-3 py-2 text-sm text-theme-muted hover:text-theme-accent hover:bg-theme-bg rounded-lg transition-colors"
-                      >
-                        {c.label}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
+          <div className="px-4 py-3 space-y-1">
+            {NAV_ITEMS.map((item) => {
+              const hasChildren = Boolean(item.children && item.children.length > 0);
+              const isExpanded = expandedMobileKey === item.href;
+
+              if (!hasChildren) {
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => {
+                      setMobileOpen(false);
+                      setExpandedMobileKey(null);
+                    }}
+                    className={`flex items-center justify-between px-4 py-3 rounded-xl font-medium text-sm transition-colors ${
+                      isActive(item.href)
+                        ? "text-theme-accent bg-theme-bg"
+                        : "text-theme-text hover:text-theme-accent hover:bg-theme-bg"
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                  </Link>
+                );
+              }
+
+              return (
+                <div key={item.href}>
+                  <button
+                    type="button"
+                    aria-expanded={isExpanded}
+                    onClick={() =>
+                      setExpandedMobileKey((prev) => (prev === item.href ? null : item.href))
+                    }
+                    className={`w-full flex items-center justify-between px-4 py-3 rounded-xl font-medium text-sm transition-colors text-left ${
+                      isExpanded || isActive(item.href)
+                        ? "text-theme-accent bg-theme-bg"
+                        : "text-theme-text hover:text-theme-accent hover:bg-theme-bg"
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <ChevronDown
+                      className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
+                        isExpanded ? "rotate-180 text-theme-accent" : "opacity-60"
+                      }`}
+                    />
+                  </button>
+                  {isExpanded && item.children && (
+                    <div className="ml-4 pl-3 border-l-2 border-theme-accent/40 mt-1 mb-1.5 space-y-0.5">
+                      {item.children.map((c) => (
+                        <Link
+                          key={c.href}
+                          href={c.href}
+                          onClick={() => {
+                            setMobileOpen(false);
+                            setExpandedMobileKey(null);
+                          }}
+                          className="block px-3 py-2 text-sm text-theme-muted hover:text-theme-accent hover:bg-theme-bg rounded-lg transition-colors"
+                        >
+                          {c.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
           {/* Mobile bottom controls */}
           <div className="px-4 pb-4 pt-3 border-t border-theme-border flex flex-col gap-3">
+            <div className="grid grid-cols-2 gap-2">
+              <Link
+                href="/login"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-theme-bg border border-theme-border text-theme-text text-sm font-semibold hover:border-theme-accent hover:text-theme-accent transition-colors"
+              >
+                🔐 {language === "te" ? "లాగిన్" : "Log In"}
+              </Link>
+              <Link
+                href="/signup"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-theme-accent text-theme-accent-text text-sm font-semibold hover:opacity-90 transition-opacity"
+              >
+                ✨ {language === "te" ? "సైన్ అప్" : "Sign Up"}
+              </Link>
+            </div>
             <button
               onClick={() => {
                 setMobileOpen(false);
@@ -593,7 +665,7 @@ export default function Navbar() {
               className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-theme-bg border border-theme-border text-theme-text text-sm font-medium hover:text-theme-accent transition-colors"
             >
               <MapPin className="w-4 h-4 text-theme-accent" />
-              <span>{mounted ? selectedLocation.name : tr("common.location")} — {tr("location.change")}</span>
+              <span>{mounted ? translateLocation(selectedLocation.name, language) : tr("common.location")} — {tr("location.change")}</span>
             </button>
             <select
               value={language}
